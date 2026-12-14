@@ -1,13 +1,35 @@
 {
-  "_note": "AI Lifeline corrections ledger (added 2026-09-03). One row per correction: automatic revisions recorded by the daily change ledgers of each edition (a provisional value replaced by a different final value; a same-day re-run that produced a different set of items) and corrections recorded by the editorial team on the operator page (with the definition-document revisions). Facts only: what changed, old, new, reason, source URL, when recorded, and where the underlying ledger row lives. Nothing is deleted from the underlying ledgers.",
-  "page": "/jp/unei/#corrections",
-  "kinds": {
-    "value_revision": "a published value was replaced (e.g. provisional -> final from a refetch)",
-    "rerun_revision": "a same-day re-run produced a different set of change items; earlier rows are kept",
-    "editorial_correction": "a correction recorded by the editorial team on the operator page after verification against the primary source",
-    "definition_revision": "an indicator definition document changed version (old series kept alongside)"
-  },
   "corrections": [
+    {
+      "id": "jp-changes-2026-12-14-r2-567",
+      "date": "2026-12-14",
+      "region": "jp",
+      "chapter": "",
+      "series": "",
+      "kind": "rerun_revision",
+      "what_changed": "同日の再実行により第2版へ訂正",
+      "old": null,
+      "new": null,
+      "reason": "第1版の 0 件は台帳に残したまま、第2版の 3 件を表示に用います（台帳は追記専用）",
+      "source_url": "https://ai-lifeline.org/jp/api/changes_jp.json",
+      "recorded_at": "2026-12-14 10:35:39",
+      "ledger_ref": "changes ledger JP #567"
+    },
+    {
+      "id": "jp-changes-2026-12-14-r1-566",
+      "date": "2026-12-14",
+      "region": "jp",
+      "chapter": "power",
+      "series": "power.reserve_national_min",
+      "kind": "value_revision",
+      "what_changed": "広域予備率の確定値への差し替え 1 日ぶん",
+      "old": "2026-12-13 8.76%",
+      "new": "10.06%",
+      "reason": "2026-12-13 8.76% → 10.06% ／ 当日取得時は12:30以降が見通し値のため、翌日以降に再取得して確定値へ置き換えた ／ 出所：OCCTO広域予備率Web公表システム（再取得）",
+      "source_url": "https://web-kohyo.occto.or.jp/kks-web-public/",
+      "recorded_at": "2026-12-14 10:31:50",
+      "ledger_ref": "changes ledger JP #566"
+    },
     {
       "id": "us-changes-2026-12-13-r1-1482",
       "date": "2026-12-13",
@@ -399,21 +421,6 @@
       "ledger_ref": "changes ledger JP #448"
     },
     {
-      "id": "us-changes-2026-11-20-r1-1152",
-      "date": "2026-11-20",
-      "region": "us",
-      "chapter": "fiscal",
-      "series": "fiscal.ai_grants_open",
-      "kind": "value_revision",
-      "what_changed": "Revised: Posted funding opportunities matching the AI query (count; monthly = last snapshot of the month) for 2026-11",
-      "old": "129 (final)",
-      "new": "126 (final) on refetch",
-      "reason": "129 (final) -> 126 (final) on refetch / Source: Grants.gov search API",
-      "source_url": "https://ai-lifeline.org/us/api/changes_us.json",
-      "recorded_at": "2026-11-20 18:01:50",
-      "ledger_ref": "changes ledger US #1152"
-    },
-    {
       "id": "us-changes-2026-11-20-r1-1149",
       "date": "2026-11-20",
       "region": "us",
@@ -427,6 +434,21 @@
       "source_url": "https://ai-lifeline.org/us/api/changes_us.json",
       "recorded_at": "2026-11-20 18:01:50",
       "ledger_ref": "changes ledger US #1149"
+    },
+    {
+      "id": "us-changes-2026-11-20-r1-1152",
+      "date": "2026-11-20",
+      "region": "us",
+      "chapter": "fiscal",
+      "series": "fiscal.ai_grants_open",
+      "kind": "value_revision",
+      "what_changed": "Revised: Posted funding opportunities matching the AI query (count; monthly = last snapshot of the month) for 2026-11",
+      "old": "129 (final)",
+      "new": "126 (final) on refetch",
+      "reason": "129 (final) -> 126 (final) on refetch / Source: Grants.gov search API",
+      "source_url": "https://ai-lifeline.org/us/api/changes_us.json",
+      "recorded_at": "2026-11-20 18:01:50",
+      "ledger_ref": "changes ledger US #1152"
     },
     {
       "id": "jp-changes-2026-11-20-r2-438",
@@ -609,21 +631,6 @@
       "ledger_ref": "changes ledger JP #407"
     },
     {
-      "id": "eu-changes-2026-11-12-r2-426",
-      "date": "2026-11-12",
-      "region": "eu",
-      "chapter": "",
-      "series": "",
-      "kind": "rerun_revision",
-      "what_changed": "Re-run on the same day produced revision 2",
-      "old": null,
-      "new": null,
-      "reason": "Revision 1 (5 items) is kept in the ledger; the page shows revision 2 (2 items)",
-      "source_url": "https://ai-lifeline.org/eu/api/changes_eu.json",
-      "recorded_at": "2026-11-12 20:10:05",
-      "ledger_ref": "changes ledger EU #426"
-    },
-    {
       "id": "eu-changes-2026-11-12-r2-427",
       "date": "2026-11-12",
       "region": "eu",
@@ -637,6 +644,21 @@
       "source_url": "https://ai-lifeline.org/eu/api/changes_eu.json",
       "recorded_at": "2026-11-12 20:10:05",
       "ledger_ref": "changes ledger EU #427"
+    },
+    {
+      "id": "eu-changes-2026-11-12-r2-426",
+      "date": "2026-11-12",
+      "region": "eu",
+      "chapter": "",
+      "series": "",
+      "kind": "rerun_revision",
+      "what_changed": "Re-run on the same day produced revision 2",
+      "old": null,
+      "new": null,
+      "reason": "Revision 1 (5 items) is kept in the ledger; the page shows revision 2 (2 items)",
+      "source_url": "https://ai-lifeline.org/eu/api/changes_eu.json",
+      "recorded_at": "2026-11-12 20:10:05",
+      "ledger_ref": "changes ledger EU #426"
     },
     {
       "id": "us-changes-2026-11-12-r1-1027",
@@ -729,21 +751,6 @@
       "ledger_ref": "changes ledger JP #391"
     },
     {
-      "id": "us-changes-2026-11-09-r1-974",
-      "date": "2026-11-09",
-      "region": "us",
-      "chapter": "power",
-      "series": "power.us48_netgen_mwh",
-      "kind": "value_revision",
-      "what_changed": "Revised: US Lower 48 net generation (daily total) for 2026-11-07",
-      "old": "10,286,547 MWh (provisional)",
-      "new": "10,034,292 MWh (final) on refetch",
-      "reason": "10,286,547 MWh (provisional) -> 10,034,292 MWh (final) on refetch / Source: U.S. Energy Information Administration, Hourly Electric Grid Monitor (Form EIA-930)",
-      "source_url": "https://ai-lifeline.org/us/api/changes_us.json",
-      "recorded_at": "2026-11-09 18:01:49",
-      "ledger_ref": "changes ledger US #974"
-    },
-    {
       "id": "us-changes-2026-11-09-r1-981",
       "date": "2026-11-09",
       "region": "us",
@@ -757,6 +764,21 @@
       "source_url": "https://ai-lifeline.org/us/api/changes_us.json",
       "recorded_at": "2026-11-09 18:01:49",
       "ledger_ref": "changes ledger US #981"
+    },
+    {
+      "id": "us-changes-2026-11-09-r1-974",
+      "date": "2026-11-09",
+      "region": "us",
+      "chapter": "power",
+      "series": "power.us48_netgen_mwh",
+      "kind": "value_revision",
+      "what_changed": "Revised: US Lower 48 net generation (daily total) for 2026-11-07",
+      "old": "10,286,547 MWh (provisional)",
+      "new": "10,034,292 MWh (final) on refetch",
+      "reason": "10,286,547 MWh (provisional) -> 10,034,292 MWh (final) on refetch / Source: U.S. Energy Information Administration, Hourly Electric Grid Monitor (Form EIA-930)",
+      "source_url": "https://ai-lifeline.org/us/api/changes_us.json",
+      "recorded_at": "2026-11-09 18:01:49",
+      "ledger_ref": "changes ledger US #974"
     },
     {
       "id": "jp-changes-2026-11-08-r2-382",
@@ -894,36 +916,6 @@
       "ledger_ref": "changes ledger EU #376"
     },
     {
-      "id": "us-changes-2026-11-03-r2-896",
-      "date": "2026-11-03",
-      "region": "us",
-      "chapter": "regulation",
-      "series": "regulation.open_comment_periods",
-      "kind": "value_revision",
-      "what_changed": "Revised: Open federal comment periods (Federal Register, query \"artificial intelligence\") for 2026-11-03",
-      "old": "24 documents (final)",
-      "new": "23 documents (final) on refetch",
-      "reason": "24 documents (final) -> 23 documents (final) on refetch / Source: Federal Register (federalregister.gov) API",
-      "source_url": "https://ai-lifeline.org/us/api/changes_us.json",
-      "recorded_at": "2026-11-03 18:02:38",
-      "ledger_ref": "changes ledger US #896"
-    },
-    {
-      "id": "us-changes-2026-11-03-r2-893",
-      "date": "2026-11-03",
-      "region": "us",
-      "chapter": "",
-      "series": "",
-      "kind": "rerun_revision",
-      "what_changed": "Re-run on the same day produced revision 2",
-      "old": null,
-      "new": null,
-      "reason": "Revision 1 (15 items) is kept in the ledger; the page shows revision 2 (14 items)",
-      "source_url": "https://ai-lifeline.org/us/api/changes_us.json",
-      "recorded_at": "2026-11-03 18:02:38",
-      "ledger_ref": "changes ledger US #893"
-    },
-    {
       "id": "us-changes-2026-11-03-r2-903",
       "date": "2026-11-03",
       "region": "us",
@@ -969,6 +961,21 @@
       "ledger_ref": "changes ledger US #897"
     },
     {
+      "id": "us-changes-2026-11-03-r2-896",
+      "date": "2026-11-03",
+      "region": "us",
+      "chapter": "regulation",
+      "series": "regulation.open_comment_periods",
+      "kind": "value_revision",
+      "what_changed": "Revised: Open federal comment periods (Federal Register, query \"artificial intelligence\") for 2026-11-03",
+      "old": "24 documents (final)",
+      "new": "23 documents (final) on refetch",
+      "reason": "24 documents (final) -> 23 documents (final) on refetch / Source: Federal Register (federalregister.gov) API",
+      "source_url": "https://ai-lifeline.org/us/api/changes_us.json",
+      "recorded_at": "2026-11-03 18:02:38",
+      "ledger_ref": "changes ledger US #896"
+    },
+    {
       "id": "us-changes-2026-11-03-r2-895",
       "date": "2026-11-03",
       "region": "us",
@@ -982,6 +989,21 @@
       "source_url": "https://ai-lifeline.org/us/api/changes_us.json",
       "recorded_at": "2026-11-03 18:02:38",
       "ledger_ref": "changes ledger US #895"
+    },
+    {
+      "id": "us-changes-2026-11-03-r2-893",
+      "date": "2026-11-03",
+      "region": "us",
+      "chapter": "",
+      "series": "",
+      "kind": "rerun_revision",
+      "what_changed": "Re-run on the same day produced revision 2",
+      "old": null,
+      "new": null,
+      "reason": "Revision 1 (15 items) is kept in the ledger; the page shows revision 2 (14 items)",
+      "source_url": "https://ai-lifeline.org/us/api/changes_us.json",
+      "recorded_at": "2026-11-03 18:02:38",
+      "ledger_ref": "changes ledger US #893"
     },
     {
       "id": "jp-changes-2026-11-03-r3-361",
@@ -1074,21 +1096,6 @@
       "ledger_ref": "changes ledger JP #346"
     },
     {
-      "id": "us-changes-2026-10-31-r1-853",
-      "date": "2026-10-31",
-      "region": "us",
-      "chapter": "gpu",
-      "series": "gpu.cloud_capex_quarterly",
-      "kind": "value_revision",
-      "what_changed": "Revised: Capital expenditure reported in SEC filings by 4 major cloud operators, sum per calendar quarter (million USD; payments to acquire PP&E / productive assets as tagged by each filer) for 2026-Q3",
-      "old": "39,367 million USD (provisional)",
-      "new": "116,626 million USD (provisional) on refetch",
-      "reason": "39,367 million USD (provisional) -> 116,626 million USD (provisional) on refetch / Source: U.S. Securities and Exchange Commission, EDGAR XBRL frames API",
-      "source_url": "https://ai-lifeline.org/us/api/changes_us.json",
-      "recorded_at": "2026-10-31 18:02:08",
-      "ledger_ref": "changes ledger US #853"
-    },
-    {
       "id": "us-changes-2026-10-31-r1-855",
       "date": "2026-10-31",
       "region": "us",
@@ -1102,6 +1109,21 @@
       "source_url": "https://ai-lifeline.org/us/api/changes_us.json",
       "recorded_at": "2026-10-31 18:02:08",
       "ledger_ref": "changes ledger US #855"
+    },
+    {
+      "id": "us-changes-2026-10-31-r1-853",
+      "date": "2026-10-31",
+      "region": "us",
+      "chapter": "gpu",
+      "series": "gpu.cloud_capex_quarterly",
+      "kind": "value_revision",
+      "what_changed": "Revised: Capital expenditure reported in SEC filings by 4 major cloud operators, sum per calendar quarter (million USD; payments to acquire PP&E / productive assets as tagged by each filer) for 2026-Q3",
+      "old": "39,367 million USD (provisional)",
+      "new": "116,626 million USD (provisional) on refetch",
+      "reason": "39,367 million USD (provisional) -> 116,626 million USD (provisional) on refetch / Source: U.S. Securities and Exchange Commission, EDGAR XBRL frames API",
+      "source_url": "https://ai-lifeline.org/us/api/changes_us.json",
+      "recorded_at": "2026-10-31 18:02:08",
+      "ledger_ref": "changes ledger US #853"
     },
     {
       "id": "jp-changes-2026-10-31-r2-341",
@@ -1704,21 +1726,6 @@
       "ledger_ref": "changes ledger EU #252"
     },
     {
-      "id": "us-changes-2026-10-12-r2-578",
-      "date": "2026-10-12",
-      "region": "us",
-      "chapter": "",
-      "series": "",
-      "kind": "rerun_revision",
-      "what_changed": "Re-run on the same day produced revision 2",
-      "old": null,
-      "new": null,
-      "reason": "Revision 1 (14 items) is kept in the ledger; the page shows revision 2 (10 items)",
-      "source_url": "https://ai-lifeline.org/us/api/changes_us.json",
-      "recorded_at": "2026-10-12 18:01:33",
-      "ledger_ref": "changes ledger US #578"
-    },
-    {
       "id": "us-changes-2026-10-12-r2-581",
       "date": "2026-10-12",
       "region": "us",
@@ -1732,6 +1739,21 @@
       "source_url": "https://ai-lifeline.org/us/api/changes_us.json",
       "recorded_at": "2026-10-12 18:01:33",
       "ledger_ref": "changes ledger US #581"
+    },
+    {
+      "id": "us-changes-2026-10-12-r2-578",
+      "date": "2026-10-12",
+      "region": "us",
+      "chapter": "",
+      "series": "",
+      "kind": "rerun_revision",
+      "what_changed": "Re-run on the same day produced revision 2",
+      "old": null,
+      "new": null,
+      "reason": "Revision 1 (14 items) is kept in the ledger; the page shows revision 2 (10 items)",
+      "source_url": "https://ai-lifeline.org/us/api/changes_us.json",
+      "recorded_at": "2026-10-12 18:01:33",
+      "ledger_ref": "changes ledger US #578"
     },
     {
       "id": "us-changes-2026-10-12-r1-572",
@@ -1974,21 +1996,6 @@
       "ledger_ref": "changes ledger US #457"
     },
     {
-      "id": "eu-changes-2026-10-02-r2-198",
-      "date": "2026-10-02",
-      "region": "eu",
-      "chapter": "",
-      "series": "",
-      "kind": "rerun_revision",
-      "what_changed": "Re-run on the same day produced revision 2",
-      "old": null,
-      "new": null,
-      "reason": "Revision 1 (4 items) is kept in the ledger; the page shows revision 2 (3 items)",
-      "source_url": "https://ai-lifeline.org/eu/api/changes_eu.json",
-      "recorded_at": "2026-10-02 20:06:03",
-      "ledger_ref": "changes ledger EU #198"
-    },
-    {
       "id": "eu-changes-2026-10-02-r2-199",
       "date": "2026-10-02",
       "region": "eu",
@@ -2002,6 +2009,21 @@
       "source_url": "https://ai-lifeline.org/eu/api/changes_eu.json",
       "recorded_at": "2026-10-02 20:06:03",
       "ledger_ref": "changes ledger EU #199"
+    },
+    {
+      "id": "eu-changes-2026-10-02-r2-198",
+      "date": "2026-10-02",
+      "region": "eu",
+      "chapter": "",
+      "series": "",
+      "kind": "rerun_revision",
+      "what_changed": "Re-run on the same day produced revision 2",
+      "old": null,
+      "new": null,
+      "reason": "Revision 1 (4 items) is kept in the ledger; the page shows revision 2 (3 items)",
+      "source_url": "https://ai-lifeline.org/eu/api/changes_eu.json",
+      "recorded_at": "2026-10-02 20:06:03",
+      "ledger_ref": "changes ledger EU #198"
     },
     {
       "id": "jp-changes-2026-10-02-r2-193",
@@ -2034,21 +2056,6 @@
       "ledger_ref": "changes ledger JP #192"
     },
     {
-      "id": "eu-changes-2026-10-01-r2-192",
-      "date": "2026-10-01",
-      "region": "eu",
-      "chapter": "",
-      "series": "",
-      "kind": "rerun_revision",
-      "what_changed": "Re-run on the same day produced revision 2",
-      "old": null,
-      "new": null,
-      "reason": "Revision 1 (7 items) is kept in the ledger; the page shows revision 2 (1 items)",
-      "source_url": "https://ai-lifeline.org/eu/api/changes_eu.json",
-      "recorded_at": "2026-10-01 20:58:56",
-      "ledger_ref": "changes ledger EU #192"
-    },
-    {
       "id": "eu-changes-2026-10-01-r2-193",
       "date": "2026-10-01",
       "region": "eu",
@@ -2062,6 +2069,21 @@
       "source_url": "https://ai-lifeline.org/eu/api/changes_eu.json",
       "recorded_at": "2026-10-01 20:58:56",
       "ledger_ref": "changes ledger EU #193"
+    },
+    {
+      "id": "eu-changes-2026-10-01-r2-192",
+      "date": "2026-10-01",
+      "region": "eu",
+      "chapter": "",
+      "series": "",
+      "kind": "rerun_revision",
+      "what_changed": "Re-run on the same day produced revision 2",
+      "old": null,
+      "new": null,
+      "reason": "Revision 1 (7 items) is kept in the ledger; the page shows revision 2 (1 items)",
+      "source_url": "https://ai-lifeline.org/eu/api/changes_eu.json",
+      "recorded_at": "2026-10-01 20:58:56",
+      "ledger_ref": "changes ledger EU #192"
     },
     {
       "id": "us-changes-2026-10-01-r1-422",
@@ -3729,6 +3751,14 @@
       "ledger_ref": "changes ledger JP #2"
     }
   ],
-  "count": 248,
-  "generated_at": "2026-12-13 18:04"
+  "count": 250,
+  "_note": "AI Lifeline corrections ledger (added 2026-09-03). One row per correction: automatic revisions recorded by the daily change ledgers of each edition (a provisional value replaced by a different final value; a same-day re-run that produced a different set of items) and corrections recorded by the editorial team on the operator page (with the definition-document revisions). Facts only: what changed, old, new, reason, source URL, when recorded, and where the underlying ledger row lives. Nothing is deleted from the underlying ledgers.",
+  "page": "/jp/unei/#corrections",
+  "generated_at": "2026-12-14 18:04",
+  "kinds": {
+    "definition_revision": "an indicator definition document changed version (old series kept alongside)",
+    "editorial_correction": "a correction recorded by the editorial team on the operator page after verification against the primary source",
+    "rerun_revision": "a same-day re-run produced a different set of change items; earlier rows are kept",
+    "value_revision": "a published value was replaced (e.g. provisional -> final from a refetch)"
+  }
 }
