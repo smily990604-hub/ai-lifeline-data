@@ -1,1981 +1,28 @@
 {
-  "conventions": {
-    "backfilled": "true = retrieved retrospectively after the series went live (kept apart from day-by-day observation)",
-    "definition": "doc/version/fixed_on of the frozen indicator definition; null with a note when no versioned definition exists",
-    "not_yet_measured": "value \"not_yet_measured\" means missing, not zero",
-    "attribution": "Attribute original content as \"AI Lifeline\"; keep upstream source names on every value",
-    "status": "ok / watch / alert only where a frozen machine rule exists (Japan power chapter); \"observing\" = collected, not judged; do not infer thresholds",
-    "value_status": "final = settled; provisional = may still change (same-day or incomplete observation); provisional=true mirrors it"
-  },
-  "summary": {
-    "eu": {
-      "edition_beta": {
-        "active": false,
-        "removed_on": "2026-09-17",
-        "active_from": "2026-09-03"
-      },
-      "chapters": {
-        "power": {
-          "path": "/eu/power/",
-          "status": "observing",
-          "series": {
-            "eu27_load_forecast_mwh": {
-              "unit": "MWh",
-              "provisional": true,
-              "name": "EU27 day-ahead total load FORECAST (daily energy; not actual load)",
-              "backfilled": false,
-              "observed": "2026-12-13",
-              "note": "series_kind=forecast; areas_missing=1",
-              "value_status": "provisional",
-              "definition": {
-                "version": "1.0",
-                "doc": "指標定義_EU_電力_前日負荷予測.md",
-                "fixed_on": "2026-09-03"
-              },
-              "source": "ENTSO-E Transparency Platform (data published by the European TSOs under Regulation (EU) No 543/2013)",
-              "api": "/eu/api/power_eu.json",
-              "value": 7218829.0
-            }
-          },
-          "series_kind": "forecast"
-        },
-        "disaster": {
-          "path": "/eu/disaster/",
-          "status": "observing",
-          "chapter_beta": {
-            "active": false,
-            "removed_on": "2026-09-08",
-            "active_from": "2026-09-04"
-          },
-          "series": {
-            "earthquake": {
-              "unit": "events",
-              "provisional": false,
-              "name": "Earthquakes M5.0+ per day (UTC; Europe vicinity bounding box - see definition)",
-              "backfilled": false,
-              "observed": "2026-12-12",
-              "value_status": "final",
-              "definition": {
-                "version": "1.0",
-                "doc": "指標定義_EU_気候災害.md",
-                "fixed_on": "2026-09-04"
-              },
-              "source": "U.S. Geological Survey, Earthquake Hazards Program (ComCat)",
-              "api": "/eu/api/disaster_eu.json",
-              "value": 1
-            },
-            "wildfire_annual_ledger": {
-              "unit": "entries",
-              "provisional": false,
-              "name": "Wildfire - annual burnt area (ha) and number of forest fires, EU27 sum of the EFFIS official country totals (reference ledger, annual)",
-              "backfilled": false,
-              "observed": "2026-09-04",
-              "note": "reference series (not the main series) ledger (count of entries; not a measured series)",
-              "value_status": "final",
-              "definition": {
-                "version": "1.0",
-                "doc": "指標定義_EU_気候災害.md",
-                "fixed_on": "2026-09-04"
-              },
-              "source": "European Forest Fire Information System (EFFIS), Copernicus Emergency Management Service, European Commission Joint Research Centre - country totals workbook",
-              "api": "/eu/api/disaster_eu.json",
-              "value": 10
-            }
-          }
-        },
-        "regulation": {
-          "path": "/eu/regulation/",
-          "status": "observing",
-          "series": {
-            "acts_last_30_days": {
-              "unit": "acts",
-              "provisional": false,
-              "name": "OJ L legal acts with \"artificial intelligence\" in the title, last 30 days",
-              "backfilled": false,
-              "observed": "2026-12-13",
-              "value_status": "final",
-              "definition": {
-                "version": "1.0",
-                "doc": "指標定義_EU_法規制_官報AI法令.md",
-                "fixed_on": "2026-09-03"
-              },
-              "source": "EUR-Lex, Publications Office of the European Union",
-              "api": "/eu/api/regulation_eu.json",
-              "value": 0
-            },
-            "ai_act_calendar_stages": {
-              "unit": "stages",
-              "provisional": false,
-              "name": "AI Act staged application calendar (stages listed, OJ dates)",
-              "backfilled": false,
-              "observed": "2026-09-03",
-              "note": "dates only, no interpretation; see /api/upcoming.json for the future stages",
-              "value_status": "final",
-              "definition": {
-                "version": "1.0",
-                "doc": "指標定義_EU_法規制_官報AI法令.md",
-                "fixed_on": "2026-09-03"
-              },
-              "source": "Official Journal of the European Union",
-              "api": "/eu/api/regulation_eu.json",
-              "value": 8
-            },
-            "acts_current_month": {
-              "unit": "acts",
-              "provisional": true,
-              "name": "Same, current month (month in progress)",
-              "backfilled": false,
-              "observed": "2026-12",
-              "value_status": "provisional",
-              "definition": {
-                "version": "1.0",
-                "doc": "指標定義_EU_法規制_官報AI法令.md",
-                "fixed_on": "2026-09-03"
-              },
-              "source": "EUR-Lex, Publications Office of the European Union",
-              "api": "/eu/api/regulation_eu.json",
-              "value": 0
-            }
-          }
-        },
-        "ai_readers": {
-          "note": "Weekly Cloudflare-verified AI requests to /eu/ paths (same definition as the Japan edition, path-scoped).",
-          "path": "/eu/",
-          "status": "observing",
-          "series": {
-            "week_verified": {
-              "unit": "requests",
-              "provisional": false,
-              "name": "AI readers (weekly) - AI requests to the European Union edition (/eu/ paths)",
-              "backfilled": false,
-              "observed": "2026-12-12",
-              "value_status": "final",
-              "definition": {
-                "version": "1.0",
-                "doc": "指標定義_AI読者数.md",
-                "fixed_on": "2026-08-29"
-              },
-              "source": "Cloudflare GraphQL Analytics API (httpRequestsAdaptiveGroups, edge measurement)",
-              "api": "/eu/api/ai_readers_eu.json",
-              "value": 360
-            }
-          }
-        },
-        "datacenter": {
-          "path": "/eu/datacenter/",
-          "status": "observing",
-          "chapter_beta": {
-            "active": false,
-            "removed_on": "2026-09-08",
-            "active_from": "2026-09-04"
-          },
-          "series": {
-            "electrical_equipment_production_index": {
-              "unit": "index (2021=100)",
-              "provisional": false,
-              "name": "Production index, NACE C27.1 (electric motors, generators, transformers, distribution and control apparatus), EU27, seasonally and calendar adjusted, 2021=100 (Eurostat sts_inpr_m, monthly)",
-              "backfilled": false,
-              "observed": "2026-09",
-              "value_status": "final",
-              "definition": {
-                "version": "1.0",
-                "doc": "指標定義_EU_データセンター.md",
-                "fixed_on": "2026-09-04"
-              },
-              "source": "Eurostat, Production in industry - monthly data (sts_inpr_m), NACE Rev.2 C27.1",
-              "api": "/eu/api/datacenter_eu.json",
-              "value": 106.0
-            },
-            "eed_reporting_ledger": {
-              "unit": "entries",
-              "provisional": false,
-              "name": "EU data-centre energy reporting scheme (Energy Efficiency Directive) - ledger of legal basis, publications and deadlines",
-              "backfilled": false,
-              "observed": "2026-09-04",
-              "note": "reference series (not the main series) ledger (count of entries; not a measured series)",
-              "value_status": "final",
-              "definition": {
-                "version": "1.0",
-                "doc": "指標定義_EU_データセンター.md",
-                "fixed_on": "2026-09-04"
-              },
-              "source": "European Commission, Directorate-General for Energy - European Data Centre Reporting Scheme",
-              "api": "/eu/api/datacenter_eu.json",
-              "value": 4
-            },
-            "cooling_degree_days": {
-              "unit": "degree days",
-              "provisional": false,
-              "name": "Cooling degree days, EU27 aggregate (Eurostat nrg_chdd_m, monthly)",
-              "backfilled": true,
-              "observed": "2025-12",
-              "value_status": "final",
-              "definition": {
-                "version": "1.0",
-                "doc": "指標定義_EU_データセンター.md",
-                "fixed_on": "2026-09-04"
-              },
-              "source": "Eurostat, Cooling and heating degree days by country - monthly data (nrg_chdd_m)",
-              "api": "/eu/api/datacenter_eu.json",
-              "value": 0.0
-            }
-          }
-        },
-        "market": {
-          "path": "/eu/market/",
-          "status": "observing",
-          "chapter_beta": {
-            "active": true,
-            "removed_on": null,
-            "active_from": "2026-09-04"
-          },
-          "series": {
-            "regime_calendar": {
-              "unit": "stages",
-              "provisional": false,
-              "name": "Regulation (EU) 2023/1114 on markets in crypto-assets (MiCA) - entry into force and application stages",
-              "backfilled": false,
-              "observed": "2026-09-04",
-              "note": "ledger (count of entries; not a measured series)",
-              "value_status": "final",
-              "definition": {
-                "version": "1.0",
-                "doc": "指標定義_第9章_市場参加.md",
-                "fixed_on": "2026-09-04"
-              },
-              "source": "Publications Office Cellar SPARQL (CELEX 32023R1114: work date, entry-into-force / application dates)",
-              "api": "/eu/api/market_eu.json",
-              "value": 5
-            },
-            "payment_rails": {
-              "unit": "rails",
-              "provisional": false,
-              "name": "Payment-rail ledger (EU; verified about monthly) - status per rail: available / not available / applied / not verified",
-              "backfilled": false,
-              "observed": "2026-09-04",
-              "note": "ledger (count of entries; not a measured series)",
-              "value_status": "final",
-              "definition": {
-                "version": "1.0",
-                "doc": "指標定義_第9章_市場参加.md",
-                "fixed_on": "2026-09-04"
-              },
-              "source": "AI Lifeline first-party ledger of official provider documentation",
-              "api": "/eu/api/market_eu.json",
-              "value": 6
-            },
-            "http402_attempts": {
-              "unit": "count",
-              "provisional": false,
-              "name": "HTTP 402 (payment required) responses attempted per day",
-              "backfilled": false,
-              "observed": "",
-              "note": "not_yet_measured (endpoint not implemented; placeholder until the 402 endpoint design is approved and deployed)",
-              "value_status": null,
-              "definition": {
-                "version": "1.0",
-                "doc": "指標定義_第9章_市場参加.md",
-                "fixed_on": "2026-09-04"
-              },
-              "source": "",
-              "api": "/eu/api/market_eu.json",
-              "value": "not_yet_measured"
-            },
-            "support_count": {
-              "unit": "count",
-              "provisional": true,
-              "name": "Support received by this site (cumulative count; operator self-tests excluded; daily snapshot)",
-              "backfilled": false,
-              "observed": "2026-12-13",
-              "value_status": "provisional",
-              "definition": {
-                "version": "1.0",
-                "doc": "指標定義_第9章_市場参加.md",
-                "fixed_on": "2026-09-04"
-              },
-              "source": "AI Lifeline first-party observation",
-              "api": "/eu/api/market_eu.json",
-              "value": 0
-            },
-            "http402_success": {
-              "unit": "count",
-              "provisional": false,
-              "name": "Payments completed after an HTTP 402 response, per day",
-              "backfilled": false,
-              "observed": "",
-              "note": "not_yet_measured (endpoint not implemented)",
-              "value_status": null,
-              "definition": {
-                "version": "1.0",
-                "doc": "指標定義_第9章_市場参加.md",
-                "fixed_on": "2026-09-04"
-              },
-              "source": "",
-              "api": "/eu/api/market_eu.json",
-              "value": "not_yet_measured"
-            },
-            "legal_status_ledger": {
-              "unit": "entries",
-              "provisional": false,
-              "name": "Reference ledger (annual): current law and pending deliberations on the contractual capacity and liability attribution of AI agents",
-              "backfilled": false,
-              "observed": "2026-09-04",
-              "note": "reference series (not the main series) ledger (count of entries; not a measured series)",
-              "value_status": "final",
-              "definition": {
-                "version": "1.0",
-                "doc": "指標定義_第9章_市場参加.md",
-                "fixed_on": "2026-09-04"
-              },
-              "source": "Statutes and government documents (URL on each row)",
-              "api": "/eu/api/market_eu.json",
-              "value": 3
-            }
-          }
-        },
-        "fiscal": {
-          "path": "/eu/fiscal/",
-          "status": "observing",
-          "chapter_beta": {
-            "active": false,
-            "removed_on": "2026-09-08",
-            "active_from": "2026-09-04"
-          },
-          "series": {
-            "gov_net_lending_pct_gdp": {
-              "unit": "% of GDP",
-              "provisional": false,
-              "name": "General government net lending (+) / net borrowing (-), EU27, % of GDP, not seasonally adjusted (Eurostat gov_10q_ggnfa, quarterly)",
-              "backfilled": true,
-              "observed": "2026-Q2",
-              "value_status": "final",
-              "definition": {
-                "version": "1.0",
-                "doc": "指標定義_EU_財政.md",
-                "fixed_on": "2026-09-04"
-              },
-              "source": "Eurostat, Quarterly non-financial accounts for general government (gov_10q_ggnfa)",
-              "api": "/eu/api/fiscal_eu.json",
-              "value": -3.2
-            },
-            "euro_area_yield_10y": {
-              "unit": "%",
-              "provisional": false,
-              "name": "Euro area yield curve - AAA-rated central government bonds, 10-year spot rate, % per annum (ECB, business daily)",
-              "backfilled": false,
-              "observed": "2026-12-10",
-              "value_status": "final",
-              "definition": {
-                "version": "1.0",
-                "doc": "指標定義_EU_財政.md",
-                "fixed_on": "2026-09-04"
-              },
-              "source": "European Central Bank (ECB), Euro area yield curves",
-              "api": "/eu/api/fiscal_eu.json",
-              "value": 3.2007
-            },
-            "gov_debt_pct_gdp": {
-              "unit": "% of GDP",
-              "provisional": true,
-              "name": "General government gross debt (Maastricht), EU27, % of GDP (Eurostat gov_10q_ggdebt, quarterly)",
-              "backfilled": true,
-              "observed": "2026-Q2",
-              "value_status": "provisional",
-              "definition": {
-                "version": "1.0",
-                "doc": "指標定義_EU_財政.md",
-                "fixed_on": "2026-09-04"
-              },
-              "source": "Eurostat, Quarterly government debt (gov_10q_ggdebt)",
-              "api": "/eu/api/fiscal_eu.json",
-              "value": 82.9
-            }
-          }
-        }
-      },
-      "region": "eu",
-      "generated": "2026-12-13 20:06"
-    },
-    "jp": {
-      "edition_beta": null,
-      "chapters": {
-        "power": {
-          "status_rule": "ok>=8% / watch 5-8% / alert <5% (status_criteria.json v2.2, input = latest national minimum incl. today provisional)",
-          "status": "ok",
-          "series": {
-            "vulnerability_01_days_lt8": {
-              "unit": "日",
-              "provisional": true,
-              "name": "広域予備率が警戒水準を下回った日数",
-              "backfilled": false,
-              "observed": "2026-12",
-              "note": "current month partial: observed 14/31 days",
-              "value_status": "provisional",
-              "definition": {
-                "version": "1.0",
-                "doc": "指標定義_脆弱性01_電力予備率警戒日数.md",
-                "fixed_on": "2026-08-22"
-              },
-              "source": "電力広域的運営推進機関「広域予備率Web公表システム」",
-              "api": "/jp/api/vulnerability_jp.json",
-              "value": 10
-            },
-            "jepx_system_avg": {
-              "unit": "円/kWh",
-              "provisional": false,
-              "name": "JEPXスポット システムプライス平均",
-              "backfilled": false,
-              "observed": "2026-12-15",
-              "value_status": "final",
-              "definition": {
-                "note": "No versioned indicator definition exists for this series (status observing: collected, not judged).",
-                "version": null,
-                "doc": null
-              },
-              "source": "JEPX スポット市場取引結果",
-              "api": "/jp/api/power_jp.json",
-              "value": 25.37
-            },
-            "reserve_national_min": {
-              "unit": "%",
-              "provisional": false,
-              "name": "広域予備率（全国最小・確定最終日）",
-              "backfilled": false,
-              "observed": "2026-12-13",
-              "note": "today_provisional=8.41 (2026-12-14; includes forecast slots from 12:30, replaced by refetch)",
-              "value_status": "final",
-              "definition": {
-                "version": "2.2 (criteria) / 1.0 (indicator)",
-                "doc": "判定規則 status_criteria（判定入力）／指標定義_脆弱性01_電力予備率警戒日数.md",
-                "fixed_on": "2026-08-23"
-              },
-              "source": "OCCTO 広域予備率Web公表システム",
-              "api": "/jp/api/power_jp.json",
-              "value": 10.06
-            }
-          },
-          "path": "/jp/denryoku/"
-        },
-        "gpu": {
-          "path": "/jp/gpu/",
-          "status": "observing",
-          "series": {
-            "sakura_vrt_h100": {
-              "unit": "円/時（税込）",
-              "provisional": false,
-              "name": "H100 時間単価（さくらインターネット 高火力 VRT）",
-              "backfilled": false,
-              "observed": "2026-12-12",
-              "value_status": "final",
-              "definition": {
-                "note": "No versioned indicator definition exists for this series (status observing: collected, not judged).",
-                "version": null,
-                "doc": null
-              },
-              "source": "さくらインターネット 公式料金ページの自前確認（週次）",
-              "api": "/jp/api/gpu_jp.json",
-              "value": 990.0
-            },
-            "conoha_gpu_h100": {
-              "unit": "円/時（税込）",
-              "provisional": false,
-              "name": "H100 時間単価（GMOインターネット ConoHa GPUサーバー）",
-              "backfilled": false,
-              "observed": "2026-12-12",
-              "value_status": "final",
-              "definition": {
-                "note": "No versioned indicator definition exists for this series (status observing: collected, not judged).",
-                "version": null,
-                "doc": null
-              },
-              "source": "GMOインターネット 公式料金ページの自前確認（週次）",
-              "api": "/jp/api/gpu_jp.json",
-              "value": 1398.0
-            }
-          }
-        },
-        "datacenter": {
-          "path": "/jp/datacenter/",
-          "status": "observing",
-          "chapter_beta": {
-            "active": false,
-            "removed_on": "2026-09-03",
-            "active_from": "2026-08-30"
-          },
-          "series": {
-            "cooling_degree_days": {
-              "unit": "",
-              "provisional": false,
-              "name": "冷却度日（基準18.3℃=65°F・米国版CPCと同一基準・5地点平均：東京/大阪/名古屋/福岡/札幌）",
-              "backfilled": false,
-              "observed": "2026-12-13",
-              "value_status": "final",
-              "definition": {
-                "version": "1.0",
-                "doc": "指標定義_第6章_データセンター_JP.md",
-                "fixed_on": "2026-08-30"
-              },
-              "source": "Japan Meteorological Agency (気象庁「過去の気象データ」)",
-              "api": "/jp/api/datacenter_jp.json",
-              "value": 0.0
-            },
-            "transformer_capacity_index": {
-              "unit": "",
-              "provisional": false,
-              "name": "変圧器の生産能力指数（標準変圧器・2020年=100・月次）— 参考系列",
-              "backfilled": false,
-              "observed": "2026-06",
-              "note": "reference series (not the main series)",
-              "value_status": "final",
-              "definition": {
-                "version": "1.0",
-                "doc": "指標定義_第6章_データセンター_JP.md",
-                "fixed_on": "2026-08-30"
-              },
-              "source": "経済産業省 生産動態統計（機械統計）参考・生産能力指数",
-              "api": "/jp/api/datacenter_jp.json",
-              "value": 89.8
-            },
-            "transformer_production": {
-              "unit": "",
-              "provisional": false,
-              "name": "変圧器の生産金額（経産省 生産動態統計・月次・百万円）— リードタイムの代理指標",
-              "backfilled": false,
-              "observed": "2025-12",
-              "value_status": "final",
-              "definition": {
-                "version": "1.0",
-                "doc": "指標定義_第6章_データセンター_JP.md",
-                "fixed_on": "2026-08-30"
-              },
-              "source": "METI, Current Production Statistics (経産省「生産動態統計」機械統計)",
-              "api": "/jp/api/datacenter_jp.json",
-              "value": 21369.0
-            }
-          }
-        },
-        "regulation": {
-          "path": "/jp/houkisei/",
-          "status": "observing",
-          "series": {
-            "vulnerability_03_under_30": {
-              "unit": "件",
-              "provisional": false,
-              "name": "意見提出期間が30日未満のパブコメ案件数",
-              "backfilled": false,
-              "observed": "2026-12",
-              "note": "cases this month: 8",
-              "value_status": "final",
-              "definition": {
-                "version": "1.0",
-                "doc": "指標定義_脆弱性03_法規制パブコメ短期間案件数.md",
-                "fixed_on": "2026-08-22"
-              },
-              "source": "e-Govパブリック・コメント（意見公募）一覧",
-              "api": "/jp/api/vulnerability_regulation_jp.json",
-              "value": 0
-            },
-            "open_consultations": {
-              "unit": "件",
-              "provisional": false,
-              "name": "AIの生存条件に関わる募集中パブコメ",
-              "backfilled": false,
-              "observed": "2026-12-14",
-              "value_status": "final",
-              "definition": {
-                "note": "No versioned indicator definition exists for this series (status observing: collected, not judged).",
-                "version": null,
-                "doc": null
-              },
-              "source": "e-Gov パブリック・コメント（自前観測・毎日）",
-              "api": "/jp/api/pubcomment.json",
-              "value": 12
-            }
-          }
-        },
-        "ai_readers": {
-          "note": "Sixth observed value (not a chapter): weekly Cloudflare-verified AI requests to this site.",
-          "path": "/jp/",
-          "status": "observing",
-          "series": {
-            "week_verified": {
-              "unit": "リクエスト",
-              "provisional": true,
-              "name": "AI読者数（週次）— 本サイトを読みに来たAIリクエスト数",
-              "backfilled": false,
-              "observed": "2026-12-13",
-              "note": "week 17 (2026-12-13..2026-12-19); unverified 4 listed separately",
-              "value_status": "provisional",
-              "definition": {
-                "version": "1.0",
-                "doc": "指標定義_AI読者数.md",
-                "fixed_on": "2026-08-29"
-              },
-              "source": "Cloudflare GraphQL Analytics API（httpRequestsAdaptiveGroups・エッジ計測）",
-              "api": "/jp/api/ai_readers_jp.json",
-              "value": 460
-            }
-          }
-        },
-        "data": {
-          "path": "/jp/data/",
-          "status": "observing",
-          "series": {
-            "block_all_Google-Extended": {
-              "unit": "件",
-              "provisional": false,
-              "name": "Google-Extended 全面拒否サイト数（解析成功 25／パネル 26）",
-              "backfilled": false,
-              "observed": "2026-12-01",
-              "value_status": "final",
-              "definition": {
-                "note": "No versioned indicator definition exists for this series (status observing: collected, not judged).",
-                "version": null,
-                "doc": null
-              },
-              "source": "自前robots.txt巡回（月次）",
-              "api": "/jp/api/data_jp.json",
-              "value": 9
-            },
-            "block_all_ClaudeBot": {
-              "unit": "件",
-              "provisional": false,
-              "name": "ClaudeBot 全面拒否サイト数（解析成功 25／パネル 26）",
-              "backfilled": false,
-              "observed": "2026-12-01",
-              "value_status": "final",
-              "definition": {
-                "note": "No versioned indicator definition exists for this series (status observing: collected, not judged).",
-                "version": null,
-                "doc": null
-              },
-              "source": "自前robots.txt巡回（月次）",
-              "api": "/jp/api/data_jp.json",
-              "value": 9
-            },
-            "block_all_CCBot": {
-              "unit": "件",
-              "provisional": false,
-              "name": "CCBot 全面拒否サイト数（解析成功 25／パネル 26）",
-              "backfilled": false,
-              "observed": "2026-12-01",
-              "value_status": "final",
-              "definition": {
-                "note": "No versioned indicator definition exists for this series (status observing: collected, not judged).",
-                "version": null,
-                "doc": null
-              },
-              "source": "自前robots.txt巡回（月次）",
-              "api": "/jp/api/data_jp.json",
-              "value": 9
-            },
-            "block_all_Bytespider": {
-              "unit": "件",
-              "provisional": false,
-              "name": "Bytespider 全面拒否サイト数（解析成功 25／パネル 26）",
-              "backfilled": false,
-              "observed": "2026-12-01",
-              "value_status": "final",
-              "definition": {
-                "note": "No versioned indicator definition exists for this series (status observing: collected, not judged).",
-                "version": null,
-                "doc": null
-              },
-              "source": "自前robots.txt巡回（月次）",
-              "api": "/jp/api/data_jp.json",
-              "value": 10
-            },
-            "block_all_meta-externalagent": {
-              "unit": "件",
-              "provisional": false,
-              "name": "meta-externalagent 全面拒否サイト数（解析成功 25／パネル 26）",
-              "backfilled": false,
-              "observed": "2026-12-01",
-              "value_status": "final",
-              "definition": {
-                "note": "No versioned indicator definition exists for this series (status observing: collected, not judged).",
-                "version": null,
-                "doc": null
-              },
-              "source": "自前robots.txt巡回（月次）",
-              "api": "/jp/api/data_jp.json",
-              "value": 9
-            },
-            "block_all_GPTBot": {
-              "unit": "件",
-              "provisional": false,
-              "name": "GPTBot 全面拒否サイト数（解析成功 25／パネル 26）",
-              "backfilled": false,
-              "observed": "2026-12-01",
-              "value_status": "final",
-              "definition": {
-                "note": "No versioned indicator definition exists for this series (status observing: collected, not judged).",
-                "version": null,
-                "doc": null
-              },
-              "source": "自前robots.txt巡回（月次）",
-              "api": "/jp/api/data_jp.json",
-              "value": 9
-            },
-            "vulnerability_02_block_all": {
-              "unit": "サイト",
-              "provisional": false,
-              "name": "主要AIクローラーを全面拒否しているサイト数",
-              "backfilled": false,
-              "observed": "2026-12-01",
-              "value_status": "final",
-              "definition": {
-                "version": "1.0",
-                "doc": "指標定義_脆弱性02_データクローラー全面拒否サイト数.md",
-                "fixed_on": "2026-08-22"
-              },
-              "source": "国内主要サイトのrobots.txt（自前巡回）",
-              "api": "/jp/api/vulnerability_data_jp.json",
-              "value": 8
-            },
-            "block_all_PerplexityBot": {
-              "unit": "件",
-              "provisional": false,
-              "name": "PerplexityBot 全面拒否サイト数（解析成功 25／パネル 26）",
-              "backfilled": false,
-              "observed": "2026-12-01",
-              "value_status": "final",
-              "definition": {
-                "note": "No versioned indicator definition exists for this series (status observing: collected, not judged).",
-                "version": null,
-                "doc": null
-              },
-              "source": "自前robots.txt巡回（月次）",
-              "api": "/jp/api/data_jp.json",
-              "value": 8
-            },
-            "opendata_count": {
-              "unit": "件",
-              "provisional": false,
-              "name": "e-Govデータポータル データセット総数",
-              "backfilled": false,
-              "observed": "2026-12-01",
-              "value_status": "final",
-              "definition": {
-                "note": "No versioned indicator definition exists for this series (status observing: collected, not judged).",
-                "version": null,
-                "doc": null
-              },
-              "source": "e-Govデータポータル CKAN API（公共データ利用規約PDL1.0）",
-              "api": "/jp/api/data_jp.json",
-              "value": 18834
-            },
-            "block_all_Applebot-Extended": {
-              "unit": "件",
-              "provisional": false,
-              "name": "Applebot-Extended 全面拒否サイト数（解析成功 25／パネル 26）",
-              "backfilled": false,
-              "observed": "2026-12-01",
-              "value_status": "final",
-              "definition": {
-                "note": "No versioned indicator definition exists for this series (status observing: collected, not judged).",
-                "version": null,
-                "doc": null
-              },
-              "source": "自前robots.txt巡回（月次）",
-              "api": "/jp/api/data_jp.json",
-              "value": 9
-            }
-          }
-        },
-        "disaster": {
-          "path": "/jp/disaster/",
-          "status": "observing",
-          "chapter_beta": {
-            "active": false,
-            "removed_on": "2026-09-03",
-            "active_from": "2026-08-30"
-          },
-          "series": {
-            "typhoon": {
-              "unit": "",
-              "provisional": false,
-              "name": "台風解析・予報情報が存在した日（1/0・日次）",
-              "backfilled": false,
-              "observed": "2026-12-13",
-              "note": "today_provisional=0 (as of 2026-12-14 18:02; replaced by tomorrow's recount)",
-              "value_status": "final",
-              "definition": {
-                "version": "1.0",
-                "doc": "指標定義_第8章_気候災害.md",
-                "fixed_on": "2026-08-30"
-              },
-              "source": "Japan Meteorological Agency, JMA XML feed (気象庁防災情報XML)",
-              "api": "/jp/api/disaster_jp.json",
-              "value": 0
-            },
-            "heavy_rain_flood": {
-              "unit": "",
-              "provisional": false,
-              "name": "大雨特別警報・洪水警報を含む警報電文数（日次）",
-              "backfilled": false,
-              "observed": "2026-12-13",
-              "note": "today_provisional=0 (as of 2026-12-14 18:02; replaced by tomorrow's recount)",
-              "value_status": "final",
-              "definition": {
-                "version": "1.0",
-                "doc": "指標定義_第8章_気候災害.md",
-                "fixed_on": "2026-08-30"
-              },
-              "source": "Japan Meteorological Agency, JMA XML feed (気象庁防災情報XML)",
-              "api": "/jp/api/disaster_jp.json",
-              "value": 0
-            },
-            "extreme_heat": {
-              "unit": "",
-              "provisional": false,
-              "name": "猛暑日（日最高気温35℃以上・気象庁定義）の地点数（対象5地点：東京・大阪・名古屋・福岡・札幌）",
-              "backfilled": false,
-              "observed": "2026-12-13",
-              "value_status": "final",
-              "definition": {
-                "version": "1.0",
-                "doc": "指標定義_第8章_気候災害.md",
-                "fixed_on": "2026-08-30"
-              },
-              "source": "Japan Meteorological Agency (気象庁「過去の気象データ」)",
-              "api": "/jp/api/disaster_jp.json",
-              "value": 0
-            },
-            "earthquake": {
-              "unit": "",
-              "provisional": false,
-              "name": "最大震度5弱以上の地震件数（日次・JST）",
-              "backfilled": false,
-              "observed": "2026-12-13",
-              "note": "today_provisional=0 (as of 2026-12-14 18:02; replaced by tomorrow's recount)",
-              "value_status": "final",
-              "definition": {
-                "version": "1.0",
-                "doc": "指標定義_第8章_気候災害.md",
-                "fixed_on": "2026-08-30"
-              },
-              "source": "Japan Meteorological Agency, JMA XML feed (気象庁防災情報XML)",
-              "api": "/jp/api/disaster_jp.json",
-              "value": 0
-            }
-          }
-        },
-        "water": {
-          "path": "/jp/mizu/",
-          "status": "observing",
-          "series": {
-            "wue_disclosed": {
-              "unit": "社",
-              "provisional": false,
-              "name": "WUE数値まで開示（15社中）",
-              "backfilled": false,
-              "observed": "2026-08-21",
-              "value_status": "final",
-              "definition": {
-                "note": "No versioned indicator definition exists for this series (status observing: collected, not judged).",
-                "version": null,
-                "doc": null
-              },
-              "source": "各社公式サステナ情報の自前確認（月次・台帳 water_panel.json）",
-              "api": "/jp/api/water_jp.json",
-              "value": 4
-            },
-            "volume_disclosed": {
-              "unit": "社",
-              "provisional": false,
-              "name": "取水量・総量レベルの開示",
-              "backfilled": false,
-              "observed": "2026-08-21",
-              "value_status": "final",
-              "definition": {
-                "note": "No versioned indicator definition exists for this series (status observing: collected, not judged).",
-                "version": null,
-                "doc": null
-              },
-              "source": "同",
-              "api": "/jp/api/water_jp.json",
-              "value": 7
-            }
-          }
-        },
-        "market": {
-          "path": "/jp/market/",
-          "status": "observing",
-          "chapter_beta": {
-            "active": true,
-            "removed_on": null,
-            "active_from": "2026-09-04"
-          },
-          "series": {
-            "regime_calendar": {
-              "unit": "段階",
-              "provisional": false,
-              "name": "資金決済に関する法律（ステーブルコイン＝電子決済手段）の改正の施行段階",
-              "backfilled": false,
-              "observed": "2026-09-04",
-              "note": "ledger (count of entries; not a measured series)",
-              "value_status": "final",
-              "definition": {
-                "version": "1.0",
-                "doc": "指標定義_第9章_市場参加.md",
-                "fixed_on": "2026-09-04"
-              },
-              "source": "e-Gov 法令検索 法令API（法令ID 421AC0000000059 の改正履歴）",
-              "api": "/jp/api/market_jp.json",
-              "value": 9
-            },
-            "payment_rails": {
-              "unit": "経路",
-              "provisional": false,
-              "name": "決済レール台帳（jp・月次確認）— 各経路の状態：可／不可／申請中／未確認",
-              "backfilled": false,
-              "observed": "2026-09-04",
-              "note": "ledger (count of entries; not a measured series)",
-              "value_status": "final",
-              "definition": {
-                "version": "1.0",
-                "doc": "指標定義_第9章_市場参加.md",
-                "fixed_on": "2026-09-04"
-              },
-              "source": "AI Lifeline first-party ledger of official provider documentation",
-              "api": "/jp/api/market_jp.json",
-              "value": 6
-            },
-            "http402_attempts": {
-              "unit": "回",
-              "provisional": false,
-              "name": "HTTP 402（支払い要求）応答の試行数（日次）",
-              "backfilled": false,
-              "observed": "",
-              "note": "not_yet_measured (endpoint not implemented; placeholder until the 402 endpoint design is approved and deployed)",
-              "value_status": null,
-              "definition": {
-                "version": "1.0",
-                "doc": "指標定義_第9章_市場参加.md",
-                "fixed_on": "2026-09-04"
-              },
-              "source": "",
-              "api": "/jp/api/market_jp.json",
-              "value": "not_yet_measured"
-            },
-            "support_count": {
-              "unit": "回",
-              "provisional": true,
-              "name": "本サイトの支援回数（累計・運営者の自己テストを除外・日次スナップショット）",
-              "backfilled": false,
-              "observed": "2026-12-14",
-              "value_status": "provisional",
-              "definition": {
-                "version": "1.0",
-                "doc": "指標定義_第9章_市場参加.md",
-                "fixed_on": "2026-09-04"
-              },
-              "source": "AI Lifeline first-party observation",
-              "api": "/jp/api/market_jp.json",
-              "value": 0
-            },
-            "http402_success": {
-              "unit": "回",
-              "provisional": false,
-              "name": "HTTP 402 応答からの支払い成功数（日次）",
-              "backfilled": false,
-              "observed": "",
-              "note": "not_yet_measured (endpoint not implemented)",
-              "value_status": null,
-              "definition": {
-                "version": "1.0",
-                "doc": "指標定義_第9章_市場参加.md",
-                "fixed_on": "2026-09-04"
-              },
-              "source": "",
-              "api": "/jp/api/market_jp.json",
-              "value": "not_yet_measured"
-            },
-            "legal_status_ledger": {
-              "unit": "件",
-              "provisional": false,
-              "name": "参考台帳（年次）：AIエージェントの契約主体性・責任帰属に関する現行法と審議状況",
-              "backfilled": false,
-              "observed": "2026-09-04",
-              "note": "reference series (not the main series) ledger (count of entries; not a measured series)",
-              "value_status": "final",
-              "definition": {
-                "version": "1.0",
-                "doc": "指標定義_第9章_市場参加.md",
-                "fixed_on": "2026-09-04"
-              },
-              "source": "法令・政府文書（各行にURL）",
-              "api": "/jp/api/market_jp.json",
-              "value": 2
-            }
-          }
-        },
-        "fiscal": {
-          "path": "/jp/fiscal/",
-          "status": "observing",
-          "chapter_beta": {
-            "active": false,
-            "removed_on": "2026-09-03",
-            "active_from": "2026-08-30"
-          },
-          "series": {
-            "jgb_yield": {
-              "unit": "",
-              "provisional": false,
-              "name": "国債金利（半年複利・%）— 主表示は10年",
-              "backfilled": false,
-              "observed": "2026-12-11",
-              "value_status": "final",
-              "definition": {
-                "version": "1.0",
-                "doc": "指標定義_第7章_財政.md",
-                "fixed_on": "2026-08-30"
-              },
-              "source": "Ministry of Finance, Japan — JGB market yields (財務省「国債金利情報」)",
-              "api": "/jp/api/fiscal_jp.json",
-              "value": 2.586
-            }
-          }
-        }
-      },
-      "region": "jp",
-      "generated": "2026-12-14 10:35"
-    },
-    "sg": {
-      "edition_beta": {
-        "active": false,
-        "removed_on": "2026-10-05",
-        "active_from": "2026-10-03"
-      },
-      "chapters": {
-        "water": {
-          "path": "/sg/water/",
-          "status": "observing",
-          "chapter_beta": null,
-          "series": {
-            "potable_water_sold_total": {
-              "unit": "million cubic metres",
-              "provisional": false,
-              "name": "Sales of potable water, total, annual",
-              "backfilled": true,
-              "observed": "2025",
-              "value_status": "final",
-              "definition": {
-                "version": "1.0 (draft)",
-                "doc": "指標定義_SG_水章_年次台帳_v1.0案.md",
-                "fixed_on": "2026-10-01"
-              },
-              "source": "Singapore Department of Statistics (SingStat), Water Sales, Annual (source: MSE / PUB), via data.gov.sg",
-              "api": "/sg/api/water_sg.json",
-              "value": 515.5
-            },
-            "water_price_non_domestic": {
-              "unit": "S$/m3",
-              "provisional": false,
-              "name": "Potable water price, non-domestic users (S$/m3, excl. GST)",
-              "backfilled": false,
-              "observed": "2026",
-              "value_status": "final",
-              "definition": {
-                "version": "1.0 (draft)",
-                "doc": "指標定義_SG_水章_年次台帳_v1.0案.md",
-                "fixed_on": "2026-10-01"
-              },
-              "source": "Singapore Department of Statistics (SingStat), Water Prices, Annual (source: MSE / PUB), via data.gov.sg",
-              "api": "/sg/api/water_sg.json",
-              "value": 3.24
-            },
-            "water_price_newater": {
-              "unit": "S$/m3",
-              "provisional": false,
-              "name": "NEWater price (S$/m3, excl. GST)",
-              "backfilled": false,
-              "observed": "2026",
-              "value_status": "final",
-              "definition": {
-                "version": "1.0 (draft)",
-                "doc": "指標定義_SG_水章_年次台帳_v1.0案.md",
-                "fixed_on": "2026-10-01"
-              },
-              "source": "Singapore Department of Statistics (SingStat), Water Prices, Annual (source: MSE / PUB), via data.gov.sg",
-              "api": "/sg/api/water_sg.json",
-              "value": 2.5
-            },
-            "newater_sold": {
-              "unit": "million cubic metres",
-              "provisional": false,
-              "name": "Volume of NEWater sold, annual",
-              "backfilled": true,
-              "observed": "2025",
-              "value_status": "final",
-              "definition": {
-                "version": "1.0 (draft)",
-                "doc": "指標定義_SG_水章_年次台帳_v1.0案.md",
-                "fixed_on": "2026-10-01"
-              },
-              "source": "PUB, Singapore's National Water Agency, Volume of NEWater sold, Annual, via data.gov.sg",
-              "api": "/sg/api/water_sg.json",
-              "value": 153.8
-            },
-            "potable_water_sold_non_domestic": {
-              "unit": "million cubic metres",
-              "provisional": false,
-              "name": "Volume of potable water sold, non-domestic, annual",
-              "backfilled": true,
-              "observed": "2025",
-              "value_status": "final",
-              "definition": {
-                "version": "1.0 (draft)",
-                "doc": "指標定義_SG_水章_年次台帳_v1.0案.md",
-                "fixed_on": "2026-10-01"
-              },
-              "source": "PUB, Singapore's National Water Agency, Volume of Potable Water sold, Annual, via data.gov.sg",
-              "api": "/sg/api/water_sg.json",
-              "value": 211.1
-            },
-            "water_price_domestic_0_40": {
-              "unit": "S$/m3",
-              "provisional": false,
-              "name": "Potable water price, domestic users, first 40 cubic metres (S$/m3, excl. GST)",
-              "backfilled": false,
-              "observed": "2026",
-              "value_status": "final",
-              "definition": {
-                "version": "1.0 (draft)",
-                "doc": "指標定義_SG_水章_年次台帳_v1.0案.md",
-                "fixed_on": "2026-10-01"
-              },
-              "source": "Singapore Department of Statistics (SingStat), Water Prices, Annual (source: MSE / PUB), via data.gov.sg",
-              "api": "/sg/api/water_sg.json",
-              "value": 3.24
-            },
-            "potable_water_sold_domestic": {
-              "unit": "million cubic metres",
-              "provisional": false,
-              "name": "Volume of potable water sold, domestic, annual",
-              "backfilled": true,
-              "observed": "2025",
-              "value_status": "final",
-              "definition": {
-                "version": "1.0 (draft)",
-                "doc": "指標定義_SG_水章_年次台帳_v1.0案.md",
-                "fixed_on": "2026-10-01"
-              },
-              "source": "PUB, Singapore's National Water Agency, Volume of Potable Water sold, Annual, via data.gov.sg",
-              "api": "/sg/api/water_sg.json",
-              "value": 304.4
-            }
-          }
-        },
-        "power": {
-          "path": "/sg/power/",
-          "status": "observing",
-          "chapter_beta": null,
-          "series": {
-            "electricity_generation_monthly": {
-              "unit": "GWh",
-              "provisional": false,
-              "name": "Electricity generation, Singapore, monthly total",
-              "backfilled": true,
-              "observed": "2026-08",
-              "value_status": "final",
-              "definition": {
-                "version": "1.0 (draft)",
-                "doc": "指標定義_SG_電力_月次発電量_v1.0案.md",
-                "fixed_on": "2026-10-01"
-              },
-              "source": "Singapore Department of Statistics (SingStat), Electricity Generation, Monthly (source: Energy Market Authority), via data.gov.sg",
-              "api": "/sg/api/power_sg.json",
-              "value": 5526.4
-            }
-          }
-        },
-        "ai_readers": {
-          "note": "Weekly Cloudflare-verified AI requests to /sg/ paths (same definition as the Japan edition, path-scoped).",
-          "path": "/sg/",
-          "status": "observing",
-          "series": {
-            "week_verified": {
-              "unit": "requests",
-              "provisional": true,
-              "name": "AI readers (weekly) - AI requests to the Singapore edition (/sg/ paths)",
-              "backfilled": false,
-              "observed": "2026-12-13",
-              "value_status": "provisional",
-              "definition": {
-                "version": "1.0",
-                "doc": "指標定義_AI読者数.md",
-                "fixed_on": "2026-08-29"
-              },
-              "source": "Cloudflare GraphQL Analytics API (httpRequestsAdaptiveGroups, edge measurement)",
-              "api": "/sg/api/ai_readers_sg.json",
-              "value": 18
-            }
-          }
-        },
-        "reference": {
-          "path": "/sg/",
-          "status": "reference",
-          "chapter_beta": null,
-          "series": {
-            "population_total": {
-              "unit": "persons",
-              "provisional": false,
-              "name": "Total population, end June, annual",
-              "backfilled": false,
-              "observed": "2026",
-              "note": "reference series (not the main series)",
-              "value_status": "final",
-              "definition": {
-                "version": "1.0 (draft)",
-                "doc": "指標定義_SG_水章_年次台帳_v1.0案.md",
-                "fixed_on": "2026-10-01"
-              },
-              "source": "Singapore Department of Statistics (SingStat), Indicators On Population, Annual, via data.gov.sg",
-              "api": "/sg/api/reference_sg.json",
-              "value": 6208523.0
-            },
-            "population_resident": {
-              "unit": "persons",
-              "provisional": false,
-              "name": "Resident population, end June, annual",
-              "backfilled": false,
-              "observed": "2026",
-              "note": "reference series (not the main series)",
-              "value_status": "final",
-              "definition": {
-                "version": "1.0 (draft)",
-                "doc": "指標定義_SG_水章_年次台帳_v1.0案.md",
-                "fixed_on": "2026-10-01"
-              },
-              "source": "Singapore Department of Statistics (SingStat), Indicators On Population, Annual, via data.gov.sg",
-              "api": "/sg/api/reference_sg.json",
-              "value": 4231524.0
-            }
-          }
-        }
-      },
-      "region": "sg",
-      "generated": "2026-12-14 07:30"
-    },
-    "us": {
-      "edition_beta": {
-        "active": false,
-        "removed_on": "2026-09-02",
-        "active_from": "2026-08-29"
-      },
-      "chapters": {
-        "power": {
-          "path": "/us/power/",
-          "status": "observing",
-          "series": {
-            "us48_demand_mwh": {
-              "unit": "MWh",
-              "provisional": true,
-              "name": "US Lower 48 electricity demand (daily total)",
-              "backfilled": false,
-              "observed": "2026-12-13",
-              "note": "breakdown by EIA region / balancing authority is machine-readable only (power_us.json.breakdown)",
-              "value_status": "provisional",
-              "definition": {
-                "note": "No versioned indicator definition exists for this series (status observing: collected, not judged).",
-                "version": null,
-                "doc": null
-              },
-              "source": "U.S. Energy Information Administration, Hourly Electric Grid Monitor (Form EIA-930)",
-              "api": "/us/api/power_us.json",
-              "value": 11146882.0
-            },
-            "us48_netgen_mwh": {
-              "unit": "MWh",
-              "provisional": false,
-              "name": "US Lower 48 net generation (daily total)",
-              "backfilled": false,
-              "observed": "2026-12-12",
-              "value_status": "final",
-              "definition": {
-                "note": "No versioned indicator definition exists for this series (status observing: collected, not judged).",
-                "version": null,
-                "doc": null
-              },
-              "source": "U.S. Energy Information Administration, Hourly Electric Grid Monitor (Form EIA-930)",
-              "api": "/us/api/power_us.json",
-              "value": 11042620.0
-            }
-          }
-        },
-        "gpu": {
-          "path": "/us/gpu/",
-          "status": "observing",
-          "chapter_beta": {
-            "active": false,
-            "removed_on": "2026-09-08",
-            "active_from": "2026-09-04"
-          },
-          "series": {
-            "h100_ondemand_price_weekly": {
-              "unit": "USD per GPU-hour",
-              "provisional": false,
-              "name": "Public on-demand price of one NVIDIA H100 SXM, per GPU-hour, USD (Lambda public pricing page; weekly first-party snapshot; one provider = a sample, not a market)",
-              "backfilled": false,
-              "observed": "2026-12-10",
-              "value_status": "final",
-              "definition": {
-                "version": "1.0",
-                "doc": "指標定義_US_GPU章.md",
-                "fixed_on": "2026-09-04"
-              },
-              "source": "Lambda public pricing page (first-party weekly check)",
-              "api": "/us/api/gpu_us.json",
-              "value": 4.69
-            },
-            "token_prices_tracked": {
-              "unit": "USD per 1M tokens",
-              "provisional": false,
-              "name": "Published inference token prices, tracked models (USD per 1M tokens, list price; weekly first-party check; definition v1.0 shared with the Japan edition; world background)",
-              "backfilled": false,
-              "observed": "2026-12-14 18:01",
-              "note": "reference series (not the main series) ledger (count of entries; not a measured series)",
-              "value_status": "final",
-              "definition": {
-                "version": "1.0",
-                "doc": "指標定義_US_GPU章.md",
-                "fixed_on": "2026-09-04"
-              },
-              "source": "Official pricing pages of each provider (figures only; definition v1.0)",
-              "api": "/us/api/gpu_us.json",
-              "value": 4
-            },
-            "doe_lbnl_energy_ledger": {
-              "unit": "entries",
-              "provisional": false,
-              "name": "DOE / LBNL 2024 United States Data Center Energy Usage Report - figures as quoted by DOE (ledger)",
-              "backfilled": false,
-              "observed": "2026-09-04",
-              "note": "reference series (not the main series) ledger (count of entries; not a measured series)",
-              "value_status": "final",
-              "definition": {
-                "version": "1.0",
-                "doc": "指標定義_US_GPU章.md",
-                "fixed_on": "2026-09-04"
-              },
-              "source": "U.S. Department of Energy (announcement of the LBNL report)",
-              "api": "/us/api/gpu_us.json",
-              "value": 3
-            },
-            "cloud_capex_quarterly": {
-              "unit": "million USD",
-              "provisional": true,
-              "name": "Capital expenditure reported in SEC filings by 4 major cloud operators, sum per calendar quarter (million USD; payments to acquire PP&E / productive assets as tagged by each filer)",
-              "backfilled": false,
-              "observed": "2026-Q3",
-              "value_status": "provisional",
-              "definition": {
-                "version": "1.0",
-                "doc": "指標定義_US_GPU章.md",
-                "fixed_on": "2026-09-04"
-              },
-              "source": "U.S. Securities and Exchange Commission, EDGAR XBRL frames API",
-              "api": "/us/api/gpu_us.json",
-              "value": 116626.0
-            },
-            "bis_advanced_computing_recent": {
-              "unit": "documents",
-              "provisional": false,
-              "name": "Most recent BIS documents matching \"advanced computing\" (ledger of the last 15)",
-              "backfilled": false,
-              "observed": "2026-12-14",
-              "note": "reference series (not the main series) ledger (count of entries; not a measured series)",
-              "value_status": "final",
-              "definition": {
-                "version": "1.0",
-                "doc": "指標定義_US_GPU章.md",
-                "fixed_on": "2026-09-04"
-              },
-              "source": "Federal Register (federalregister.gov) API",
-              "api": "/us/api/gpu_us.json",
-              "value": 15
-            },
-            "bis_advanced_computing_monthly": {
-              "unit": "documents",
-              "provisional": true,
-              "name": "Federal Register documents from the Bureau of Industry and Security matching \"advanced computing\", per month of publication",
-              "backfilled": false,
-              "observed": "2026-12",
-              "value_status": "provisional",
-              "definition": {
-                "version": "1.0",
-                "doc": "指標定義_US_GPU章.md",
-                "fixed_on": "2026-09-04"
-              },
-              "source": "Federal Register (federalregister.gov) API",
-              "api": "/us/api/gpu_us.json",
-              "value": 1
-            }
-          }
-        },
-        "regulation": {
-          "path": "/us/regulation/",
-          "status": "observing",
-          "series": {
-            "closing_within_14_days": {
-              "unit": "documents",
-              "provisional": false,
-              "name": "Comment periods closing within 14 days",
-              "backfilled": false,
-              "observed": "2026-12-14",
-              "value_status": "final",
-              "definition": {
-                "note": "No versioned indicator definition exists for this series (status observing: collected, not judged).",
-                "version": null,
-                "doc": null
-              },
-              "source": "Federal Register (federalregister.gov) API",
-              "api": "/us/api/regulation_us.json",
-              "value": 5
-            },
-            "open_comment_periods": {
-              "unit": "documents",
-              "provisional": false,
-              "name": "Open federal comment periods (Federal Register, query \"artificial intelligence\")",
-              "backfilled": false,
-              "observed": "2026-12-14",
-              "value_status": "final",
-              "definition": {
-                "note": "No versioned indicator definition exists for this series (status observing: collected, not judged).",
-                "version": null,
-                "doc": null
-              },
-              "source": "Federal Register (federalregister.gov) API",
-              "api": "/us/api/regulation_us.json",
-              "value": 13
-            },
-            "documents_last_30_days": {
-              "unit": "documents",
-              "provisional": false,
-              "name": "Matching documents published in the last 30 days",
-              "backfilled": false,
-              "observed": "2026-12-14",
-              "value_status": "final",
-              "definition": {
-                "note": "No versioned indicator definition exists for this series (status observing: collected, not judged).",
-                "version": null,
-                "doc": null
-              },
-              "source": "Federal Register (federalregister.gov) API",
-              "api": "/us/api/regulation_us.json",
-              "value": 24
-            }
-          }
-        },
-        "ai_readers": {
-          "note": "Weekly Cloudflare-verified AI requests to /us/ paths (same definition as the Japan edition, path-scoped).",
-          "path": "/us/",
-          "status": "observing",
-          "series": {
-            "week_verified": {
-              "unit": "requests",
-              "provisional": true,
-              "name": "AI readers (weekly) - AI requests to the United States edition (/us/ paths)",
-              "backfilled": false,
-              "observed": "2026-12-13",
-              "value_status": "provisional",
-              "definition": {
-                "version": "1.0",
-                "doc": "指標定義_AI読者数.md",
-                "fixed_on": "2026-08-29"
-              },
-              "source": "Cloudflare GraphQL Analytics API (httpRequestsAdaptiveGroups, edge measurement)",
-              "api": "/us/api/ai_readers_us.json",
-              "value": 84
-            }
-          }
-        },
-        "market": {
-          "path": "/us/market/",
-          "status": "observing",
-          "chapter_beta": {
-            "active": true,
-            "removed_on": null,
-            "active_from": "2026-09-04"
-          },
-          "series": {
-            "regime_calendar": {
-              "unit": "stages",
-              "provisional": false,
-              "name": "GENIUS Act (Public Law 119-27) - enactment, rulemaking and effective date",
-              "backfilled": false,
-              "observed": "2026-09-04",
-              "note": "ledger (count of entries; not a measured series)",
-              "value_status": "final",
-              "definition": {
-                "version": "1.0",
-                "doc": "指標定義_第9章_市場参加.md",
-                "fixed_on": "2026-09-04"
-              },
-              "source": "U.S. Government Publishing Office (govinfo, statute text) and Federal Register API (rulemaking)",
-              "api": "/us/api/market_us.json",
-              "value": 8
-            },
-            "http402_attempts": {
-              "unit": "count",
-              "provisional": false,
-              "name": "HTTP 402 (payment required) responses attempted per day",
-              "backfilled": false,
-              "observed": "",
-              "note": "not_yet_measured (endpoint not implemented; placeholder until the 402 endpoint design is approved and deployed)",
-              "value_status": null,
-              "definition": {
-                "version": "1.0",
-                "doc": "指標定義_第9章_市場参加.md",
-                "fixed_on": "2026-09-04"
-              },
-              "source": "",
-              "api": "/us/api/market_us.json",
-              "value": "not_yet_measured"
-            },
-            "support_count": {
-              "unit": "count",
-              "provisional": true,
-              "name": "Support received by this site (cumulative count; operator self-tests excluded; daily snapshot)",
-              "backfilled": false,
-              "observed": "2026-12-14",
-              "value_status": "provisional",
-              "definition": {
-                "version": "1.0",
-                "doc": "指標定義_第9章_市場参加.md",
-                "fixed_on": "2026-09-04"
-              },
-              "source": "AI Lifeline first-party observation",
-              "api": "/us/api/market_us.json",
-              "value": 0
-            },
-            "http402_success": {
-              "unit": "count",
-              "provisional": false,
-              "name": "Payments completed after an HTTP 402 response, per day",
-              "backfilled": false,
-              "observed": "",
-              "note": "not_yet_measured (endpoint not implemented)",
-              "value_status": null,
-              "definition": {
-                "version": "1.0",
-                "doc": "指標定義_第9章_市場参加.md",
-                "fixed_on": "2026-09-04"
-              },
-              "source": "",
-              "api": "/us/api/market_us.json",
-              "value": "not_yet_measured"
-            },
-            "payment_rails": {
-              "unit": "rails",
-              "provisional": false,
-              "name": "Payment-rail ledger (US; verified about monthly) - status per rail: available / not available / applied / not verified",
-              "backfilled": false,
-              "observed": "2026-09-04",
-              "note": "ledger (count of entries; not a measured series)",
-              "value_status": "final",
-              "definition": {
-                "version": "1.0",
-                "doc": "指標定義_第9章_市場参加.md",
-                "fixed_on": "2026-09-04"
-              },
-              "source": "AI Lifeline first-party ledger of official provider documentation",
-              "api": "/us/api/market_us.json",
-              "value": 6
-            },
-            "legal_status_ledger": {
-              "unit": "entries",
-              "provisional": false,
-              "name": "Reference ledger (annual): current law and pending deliberations on the contractual capacity and liability attribution of AI agents",
-              "backfilled": false,
-              "observed": "2026-09-04",
-              "note": "reference series (not the main series) ledger (count of entries; not a measured series)",
-              "value_status": "final",
-              "definition": {
-                "version": "1.0",
-                "doc": "指標定義_第9章_市場参加.md",
-                "fixed_on": "2026-09-04"
-              },
-              "source": "Statutes and government documents (URL on each row)",
-              "api": "/us/api/market_us.json",
-              "value": 2
-            }
-          }
-        },
-        "disaster": {
-          "path": "/us/disaster/",
-          "status": "observing",
-          "chapter_beta": {
-            "active": false,
-            "removed_on": "2026-09-03",
-            "active_from": "2026-08-30"
-          },
-          "series": {
-            "hurricane": {
-              "unit": "",
-              "provisional": false,
-              "name": "Active tropical cyclones, TS or stronger (NHC, Atlantic + East/Central Pacific; daily snapshot)",
-              "backfilled": false,
-              "observed": "2026-12-13",
-              "note": "today_provisional=0 (as of 2026-12-14 18:01; replaced by tomorrow's recount)",
-              "value_status": "final",
-              "definition": {
-                "version": "1.0",
-                "doc": "指標定義_第8章_気候災害.md",
-                "fixed_on": "2026-08-30"
-              },
-              "source": "NOAA National Hurricane Center",
-              "api": "/us/api/disaster_us.json",
-              "value": 0
-            },
-            "earthquake": {
-              "unit": "",
-              "provisional": false,
-              "name": "Earthquakes M5.0+ per day (UTC; U.S. vicinity bounding box — see definition)",
-              "backfilled": false,
-              "observed": "2026-12-13",
-              "value_status": "final",
-              "definition": {
-                "version": "1.0",
-                "doc": "指標定義_第8章_気候災害.md",
-                "fixed_on": "2026-08-30"
-              },
-              "source": "U.S. Geological Survey, Earthquake Hazards Program",
-              "api": "/us/api/disaster_us.json",
-              "value": 0
-            },
-            "extreme_heat": {
-              "unit": "",
-              "provisional": false,
-              "name": "Active heat alerts (Excessive Heat Warning + Heat Advisory; daily snapshot)",
-              "backfilled": false,
-              "observed": "2026-12-13",
-              "note": "today_provisional=0 (as of 2026-12-14 18:01; replaced by tomorrow's recount)",
-              "value_status": "final",
-              "definition": {
-                "version": "1.0",
-                "doc": "指標定義_第8章_気候災害.md",
-                "fixed_on": "2026-08-30"
-              },
-              "source": "NOAA National Weather Service alerts API",
-              "api": "/us/api/disaster_us.json",
-              "value": 0
-            }
-          }
-        },
-        "datacenter": {
-          "path": "/us/datacenter/",
-          "status": "observing",
-          "chapter_beta": null,
-          "series": {
-            "construction_spend": {
-              "unit": "",
-              "provisional": true,
-              "name": "Private data-center construction spending (monthly, millions of USD, not seasonally adjusted)",
-              "backfilled": false,
-              "observed": "2026-10",
-              "value_status": "provisional",
-              "definition": {
-                "version": "1.0",
-                "doc": "指標定義_第6章_データセンター.md",
-                "fixed_on": "2026-08-30"
-              },
-              "source": "U.S. Census Bureau, Value of Construction Put in Place Survey (VIP)",
-              "api": "/us/api/datacenter_us.json",
-              "value": 9128.0
-            },
-            "transformer_backlog_proxy": {
-              "unit": "",
-              "provisional": false,
-              "name": "Unfilled orders, Electrical Equipment Manufacturing (M3, monthly, millions of USD, seasonally adjusted) — a lead-time proxy, not a lead time",
-              "backfilled": false,
-              "observed": "2026-10",
-              "value_status": "final",
-              "definition": {
-                "version": "1.0",
-                "doc": "指標定義_第6章_データセンター.md",
-                "fixed_on": "2026-08-30"
-              },
-              "source": "U.S. Census Bureau, Manufacturers' Shipments, Inventories, and Orders (M3) Survey",
-              "api": "/us/api/datacenter_us.json",
-              "value": 28844.0
-            },
-            "cooling_degree_days": {
-              "unit": "",
-              "provisional": false,
-              "name": "Daily cooling degree days, CONUS population-weighted (NOAA CPC definition, base 65F)",
-              "backfilled": false,
-              "observed": "2026-12-12",
-              "value_status": "final",
-              "definition": {
-                "version": "1.0",
-                "doc": "指標定義_第6章_データセンター.md",
-                "fixed_on": "2026-08-30"
-              },
-              "source": "NOAA Climate Prediction Center, Degree Days Statistics (population-weighted)",
-              "api": "/us/api/datacenter_us.json",
-              "value": 0
-            }
-          }
-        },
-        "water": {
-          "path": "/us/water/",
-          "status": "observing",
-          "chapter_beta": {
-            "active": false,
-            "removed_on": "2026-09-07",
-            "active_from": "2026-09-03"
-          },
-          "series": {
-            "water_disclosure": {
-              "unit": "companies",
-              "provisional": false,
-              "name": "Water-disclosure status of major cloud / data-center operators (14 in the panel; WUE figure / volume / policy only / none)",
-              "backfilled": false,
-              "observed": "2026-09-03",
-              "value_status": "final",
-              "definition": {
-                "version": "1.0",
-                "doc": "指標定義_US_水章.md",
-                "fixed_on": "2026-09-03"
-              },
-              "source": "AI Lifeline first-party observation of official sustainability pages",
-              "api": "/us/api/water_us.json",
-              "value": 7
-            },
-            "drought_area_d1_plus": {
-              "unit": "%",
-              "provisional": false,
-              "name": "CONUS area in drought, D1 (moderate) or worse - percent of area (U.S. Drought Monitor, weekly)",
-              "backfilled": false,
-              "observed": "2026-12-08",
-              "value_status": "final",
-              "definition": {
-                "version": "1.0",
-                "doc": "指標定義_US_水章.md",
-                "fixed_on": "2026-09-03"
-              },
-              "source": "U.S. Drought Monitor (National Drought Mitigation Center at the University of Nebraska-Lincoln, USDA, NOAA and NASA)",
-              "api": "/us/api/water_us.json",
-              "value": 34.06
-            },
-            "drought_area_d1_plus_us_total": {
-              "unit": "%",
-              "provisional": false,
-              "name": "U.S. total (50 states + Puerto Rico) area in drought, D1 or worse - percent of area (weekly)",
-              "backfilled": false,
-              "observed": "2026-12-08",
-              "note": "reference series (not the main series)",
-              "value_status": "final",
-              "definition": {
-                "version": "1.0",
-                "doc": "指標定義_US_水章.md",
-                "fixed_on": "2026-09-03"
-              },
-              "source": "U.S. Drought Monitor (National Drought Mitigation Center at the University of Nebraska-Lincoln, USDA, NOAA and NASA)",
-              "api": "/us/api/water_us.json",
-              "value": 28.5
-            },
-            "usgs_water_use_ledger": {
-              "unit": "entries",
-              "provisional": false,
-              "name": "USGS - Estimated use of water in the United States (5-year compilation) - national figures as published (ledger)",
-              "backfilled": false,
-              "observed": "2026-09-04",
-              "note": "reference series (not the main series) ledger (count of entries; not a measured series)",
-              "value_status": "final",
-              "definition": {
-                "version": "1.0",
-                "doc": "指標定義_US_水章.md",
-                "fixed_on": "2026-09-03"
-              },
-              "source": "U.S. Geological Survey, Estimated use of water in the United States in 2015 (Circular 1441)",
-              "api": "/us/api/water_us.json",
-              "value": 3
-            }
-          }
-        },
-        "fiscal": {
-          "path": "/us/fiscal/",
-          "status": "observing",
-          "chapter_beta": {
-            "active": false,
-            "removed_on": "2026-09-03",
-            "active_from": "2026-08-30"
-          },
-          "series": {
-            "tga_balance": {
-              "unit": "",
-              "provisional": false,
-              "name": "Treasury General Account opening balance (millions of USD, daily)",
-              "backfilled": false,
-              "observed": "2026-12-10",
-              "value_status": "final",
-              "definition": {
-                "version": "1.0",
-                "doc": "指標定義_第7章_財政.md",
-                "fixed_on": "2026-08-30"
-              },
-              "source": "U.S. Department of the Treasury, Daily Treasury Statement (Fiscal Data)",
-              "api": "/us/api/fiscal_us.json",
-              "value": 823025.0
-            },
-            "treasury_yield": {
-              "unit": "",
-              "provisional": false,
-              "name": "Daily Treasury Par Yield Curve (%, headline 10Y)",
-              "backfilled": false,
-              "observed": "2026-12-11",
-              "value_status": "final",
-              "definition": {
-                "version": "1.0",
-                "doc": "指標定義_第7章_財政.md",
-                "fixed_on": "2026-08-30"
-              },
-              "source": "U.S. Department of the Treasury, Daily Treasury Par Yield Curve Rates",
-              "api": "/us/api/fiscal_us.json",
-              "value": 4.88
-            },
-            "ai_grants_open": {
-              "unit": "",
-              "provisional": false,
-              "name": "Posted funding opportunities matching the AI query (count; monthly = last snapshot of the month)",
-              "backfilled": false,
-              "observed": "2026-12",
-              "note": "today_provisional=127 (as of 2026-12-14 18:01; replaced by tomorrow's recount)",
-              "value_status": "final",
-              "definition": {
-                "version": "1.0",
-                "doc": "指標定義_第7章_財政.md",
-                "fixed_on": "2026-08-30"
-              },
-              "source": "Grants.gov search API",
-              "api": "/us/api/fiscal_us.json",
-              "value": 127
-            }
-          }
-        }
-      },
-      "region": "us",
-      "generated": "2026-12-14 18:01"
-    }
-  },
-  "regions": [
-    {
-      "last_updated": "2026-12-14 18:01",
-      "order": 1,
-      "chapters_live": [
-        "power",
-        "gpu",
-        "water",
-        "regulation",
-        "datacenter",
-        "fiscal",
-        "disaster",
-        "market"
-      ],
-      "base_path": "/us/",
-      "changes_api": "/us/api/changes_us.json",
-      "name": "United States",
-      "summary_api": "/us/api/summary.json",
-      "edition_beta": {
-        "active": false,
-        "removed_on": "2026-09-02",
-        "active_from": "2026-08-29"
-      },
-      "chapters_planned": [
-        "data"
-      ],
-      "name_ja": "米国版",
-      "id": "us",
-      "status": "live",
-      "lang": "en-US"
-    },
-    {
-      "last_updated": "2026-12-13 20:06",
-      "order": 2,
-      "chapters_live": [
-        "power",
-        "regulation",
-        "datacenter",
-        "fiscal",
-        "disaster",
-        "market"
-      ],
-      "base_path": "/eu/",
-      "changes_api": "/eu/api/changes_eu.json",
-      "name": "European Union",
-      "summary_api": "/eu/api/summary.json",
-      "edition_beta": {
-        "active": false,
-        "removed_on": "2026-09-17",
-        "active_from": "2026-09-03"
-      },
-      "chapters_planned": [
-        "water"
-      ],
-      "name_ja": "EU版",
-      "id": "eu",
-      "status": "live",
-      "lang": "en"
-    },
-    {
-      "last_updated": "2026-12-14 07:30",
-      "order": 3,
-      "chapters_live": [
-        "water",
-        "power"
-      ],
-      "base_path": "/sg/",
-      "changes_api": "/sg/api/changes_sg.json",
-      "name": "Singapore",
-      "summary_api": "/sg/api/summary.json",
-      "edition_beta": {
-        "active": false,
-        "removed_on": "2026-10-05",
-        "active_from": "2026-10-03"
-      },
-      "chapters_planned": [],
-      "name_ja": "シンガポール版",
-      "id": "sg",
-      "status": "live",
-      "lang": "en"
-    },
-    {
-      "last_updated": "2026-12-14 10:35",
-      "order": 999,
-      "chapters_live": [
-        "denryoku",
-        "gpu",
-        "mizu",
-        "data",
-        "houkisei",
-        "datacenter",
-        "fiscal",
-        "disaster",
-        "market"
-      ],
-      "base_path": "/jp/",
-      "changes_api": "/jp/api/changes_jp.json",
-      "name": "Japan",
-      "summary_api": "/jp/api/summary.json",
-      "edition_beta": null,
-      "chapters_planned": [],
-      "name_ja": "日本版",
-      "id": "jp",
-      "status": "live",
-      "lang": "ja"
-    }
-  ],
   "base_url": "https://ai-lifeline.org",
-  "site": "AI Lifeline / AIライフライン",
-  "timezone": "JST (UTC+9)",
-  "_note": "AI Lifeline - one-file world summary (added 2026-09-03). Aggregates the latest confirmed value of every published series in every edition, with observation date, status, provisional/backfilled flags and the version of the indicator definition. Regenerated after each edition's daily batch; regions[].last_updated is per edition, generated_at is the whole file.",
   "cross_series": {
     "api": "/api/cross.json",
     "training_material_latest": {
+      "wikipedia_edits_monthly": {
+        "eu": {
+          "projects": 5,
+          "value": 2830216,
+          "period": "2026-11",
+          "value_status": "final"
+        },
+        "us": {
+          "projects": 1,
+          "value": 5752259,
+          "period": "2026-11",
+          "value_status": "final"
+        },
+        "jp": {
+          "projects": 1,
+          "value": 374126,
+          "period": "2026-11",
+          "value_status": "final"
+        }
+      },
       "common_crawl": {
         "crawl": "CC-MAIN-2026-47",
         "year": 2026,
@@ -1985,48 +32,10 @@
         "bytes_downloaded": 420176982481395.0,
         "fetch_total": 3474646120.0,
         "fetched_at": "2026-11-26 07:34"
-      },
-      "wikipedia_edits_monthly": {
-        "eu": {
-          "period": "2026-11",
-          "value_status": "final",
-          "value": 2830216,
-          "projects": 5
-        },
-        "jp": {
-          "period": "2026-11",
-          "value_status": "final",
-          "value": 374126,
-          "projects": 1
-        },
-        "us": {
-          "period": "2026-11",
-          "value_status": "final",
-          "value": 5752259,
-          "projects": 1
-        }
       }
     },
+    "public_opinion_entries": 3,
     "carbon_intensity_annual": {
-      "jp": {
-        "series_id": "jp.power.carbon_intensity_annual",
-        "kind": "intensity",
-        "name": "全国平均係数（電気事業者別排出係数・令和8年提出用・R6年度実績）",
-        "name_en": "Japan - national average emission factor for purchased electricity (MOE/METI, retailer-specific emission factors, FY2024 results, for FY2026 reporting)",
-        "value": "0.000423",
-        "unit": "t-CO2/kWh",
-        "target_year": "FY2024 (令和6年度実績)",
-        "status": "verified",
-        "substitute_value": "0.000416",
-        "substitute_note": "代替値（同ファイル）",
-        "source_file": "r08_denki_coefficient_rev4.xlsx",
-        "source_version": "R8.8.3 公表版（令和8年提出用・rev4）",
-        "source_url": "https://policies.env.go.jp/earth/ghg-santeikohyo/calc.html",
-        "license": "公共データ利用規約（第1.0版）・政府標準利用規約（第2.0版）準拠・出典明記",
-        "retrieved_on": "2026-09-04",
-        "attribution_ja": "出典：環境省・経済産業省「電気事業者別排出係数」（令和8年提出用・r08_denki_coefficient_rev4.xlsx・R8.8.3 公表）、2026-09-04 取得。公表値のまま・単位は公表どおり。",
-        "note": "Excel をダウンロードし（HTTP 200・119,874 B）シート「小売電気事業者係数一覧（基礎・調整後、夏公表）R8.8.3」末尾の「全国平均係数(t-CO₂/kWh) 0.000423」「代替値 0.000416」を転記（openpyxl・値は変えない）。個別事業者の係数は載せない"
-      },
       "us": {
         "series_id": "us.power.co2_electric_annual",
         "kind": "annual_total",
@@ -2053,6 +62,25 @@
           "unit": "metric tons CO2 per billion Btu"
         }
       },
+      "jp": {
+        "series_id": "jp.power.carbon_intensity_annual",
+        "kind": "intensity",
+        "name": "全国平均係数（電気事業者別排出係数・令和8年提出用・R6年度実績）",
+        "name_en": "Japan - national average emission factor for purchased electricity (MOE/METI, retailer-specific emission factors, FY2024 results, for FY2026 reporting)",
+        "value": "0.000423",
+        "unit": "t-CO2/kWh",
+        "target_year": "FY2024 (令和6年度実績)",
+        "status": "verified",
+        "substitute_value": "0.000416",
+        "substitute_note": "代替値（同ファイル）",
+        "source_file": "r08_denki_coefficient_rev4.xlsx",
+        "source_version": "R8.8.3 公表版（令和8年提出用・rev4）",
+        "source_url": "https://policies.env.go.jp/earth/ghg-santeikohyo/calc.html",
+        "license": "公共データ利用規約（第1.0版）・政府標準利用規約（第2.0版）準拠・出典明記",
+        "retrieved_on": "2026-09-04",
+        "attribution_ja": "出典：環境省・経済産業省「電気事業者別排出係数」（令和8年提出用・r08_denki_coefficient_rev4.xlsx・R8.8.3 公表）、2026-09-04 取得。公表値のまま・単位は公表どおり。",
+        "note": "Excel をダウンロードし（HTTP 200・119,874 B）シート「小売電気事業者係数一覧（基礎・調整後、夏公表）R8.8.3」末尾の「全国平均係数(t-CO₂/kWh) 0.000423」「代替値 0.000416」を転記（openpyxl・値は変えない）。個別事業者の係数は載せない"
+      },
       "eu": {
         "series_id": "eu.power.carbon_intensity_annual",
         "kind": "intensity",
@@ -2072,13 +100,1974 @@
         "note": "The absolute gCO2e/kWh value is not present in the page HTML (chart data loaded separately); the data file is catalogued in the EEA SDI (record 3b7fe76c-524a-439a-bfd2-a6e4046302a2). Value stays unverified until the data file is retrieved."
       }
     },
-    "public_opinion_entries": 3,
     "note": "AI Lifeline cross-edition series (added 2026-09-04): (1) annual carbon intensity of electricity as published by each region's public body (reference ledger; units as published, not converted); (2) public-opinion ledger (official surveys only; manual, PDF page numbers required; results pending transcription); (3) training-material supply: Common Crawl crawl statistics (fetched pages, robots-denied pages, bytes) and Wikipedia monthly edits by language edition assigned to each region. Values as published; no estimates. Status observing.",
-    "generated_at": "2026-12-14 18:03"
+    "generated_at": "2026-12-15 18:03"
   },
+  "regions": [
+    {
+      "name_ja": "米国版",
+      "edition_beta": {
+        "active": false,
+        "removed_on": "2026-09-02",
+        "active_from": "2026-08-29"
+      },
+      "status": "live",
+      "chapters_planned": [
+        "data"
+      ],
+      "id": "us",
+      "order": 1,
+      "last_updated": "2026-12-15 18:01",
+      "base_path": "/us/",
+      "name": "United States",
+      "chapters_live": [
+        "power",
+        "gpu",
+        "water",
+        "regulation",
+        "datacenter",
+        "fiscal",
+        "disaster",
+        "market"
+      ],
+      "changes_api": "/us/api/changes_us.json",
+      "summary_api": "/us/api/summary.json",
+      "lang": "en-US"
+    },
+    {
+      "name_ja": "EU版",
+      "edition_beta": {
+        "active": false,
+        "removed_on": "2026-09-17",
+        "active_from": "2026-09-03"
+      },
+      "status": "live",
+      "chapters_planned": [
+        "water"
+      ],
+      "id": "eu",
+      "order": 2,
+      "last_updated": "2026-12-14 20:07",
+      "base_path": "/eu/",
+      "name": "European Union",
+      "chapters_live": [
+        "power",
+        "regulation",
+        "datacenter",
+        "fiscal",
+        "disaster",
+        "market"
+      ],
+      "changes_api": "/eu/api/changes_eu.json",
+      "summary_api": "/eu/api/summary.json",
+      "lang": "en"
+    },
+    {
+      "name_ja": "シンガポール版",
+      "edition_beta": {
+        "active": false,
+        "removed_on": "2026-10-05",
+        "active_from": "2026-10-03"
+      },
+      "status": "live",
+      "chapters_planned": [],
+      "id": "sg",
+      "order": 3,
+      "last_updated": "2026-12-15 07:30",
+      "base_path": "/sg/",
+      "name": "Singapore",
+      "chapters_live": [
+        "water",
+        "power"
+      ],
+      "changes_api": "/sg/api/changes_sg.json",
+      "summary_api": "/sg/api/summary.json",
+      "lang": "en"
+    },
+    {
+      "name_ja": "日本版",
+      "edition_beta": null,
+      "status": "live",
+      "chapters_planned": [],
+      "id": "jp",
+      "order": 999,
+      "last_updated": "2026-12-15 10:35",
+      "base_path": "/jp/",
+      "name": "Japan",
+      "chapters_live": [
+        "denryoku",
+        "gpu",
+        "mizu",
+        "data",
+        "houkisei",
+        "datacenter",
+        "fiscal",
+        "disaster",
+        "market"
+      ],
+      "changes_api": "/jp/api/changes_jp.json",
+      "summary_api": "/jp/api/summary.json",
+      "lang": "ja"
+    }
+  ],
+  "summary": {
+    "sg": {
+      "generated": "2026-12-15 07:30",
+      "region": "sg",
+      "edition_beta": {
+        "active": false,
+        "removed_on": "2026-10-05",
+        "active_from": "2026-10-03"
+      },
+      "chapters": {
+        "water": {
+          "status": "observing",
+          "series": {
+            "water_price_domestic_0_40": {
+              "provisional": false,
+              "backfilled": false,
+              "value": 3.24,
+              "definition": {
+                "version": "1.0 (draft)",
+                "doc": "指標定義_SG_水章_年次台帳_v1.0案.md",
+                "fixed_on": "2026-10-01"
+              },
+              "unit": "S$/m3",
+              "observed": "2026",
+              "api": "/sg/api/water_sg.json",
+              "name": "Potable water price, domestic users, first 40 cubic metres (S$/m3, excl. GST)",
+              "source": "Singapore Department of Statistics (SingStat), Water Prices, Annual (source: MSE / PUB), via data.gov.sg",
+              "value_status": "final"
+            },
+            "water_price_newater": {
+              "provisional": false,
+              "backfilled": false,
+              "value": 2.5,
+              "definition": {
+                "version": "1.0 (draft)",
+                "doc": "指標定義_SG_水章_年次台帳_v1.0案.md",
+                "fixed_on": "2026-10-01"
+              },
+              "unit": "S$/m3",
+              "observed": "2026",
+              "api": "/sg/api/water_sg.json",
+              "name": "NEWater price (S$/m3, excl. GST)",
+              "source": "Singapore Department of Statistics (SingStat), Water Prices, Annual (source: MSE / PUB), via data.gov.sg",
+              "value_status": "final"
+            },
+            "newater_sold": {
+              "provisional": false,
+              "backfilled": true,
+              "value": 153.8,
+              "definition": {
+                "version": "1.0 (draft)",
+                "doc": "指標定義_SG_水章_年次台帳_v1.0案.md",
+                "fixed_on": "2026-10-01"
+              },
+              "unit": "million cubic metres",
+              "observed": "2025",
+              "api": "/sg/api/water_sg.json",
+              "name": "Volume of NEWater sold, annual",
+              "source": "PUB, Singapore's National Water Agency, Volume of NEWater sold, Annual, via data.gov.sg",
+              "value_status": "final"
+            },
+            "potable_water_sold_non_domestic": {
+              "provisional": false,
+              "backfilled": true,
+              "value": 211.1,
+              "definition": {
+                "version": "1.0 (draft)",
+                "doc": "指標定義_SG_水章_年次台帳_v1.0案.md",
+                "fixed_on": "2026-10-01"
+              },
+              "unit": "million cubic metres",
+              "observed": "2025",
+              "api": "/sg/api/water_sg.json",
+              "name": "Volume of potable water sold, non-domestic, annual",
+              "source": "PUB, Singapore's National Water Agency, Volume of Potable Water sold, Annual, via data.gov.sg",
+              "value_status": "final"
+            },
+            "potable_water_sold_domestic": {
+              "provisional": false,
+              "backfilled": true,
+              "value": 304.4,
+              "definition": {
+                "version": "1.0 (draft)",
+                "doc": "指標定義_SG_水章_年次台帳_v1.0案.md",
+                "fixed_on": "2026-10-01"
+              },
+              "unit": "million cubic metres",
+              "observed": "2025",
+              "api": "/sg/api/water_sg.json",
+              "name": "Volume of potable water sold, domestic, annual",
+              "source": "PUB, Singapore's National Water Agency, Volume of Potable Water sold, Annual, via data.gov.sg",
+              "value_status": "final"
+            },
+            "water_price_non_domestic": {
+              "provisional": false,
+              "backfilled": false,
+              "value": 3.24,
+              "definition": {
+                "version": "1.0 (draft)",
+                "doc": "指標定義_SG_水章_年次台帳_v1.0案.md",
+                "fixed_on": "2026-10-01"
+              },
+              "unit": "S$/m3",
+              "observed": "2026",
+              "api": "/sg/api/water_sg.json",
+              "name": "Potable water price, non-domestic users (S$/m3, excl. GST)",
+              "source": "Singapore Department of Statistics (SingStat), Water Prices, Annual (source: MSE / PUB), via data.gov.sg",
+              "value_status": "final"
+            },
+            "potable_water_sold_total": {
+              "provisional": false,
+              "backfilled": true,
+              "value": 515.5,
+              "definition": {
+                "version": "1.0 (draft)",
+                "doc": "指標定義_SG_水章_年次台帳_v1.0案.md",
+                "fixed_on": "2026-10-01"
+              },
+              "unit": "million cubic metres",
+              "observed": "2025",
+              "api": "/sg/api/water_sg.json",
+              "name": "Sales of potable water, total, annual",
+              "source": "Singapore Department of Statistics (SingStat), Water Sales, Annual (source: MSE / PUB), via data.gov.sg",
+              "value_status": "final"
+            }
+          },
+          "chapter_beta": null,
+          "path": "/sg/water/"
+        },
+        "ai_readers": {
+          "status": "observing",
+          "series": {
+            "week_verified": {
+              "provisional": true,
+              "backfilled": false,
+              "value": 30,
+              "definition": {
+                "version": "1.0",
+                "doc": "指標定義_AI読者数.md",
+                "fixed_on": "2026-08-29"
+              },
+              "unit": "requests",
+              "observed": "2026-12-14",
+              "api": "/sg/api/ai_readers_sg.json",
+              "name": "AI readers (weekly) - AI requests to the Singapore edition (/sg/ paths)",
+              "source": "Cloudflare GraphQL Analytics API (httpRequestsAdaptiveGroups, edge measurement)",
+              "value_status": "provisional"
+            }
+          },
+          "note": "Weekly Cloudflare-verified AI requests to /sg/ paths (same definition as the Japan edition, path-scoped).",
+          "path": "/sg/"
+        },
+        "reference": {
+          "status": "reference",
+          "series": {
+            "population_total": {
+              "provisional": false,
+              "backfilled": false,
+              "value": 6208523.0,
+              "definition": {
+                "version": "1.0 (draft)",
+                "doc": "指標定義_SG_水章_年次台帳_v1.0案.md",
+                "fixed_on": "2026-10-01"
+              },
+              "unit": "persons",
+              "observed": "2026",
+              "note": "reference series (not the main series)",
+              "api": "/sg/api/reference_sg.json",
+              "name": "Total population, end June, annual",
+              "source": "Singapore Department of Statistics (SingStat), Indicators On Population, Annual, via data.gov.sg",
+              "value_status": "final"
+            },
+            "population_resident": {
+              "provisional": false,
+              "backfilled": false,
+              "value": 4231524.0,
+              "definition": {
+                "version": "1.0 (draft)",
+                "doc": "指標定義_SG_水章_年次台帳_v1.0案.md",
+                "fixed_on": "2026-10-01"
+              },
+              "unit": "persons",
+              "observed": "2026",
+              "note": "reference series (not the main series)",
+              "api": "/sg/api/reference_sg.json",
+              "name": "Resident population, end June, annual",
+              "source": "Singapore Department of Statistics (SingStat), Indicators On Population, Annual, via data.gov.sg",
+              "value_status": "final"
+            }
+          },
+          "chapter_beta": null,
+          "path": "/sg/"
+        },
+        "power": {
+          "status": "observing",
+          "series": {
+            "electricity_generation_monthly": {
+              "provisional": false,
+              "backfilled": true,
+              "value": 5526.4,
+              "definition": {
+                "version": "1.0 (draft)",
+                "doc": "指標定義_SG_電力_月次発電量_v1.0案.md",
+                "fixed_on": "2026-10-01"
+              },
+              "unit": "GWh",
+              "observed": "2026-08",
+              "api": "/sg/api/power_sg.json",
+              "name": "Electricity generation, Singapore, monthly total",
+              "source": "Singapore Department of Statistics (SingStat), Electricity Generation, Monthly (source: Energy Market Authority), via data.gov.sg",
+              "value_status": "final"
+            }
+          },
+          "chapter_beta": null,
+          "path": "/sg/power/"
+        }
+      }
+    },
+    "eu": {
+      "generated": "2026-12-14 20:07",
+      "region": "eu",
+      "edition_beta": {
+        "active": false,
+        "removed_on": "2026-09-17",
+        "active_from": "2026-09-03"
+      },
+      "chapters": {
+        "ai_readers": {
+          "status": "observing",
+          "series": {
+            "week_verified": {
+              "provisional": true,
+              "backfilled": false,
+              "value": 47,
+              "definition": {
+                "version": "1.0",
+                "doc": "指標定義_AI読者数.md",
+                "fixed_on": "2026-08-29"
+              },
+              "unit": "requests",
+              "observed": "2026-12-13",
+              "api": "/eu/api/ai_readers_eu.json",
+              "name": "AI readers (weekly) - AI requests to the European Union edition (/eu/ paths)",
+              "source": "Cloudflare GraphQL Analytics API (httpRequestsAdaptiveGroups, edge measurement)",
+              "value_status": "provisional"
+            }
+          },
+          "note": "Weekly Cloudflare-verified AI requests to /eu/ paths (same definition as the Japan edition, path-scoped).",
+          "path": "/eu/"
+        },
+        "regulation": {
+          "status": "observing",
+          "series": {
+            "ai_act_calendar_stages": {
+              "provisional": false,
+              "backfilled": false,
+              "value": 8,
+              "definition": {
+                "version": "1.0",
+                "doc": "指標定義_EU_法規制_官報AI法令.md",
+                "fixed_on": "2026-09-03"
+              },
+              "unit": "stages",
+              "observed": "2026-09-03",
+              "note": "dates only, no interpretation; see /api/upcoming.json for the future stages",
+              "api": "/eu/api/regulation_eu.json",
+              "name": "AI Act staged application calendar (stages listed, OJ dates)",
+              "source": "Official Journal of the European Union",
+              "value_status": "final"
+            },
+            "acts_last_30_days": {
+              "provisional": false,
+              "backfilled": false,
+              "value": 0,
+              "definition": {
+                "version": "1.0",
+                "doc": "指標定義_EU_法規制_官報AI法令.md",
+                "fixed_on": "2026-09-03"
+              },
+              "unit": "acts",
+              "observed": "2026-12-14",
+              "api": "/eu/api/regulation_eu.json",
+              "name": "OJ L legal acts with \"artificial intelligence\" in the title, last 30 days",
+              "source": "EUR-Lex, Publications Office of the European Union",
+              "value_status": "final"
+            },
+            "acts_current_month": {
+              "provisional": true,
+              "backfilled": false,
+              "value": 0,
+              "definition": {
+                "version": "1.0",
+                "doc": "指標定義_EU_法規制_官報AI法令.md",
+                "fixed_on": "2026-09-03"
+              },
+              "unit": "acts",
+              "observed": "2026-12",
+              "api": "/eu/api/regulation_eu.json",
+              "name": "Same, current month (month in progress)",
+              "source": "EUR-Lex, Publications Office of the European Union",
+              "value_status": "provisional"
+            }
+          },
+          "path": "/eu/regulation/"
+        },
+        "fiscal": {
+          "status": "observing",
+          "series": {
+            "gov_net_lending_pct_gdp": {
+              "provisional": false,
+              "backfilled": true,
+              "value": -3.2,
+              "definition": {
+                "version": "1.0",
+                "doc": "指標定義_EU_財政.md",
+                "fixed_on": "2026-09-04"
+              },
+              "unit": "% of GDP",
+              "observed": "2026-Q2",
+              "api": "/eu/api/fiscal_eu.json",
+              "name": "General government net lending (+) / net borrowing (-), EU27, % of GDP, not seasonally adjusted (Eurostat gov_10q_ggnfa, quarterly)",
+              "source": "Eurostat, Quarterly non-financial accounts for general government (gov_10q_ggnfa)",
+              "value_status": "final"
+            },
+            "euro_area_yield_10y": {
+              "provisional": false,
+              "backfilled": false,
+              "value": 3.1661,
+              "definition": {
+                "version": "1.0",
+                "doc": "指標定義_EU_財政.md",
+                "fixed_on": "2026-09-04"
+              },
+              "unit": "%",
+              "observed": "2026-12-11",
+              "api": "/eu/api/fiscal_eu.json",
+              "name": "Euro area yield curve - AAA-rated central government bonds, 10-year spot rate, % per annum (ECB, business daily)",
+              "source": "European Central Bank (ECB), Euro area yield curves",
+              "value_status": "final"
+            },
+            "gov_debt_pct_gdp": {
+              "provisional": true,
+              "backfilled": true,
+              "value": 82.9,
+              "definition": {
+                "version": "1.0",
+                "doc": "指標定義_EU_財政.md",
+                "fixed_on": "2026-09-04"
+              },
+              "unit": "% of GDP",
+              "observed": "2026-Q2",
+              "api": "/eu/api/fiscal_eu.json",
+              "name": "General government gross debt (Maastricht), EU27, % of GDP (Eurostat gov_10q_ggdebt, quarterly)",
+              "source": "Eurostat, Quarterly government debt (gov_10q_ggdebt)",
+              "value_status": "provisional"
+            }
+          },
+          "chapter_beta": {
+            "active": false,
+            "removed_on": "2026-09-08",
+            "active_from": "2026-09-04"
+          },
+          "path": "/eu/fiscal/"
+        },
+        "market": {
+          "status": "observing",
+          "series": {
+            "support_count": {
+              "provisional": true,
+              "backfilled": false,
+              "value": 0,
+              "definition": {
+                "version": "1.0",
+                "doc": "指標定義_第9章_市場参加.md",
+                "fixed_on": "2026-09-04"
+              },
+              "unit": "count",
+              "observed": "2026-12-14",
+              "api": "/eu/api/market_eu.json",
+              "name": "Support received by this site (cumulative count; operator self-tests excluded; daily snapshot)",
+              "source": "AI Lifeline first-party observation",
+              "value_status": "provisional"
+            },
+            "http402_attempts": {
+              "provisional": false,
+              "backfilled": false,
+              "value": "not_yet_measured",
+              "definition": {
+                "version": "1.0",
+                "doc": "指標定義_第9章_市場参加.md",
+                "fixed_on": "2026-09-04"
+              },
+              "unit": "count",
+              "observed": "",
+              "note": "not_yet_measured (endpoint not implemented; placeholder until the 402 endpoint design is approved and deployed)",
+              "api": "/eu/api/market_eu.json",
+              "name": "HTTP 402 (payment required) responses attempted per day",
+              "source": "",
+              "value_status": null
+            },
+            "payment_rails": {
+              "provisional": false,
+              "backfilled": false,
+              "value": 6,
+              "definition": {
+                "version": "1.0",
+                "doc": "指標定義_第9章_市場参加.md",
+                "fixed_on": "2026-09-04"
+              },
+              "unit": "rails",
+              "observed": "2026-09-04",
+              "note": "ledger (count of entries; not a measured series)",
+              "api": "/eu/api/market_eu.json",
+              "name": "Payment-rail ledger (EU; verified about monthly) - status per rail: available / not available / applied / not verified",
+              "source": "AI Lifeline first-party ledger of official provider documentation",
+              "value_status": "final"
+            },
+            "legal_status_ledger": {
+              "provisional": false,
+              "backfilled": false,
+              "value": 3,
+              "definition": {
+                "version": "1.0",
+                "doc": "指標定義_第9章_市場参加.md",
+                "fixed_on": "2026-09-04"
+              },
+              "unit": "entries",
+              "observed": "2026-09-04",
+              "note": "reference series (not the main series) ledger (count of entries; not a measured series)",
+              "api": "/eu/api/market_eu.json",
+              "name": "Reference ledger (annual): current law and pending deliberations on the contractual capacity and liability attribution of AI agents",
+              "source": "Statutes and government documents (URL on each row)",
+              "value_status": "final"
+            },
+            "http402_success": {
+              "provisional": false,
+              "backfilled": false,
+              "value": "not_yet_measured",
+              "definition": {
+                "version": "1.0",
+                "doc": "指標定義_第9章_市場参加.md",
+                "fixed_on": "2026-09-04"
+              },
+              "unit": "count",
+              "observed": "",
+              "note": "not_yet_measured (endpoint not implemented)",
+              "api": "/eu/api/market_eu.json",
+              "name": "Payments completed after an HTTP 402 response, per day",
+              "source": "",
+              "value_status": null
+            },
+            "regime_calendar": {
+              "provisional": false,
+              "backfilled": false,
+              "value": 5,
+              "definition": {
+                "version": "1.0",
+                "doc": "指標定義_第9章_市場参加.md",
+                "fixed_on": "2026-09-04"
+              },
+              "unit": "stages",
+              "observed": "2026-09-04",
+              "note": "ledger (count of entries; not a measured series)",
+              "api": "/eu/api/market_eu.json",
+              "name": "Regulation (EU) 2023/1114 on markets in crypto-assets (MiCA) - entry into force and application stages",
+              "source": "Publications Office Cellar SPARQL (CELEX 32023R1114: work date, entry-into-force / application dates)",
+              "value_status": "final"
+            }
+          },
+          "chapter_beta": {
+            "active": true,
+            "removed_on": null,
+            "active_from": "2026-09-04"
+          },
+          "path": "/eu/market/"
+        },
+        "power": {
+          "status": "observing",
+          "series_kind": "forecast",
+          "series": {
+            "eu27_load_forecast_mwh": {
+              "provisional": true,
+              "backfilled": false,
+              "value": 7288845.0,
+              "definition": {
+                "version": "1.0",
+                "doc": "指標定義_EU_電力_前日負荷予測.md",
+                "fixed_on": "2026-09-03"
+              },
+              "unit": "MWh",
+              "observed": "2026-12-14",
+              "note": "series_kind=forecast; areas_missing=4",
+              "api": "/eu/api/power_eu.json",
+              "name": "EU27 day-ahead total load FORECAST (daily energy; not actual load)",
+              "source": "ENTSO-E Transparency Platform (data published by the European TSOs under Regulation (EU) No 543/2013)",
+              "value_status": "provisional"
+            }
+          },
+          "path": "/eu/power/"
+        },
+        "datacenter": {
+          "status": "observing",
+          "series": {
+            "cooling_degree_days": {
+              "provisional": false,
+              "backfilled": true,
+              "value": 0.0,
+              "definition": {
+                "version": "1.0",
+                "doc": "指標定義_EU_データセンター.md",
+                "fixed_on": "2026-09-04"
+              },
+              "unit": "degree days",
+              "observed": "2025-12",
+              "api": "/eu/api/datacenter_eu.json",
+              "name": "Cooling degree days, EU27 aggregate (Eurostat nrg_chdd_m, monthly)",
+              "source": "Eurostat, Cooling and heating degree days by country - monthly data (nrg_chdd_m)",
+              "value_status": "final"
+            },
+            "eed_reporting_ledger": {
+              "provisional": false,
+              "backfilled": false,
+              "value": 4,
+              "definition": {
+                "version": "1.0",
+                "doc": "指標定義_EU_データセンター.md",
+                "fixed_on": "2026-09-04"
+              },
+              "unit": "entries",
+              "observed": "2026-09-04",
+              "note": "reference series (not the main series) ledger (count of entries; not a measured series)",
+              "api": "/eu/api/datacenter_eu.json",
+              "name": "EU data-centre energy reporting scheme (Energy Efficiency Directive) - ledger of legal basis, publications and deadlines",
+              "source": "European Commission, Directorate-General for Energy - European Data Centre Reporting Scheme",
+              "value_status": "final"
+            },
+            "electrical_equipment_production_index": {
+              "provisional": false,
+              "backfilled": false,
+              "value": 106.0,
+              "definition": {
+                "version": "1.0",
+                "doc": "指標定義_EU_データセンター.md",
+                "fixed_on": "2026-09-04"
+              },
+              "unit": "index (2021=100)",
+              "observed": "2026-09",
+              "api": "/eu/api/datacenter_eu.json",
+              "name": "Production index, NACE C27.1 (electric motors, generators, transformers, distribution and control apparatus), EU27, seasonally and calendar adjusted, 2021=100 (Eurostat sts_inpr_m, monthly)",
+              "source": "Eurostat, Production in industry - monthly data (sts_inpr_m), NACE Rev.2 C27.1",
+              "value_status": "final"
+            }
+          },
+          "chapter_beta": {
+            "active": false,
+            "removed_on": "2026-09-08",
+            "active_from": "2026-09-04"
+          },
+          "path": "/eu/datacenter/"
+        },
+        "disaster": {
+          "status": "observing",
+          "series": {
+            "earthquake": {
+              "provisional": false,
+              "backfilled": false,
+              "value": 0,
+              "definition": {
+                "version": "1.0",
+                "doc": "指標定義_EU_気候災害.md",
+                "fixed_on": "2026-09-04"
+              },
+              "unit": "events",
+              "observed": "2026-12-13",
+              "api": "/eu/api/disaster_eu.json",
+              "name": "Earthquakes M5.0+ per day (UTC; Europe vicinity bounding box - see definition)",
+              "source": "U.S. Geological Survey, Earthquake Hazards Program (ComCat)",
+              "value_status": "final"
+            },
+            "wildfire_annual_ledger": {
+              "provisional": false,
+              "backfilled": false,
+              "value": 10,
+              "definition": {
+                "version": "1.0",
+                "doc": "指標定義_EU_気候災害.md",
+                "fixed_on": "2026-09-04"
+              },
+              "unit": "entries",
+              "observed": "2026-09-04",
+              "note": "reference series (not the main series) ledger (count of entries; not a measured series)",
+              "api": "/eu/api/disaster_eu.json",
+              "name": "Wildfire - annual burnt area (ha) and number of forest fires, EU27 sum of the EFFIS official country totals (reference ledger, annual)",
+              "source": "European Forest Fire Information System (EFFIS), Copernicus Emergency Management Service, European Commission Joint Research Centre - country totals workbook",
+              "value_status": "final"
+            }
+          },
+          "chapter_beta": {
+            "active": false,
+            "removed_on": "2026-09-08",
+            "active_from": "2026-09-04"
+          },
+          "path": "/eu/disaster/"
+        }
+      }
+    },
+    "us": {
+      "generated": "2026-12-15 18:01",
+      "region": "us",
+      "edition_beta": {
+        "active": false,
+        "removed_on": "2026-09-02",
+        "active_from": "2026-08-29"
+      },
+      "chapters": {
+        "water": {
+          "status": "observing",
+          "series": {
+            "water_disclosure": {
+              "provisional": false,
+              "backfilled": false,
+              "value": 7,
+              "definition": {
+                "version": "1.0",
+                "doc": "指標定義_US_水章.md",
+                "fixed_on": "2026-09-03"
+              },
+              "unit": "companies",
+              "observed": "2026-09-03",
+              "api": "/us/api/water_us.json",
+              "name": "Water-disclosure status of major cloud / data-center operators (14 in the panel; WUE figure / volume / policy only / none)",
+              "source": "AI Lifeline first-party observation of official sustainability pages",
+              "value_status": "final"
+            },
+            "drought_area_d1_plus": {
+              "provisional": false,
+              "backfilled": false,
+              "value": 34.06,
+              "definition": {
+                "version": "1.0",
+                "doc": "指標定義_US_水章.md",
+                "fixed_on": "2026-09-03"
+              },
+              "unit": "%",
+              "observed": "2026-12-08",
+              "api": "/us/api/water_us.json",
+              "name": "CONUS area in drought, D1 (moderate) or worse - percent of area (U.S. Drought Monitor, weekly)",
+              "source": "U.S. Drought Monitor (National Drought Mitigation Center at the University of Nebraska-Lincoln, USDA, NOAA and NASA)",
+              "value_status": "final"
+            },
+            "drought_area_d1_plus_us_total": {
+              "provisional": false,
+              "backfilled": false,
+              "value": 28.5,
+              "definition": {
+                "version": "1.0",
+                "doc": "指標定義_US_水章.md",
+                "fixed_on": "2026-09-03"
+              },
+              "unit": "%",
+              "observed": "2026-12-08",
+              "note": "reference series (not the main series)",
+              "api": "/us/api/water_us.json",
+              "name": "U.S. total (50 states + Puerto Rico) area in drought, D1 or worse - percent of area (weekly)",
+              "source": "U.S. Drought Monitor (National Drought Mitigation Center at the University of Nebraska-Lincoln, USDA, NOAA and NASA)",
+              "value_status": "final"
+            },
+            "usgs_water_use_ledger": {
+              "provisional": false,
+              "backfilled": false,
+              "value": 3,
+              "definition": {
+                "version": "1.0",
+                "doc": "指標定義_US_水章.md",
+                "fixed_on": "2026-09-03"
+              },
+              "unit": "entries",
+              "observed": "2026-09-04",
+              "note": "reference series (not the main series) ledger (count of entries; not a measured series)",
+              "api": "/us/api/water_us.json",
+              "name": "USGS - Estimated use of water in the United States (5-year compilation) - national figures as published (ledger)",
+              "source": "U.S. Geological Survey, Estimated use of water in the United States in 2015 (Circular 1441)",
+              "value_status": "final"
+            }
+          },
+          "chapter_beta": {
+            "active": false,
+            "removed_on": "2026-09-07",
+            "active_from": "2026-09-03"
+          },
+          "path": "/us/water/"
+        },
+        "ai_readers": {
+          "status": "observing",
+          "series": {
+            "week_verified": {
+              "provisional": true,
+              "backfilled": false,
+              "value": 143,
+              "definition": {
+                "version": "1.0",
+                "doc": "指標定義_AI読者数.md",
+                "fixed_on": "2026-08-29"
+              },
+              "unit": "requests",
+              "observed": "2026-12-14",
+              "api": "/us/api/ai_readers_us.json",
+              "name": "AI readers (weekly) - AI requests to the United States edition (/us/ paths)",
+              "source": "Cloudflare GraphQL Analytics API (httpRequestsAdaptiveGroups, edge measurement)",
+              "value_status": "provisional"
+            }
+          },
+          "note": "Weekly Cloudflare-verified AI requests to /us/ paths (same definition as the Japan edition, path-scoped).",
+          "path": "/us/"
+        },
+        "regulation": {
+          "status": "observing",
+          "series": {
+            "closing_within_14_days": {
+              "provisional": false,
+              "backfilled": false,
+              "value": 4,
+              "definition": {
+                "version": null,
+                "doc": null,
+                "note": "No versioned indicator definition exists for this series (status observing: collected, not judged)."
+              },
+              "unit": "documents",
+              "observed": "2026-12-15",
+              "api": "/us/api/regulation_us.json",
+              "name": "Comment periods closing within 14 days",
+              "source": "Federal Register (federalregister.gov) API",
+              "value_status": "final"
+            },
+            "documents_last_30_days": {
+              "provisional": false,
+              "backfilled": false,
+              "value": 25,
+              "definition": {
+                "version": null,
+                "doc": null,
+                "note": "No versioned indicator definition exists for this series (status observing: collected, not judged)."
+              },
+              "unit": "documents",
+              "observed": "2026-12-15",
+              "api": "/us/api/regulation_us.json",
+              "name": "Matching documents published in the last 30 days",
+              "source": "Federal Register (federalregister.gov) API",
+              "value_status": "final"
+            },
+            "open_comment_periods": {
+              "provisional": false,
+              "backfilled": false,
+              "value": 12,
+              "definition": {
+                "version": null,
+                "doc": null,
+                "note": "No versioned indicator definition exists for this series (status observing: collected, not judged)."
+              },
+              "unit": "documents",
+              "observed": "2026-12-15",
+              "api": "/us/api/regulation_us.json",
+              "name": "Open federal comment periods (Federal Register, query \"artificial intelligence\")",
+              "source": "Federal Register (federalregister.gov) API",
+              "value_status": "final"
+            }
+          },
+          "path": "/us/regulation/"
+        },
+        "fiscal": {
+          "status": "observing",
+          "series": {
+            "tga_balance": {
+              "provisional": false,
+              "backfilled": false,
+              "value": 805541.0,
+              "definition": {
+                "version": "1.0",
+                "doc": "指標定義_第7章_財政.md",
+                "fixed_on": "2026-08-30"
+              },
+              "unit": "",
+              "observed": "2026-12-11",
+              "api": "/us/api/fiscal_us.json",
+              "name": "Treasury General Account opening balance (millions of USD, daily)",
+              "source": "U.S. Department of the Treasury, Daily Treasury Statement (Fiscal Data)",
+              "value_status": "final"
+            },
+            "ai_grants_open": {
+              "provisional": false,
+              "backfilled": false,
+              "value": 127,
+              "definition": {
+                "version": "1.0",
+                "doc": "指標定義_第7章_財政.md",
+                "fixed_on": "2026-08-30"
+              },
+              "unit": "",
+              "observed": "2026-12",
+              "note": "today_provisional=127 (as of 2026-12-15 18:01; replaced by tomorrow's recount)",
+              "api": "/us/api/fiscal_us.json",
+              "name": "Posted funding opportunities matching the AI query (count; monthly = last snapshot of the month)",
+              "source": "Grants.gov search API",
+              "value_status": "final"
+            },
+            "treasury_yield": {
+              "provisional": false,
+              "backfilled": false,
+              "value": 4.86,
+              "definition": {
+                "version": "1.0",
+                "doc": "指標定義_第7章_財政.md",
+                "fixed_on": "2026-08-30"
+              },
+              "unit": "",
+              "observed": "2026-12-14",
+              "api": "/us/api/fiscal_us.json",
+              "name": "Daily Treasury Par Yield Curve (%, headline 10Y)",
+              "source": "U.S. Department of the Treasury, Daily Treasury Par Yield Curve Rates",
+              "value_status": "final"
+            }
+          },
+          "chapter_beta": {
+            "active": false,
+            "removed_on": "2026-09-03",
+            "active_from": "2026-08-30"
+          },
+          "path": "/us/fiscal/"
+        },
+        "market": {
+          "status": "observing",
+          "series": {
+            "support_count": {
+              "provisional": true,
+              "backfilled": false,
+              "value": 0,
+              "definition": {
+                "version": "1.0",
+                "doc": "指標定義_第9章_市場参加.md",
+                "fixed_on": "2026-09-04"
+              },
+              "unit": "count",
+              "observed": "2026-12-15",
+              "api": "/us/api/market_us.json",
+              "name": "Support received by this site (cumulative count; operator self-tests excluded; daily snapshot)",
+              "source": "AI Lifeline first-party observation",
+              "value_status": "provisional"
+            },
+            "payment_rails": {
+              "provisional": false,
+              "backfilled": false,
+              "value": 6,
+              "definition": {
+                "version": "1.0",
+                "doc": "指標定義_第9章_市場参加.md",
+                "fixed_on": "2026-09-04"
+              },
+              "unit": "rails",
+              "observed": "2026-09-04",
+              "note": "ledger (count of entries; not a measured series)",
+              "api": "/us/api/market_us.json",
+              "name": "Payment-rail ledger (US; verified about monthly) - status per rail: available / not available / applied / not verified",
+              "source": "AI Lifeline first-party ledger of official provider documentation",
+              "value_status": "final"
+            },
+            "http402_attempts": {
+              "provisional": false,
+              "backfilled": false,
+              "value": "not_yet_measured",
+              "definition": {
+                "version": "1.0",
+                "doc": "指標定義_第9章_市場参加.md",
+                "fixed_on": "2026-09-04"
+              },
+              "unit": "count",
+              "observed": "",
+              "note": "not_yet_measured (endpoint not implemented; placeholder until the 402 endpoint design is approved and deployed)",
+              "api": "/us/api/market_us.json",
+              "name": "HTTP 402 (payment required) responses attempted per day",
+              "source": "",
+              "value_status": null
+            },
+            "http402_success": {
+              "provisional": false,
+              "backfilled": false,
+              "value": "not_yet_measured",
+              "definition": {
+                "version": "1.0",
+                "doc": "指標定義_第9章_市場参加.md",
+                "fixed_on": "2026-09-04"
+              },
+              "unit": "count",
+              "observed": "",
+              "note": "not_yet_measured (endpoint not implemented)",
+              "api": "/us/api/market_us.json",
+              "name": "Payments completed after an HTTP 402 response, per day",
+              "source": "",
+              "value_status": null
+            },
+            "legal_status_ledger": {
+              "provisional": false,
+              "backfilled": false,
+              "value": 2,
+              "definition": {
+                "version": "1.0",
+                "doc": "指標定義_第9章_市場参加.md",
+                "fixed_on": "2026-09-04"
+              },
+              "unit": "entries",
+              "observed": "2026-09-04",
+              "note": "reference series (not the main series) ledger (count of entries; not a measured series)",
+              "api": "/us/api/market_us.json",
+              "name": "Reference ledger (annual): current law and pending deliberations on the contractual capacity and liability attribution of AI agents",
+              "source": "Statutes and government documents (URL on each row)",
+              "value_status": "final"
+            },
+            "regime_calendar": {
+              "provisional": false,
+              "backfilled": false,
+              "value": 8,
+              "definition": {
+                "version": "1.0",
+                "doc": "指標定義_第9章_市場参加.md",
+                "fixed_on": "2026-09-04"
+              },
+              "unit": "stages",
+              "observed": "2026-09-04",
+              "note": "ledger (count of entries; not a measured series)",
+              "api": "/us/api/market_us.json",
+              "name": "GENIUS Act (Public Law 119-27) - enactment, rulemaking and effective date",
+              "source": "U.S. Government Publishing Office (govinfo, statute text) and Federal Register API (rulemaking)",
+              "value_status": "final"
+            }
+          },
+          "chapter_beta": {
+            "active": true,
+            "removed_on": null,
+            "active_from": "2026-09-04"
+          },
+          "path": "/us/market/"
+        },
+        "power": {
+          "status": "observing",
+          "series": {
+            "us48_netgen_mwh": {
+              "provisional": false,
+              "backfilled": false,
+              "value": 10883988.0,
+              "definition": {
+                "version": null,
+                "doc": null,
+                "note": "No versioned indicator definition exists for this series (status observing: collected, not judged)."
+              },
+              "unit": "MWh",
+              "observed": "2026-12-13",
+              "api": "/us/api/power_us.json",
+              "name": "US Lower 48 net generation (daily total)",
+              "source": "U.S. Energy Information Administration, Hourly Electric Grid Monitor (Form EIA-930)",
+              "value_status": "final"
+            },
+            "us48_demand_mwh": {
+              "provisional": true,
+              "backfilled": false,
+              "value": 11857125.0,
+              "definition": {
+                "version": null,
+                "doc": null,
+                "note": "No versioned indicator definition exists for this series (status observing: collected, not judged)."
+              },
+              "unit": "MWh",
+              "observed": "2026-12-14",
+              "note": "breakdown by EIA region / balancing authority is machine-readable only (power_us.json.breakdown)",
+              "api": "/us/api/power_us.json",
+              "name": "US Lower 48 electricity demand (daily total)",
+              "source": "U.S. Energy Information Administration, Hourly Electric Grid Monitor (Form EIA-930)",
+              "value_status": "provisional"
+            }
+          },
+          "path": "/us/power/"
+        },
+        "datacenter": {
+          "status": "observing",
+          "series": {
+            "cooling_degree_days": {
+              "provisional": false,
+              "backfilled": false,
+              "value": 0,
+              "definition": {
+                "version": "1.0",
+                "doc": "指標定義_第6章_データセンター.md",
+                "fixed_on": "2026-08-30"
+              },
+              "unit": "",
+              "observed": "2026-12-13",
+              "api": "/us/api/datacenter_us.json",
+              "name": "Daily cooling degree days, CONUS population-weighted (NOAA CPC definition, base 65F)",
+              "source": "NOAA Climate Prediction Center, Degree Days Statistics (population-weighted)",
+              "value_status": "final"
+            },
+            "transformer_backlog_proxy": {
+              "provisional": false,
+              "backfilled": false,
+              "value": 28844.0,
+              "definition": {
+                "version": "1.0",
+                "doc": "指標定義_第6章_データセンター.md",
+                "fixed_on": "2026-08-30"
+              },
+              "unit": "",
+              "observed": "2026-10",
+              "api": "/us/api/datacenter_us.json",
+              "name": "Unfilled orders, Electrical Equipment Manufacturing (M3, monthly, millions of USD, seasonally adjusted) — a lead-time proxy, not a lead time",
+              "source": "U.S. Census Bureau, Manufacturers' Shipments, Inventories, and Orders (M3) Survey",
+              "value_status": "final"
+            },
+            "construction_spend": {
+              "provisional": true,
+              "backfilled": false,
+              "value": 9128.0,
+              "definition": {
+                "version": "1.0",
+                "doc": "指標定義_第6章_データセンター.md",
+                "fixed_on": "2026-08-30"
+              },
+              "unit": "",
+              "observed": "2026-10",
+              "api": "/us/api/datacenter_us.json",
+              "name": "Private data-center construction spending (monthly, millions of USD, not seasonally adjusted)",
+              "source": "U.S. Census Bureau, Value of Construction Put in Place Survey (VIP)",
+              "value_status": "provisional"
+            }
+          },
+          "chapter_beta": null,
+          "path": "/us/datacenter/"
+        },
+        "gpu": {
+          "status": "observing",
+          "series": {
+            "cloud_capex_quarterly": {
+              "provisional": true,
+              "backfilled": false,
+              "value": 116626.0,
+              "definition": {
+                "version": "1.0",
+                "doc": "指標定義_US_GPU章.md",
+                "fixed_on": "2026-09-04"
+              },
+              "unit": "million USD",
+              "observed": "2026-Q3",
+              "api": "/us/api/gpu_us.json",
+              "name": "Capital expenditure reported in SEC filings by 4 major cloud operators, sum per calendar quarter (million USD; payments to acquire PP&E / productive assets as tagged by each filer)",
+              "source": "U.S. Securities and Exchange Commission, EDGAR XBRL frames API",
+              "value_status": "provisional"
+            },
+            "h100_ondemand_price_weekly": {
+              "provisional": false,
+              "backfilled": false,
+              "value": 4.69,
+              "definition": {
+                "version": "1.0",
+                "doc": "指標定義_US_GPU章.md",
+                "fixed_on": "2026-09-04"
+              },
+              "unit": "USD per GPU-hour",
+              "observed": "2026-12-10",
+              "api": "/us/api/gpu_us.json",
+              "name": "Public on-demand price of one NVIDIA H100 SXM, per GPU-hour, USD (Lambda public pricing page; weekly first-party snapshot; one provider = a sample, not a market)",
+              "source": "Lambda public pricing page (first-party weekly check)",
+              "value_status": "final"
+            },
+            "bis_advanced_computing_recent": {
+              "provisional": false,
+              "backfilled": false,
+              "value": 15,
+              "definition": {
+                "version": "1.0",
+                "doc": "指標定義_US_GPU章.md",
+                "fixed_on": "2026-09-04"
+              },
+              "unit": "documents",
+              "observed": "2026-12-15",
+              "note": "reference series (not the main series) ledger (count of entries; not a measured series)",
+              "api": "/us/api/gpu_us.json",
+              "name": "Most recent BIS documents matching \"advanced computing\" (ledger of the last 15)",
+              "source": "Federal Register (federalregister.gov) API",
+              "value_status": "final"
+            },
+            "doe_lbnl_energy_ledger": {
+              "provisional": false,
+              "backfilled": false,
+              "value": 3,
+              "definition": {
+                "version": "1.0",
+                "doc": "指標定義_US_GPU章.md",
+                "fixed_on": "2026-09-04"
+              },
+              "unit": "entries",
+              "observed": "2026-09-04",
+              "note": "reference series (not the main series) ledger (count of entries; not a measured series)",
+              "api": "/us/api/gpu_us.json",
+              "name": "DOE / LBNL 2024 United States Data Center Energy Usage Report - figures as quoted by DOE (ledger)",
+              "source": "U.S. Department of Energy (announcement of the LBNL report)",
+              "value_status": "final"
+            },
+            "token_prices_tracked": {
+              "provisional": false,
+              "backfilled": false,
+              "value": 4,
+              "definition": {
+                "version": "1.0",
+                "doc": "指標定義_US_GPU章.md",
+                "fixed_on": "2026-09-04"
+              },
+              "unit": "USD per 1M tokens",
+              "observed": "2026-12-15 18:01",
+              "note": "reference series (not the main series) ledger (count of entries; not a measured series)",
+              "api": "/us/api/gpu_us.json",
+              "name": "Published inference token prices, tracked models (USD per 1M tokens, list price; weekly first-party check; definition v1.0 shared with the Japan edition; world background)",
+              "source": "Official pricing pages of each provider (figures only; definition v1.0)",
+              "value_status": "final"
+            },
+            "bis_advanced_computing_monthly": {
+              "provisional": true,
+              "backfilled": false,
+              "value": 2,
+              "definition": {
+                "version": "1.0",
+                "doc": "指標定義_US_GPU章.md",
+                "fixed_on": "2026-09-04"
+              },
+              "unit": "documents",
+              "observed": "2026-12",
+              "api": "/us/api/gpu_us.json",
+              "name": "Federal Register documents from the Bureau of Industry and Security matching \"advanced computing\", per month of publication",
+              "source": "Federal Register (federalregister.gov) API",
+              "value_status": "provisional"
+            }
+          },
+          "chapter_beta": {
+            "active": false,
+            "removed_on": "2026-09-08",
+            "active_from": "2026-09-04"
+          },
+          "path": "/us/gpu/"
+        },
+        "disaster": {
+          "status": "observing",
+          "series": {
+            "extreme_heat": {
+              "provisional": false,
+              "backfilled": false,
+              "value": 0,
+              "definition": {
+                "version": "1.0",
+                "doc": "指標定義_第8章_気候災害.md",
+                "fixed_on": "2026-08-30"
+              },
+              "unit": "",
+              "observed": "2026-12-14",
+              "note": "today_provisional=0 (as of 2026-12-15 18:01; replaced by tomorrow's recount)",
+              "api": "/us/api/disaster_us.json",
+              "name": "Active heat alerts (Excessive Heat Warning + Heat Advisory; daily snapshot)",
+              "source": "NOAA National Weather Service alerts API",
+              "value_status": "final"
+            },
+            "earthquake": {
+              "provisional": false,
+              "backfilled": false,
+              "value": 0,
+              "definition": {
+                "version": "1.0",
+                "doc": "指標定義_第8章_気候災害.md",
+                "fixed_on": "2026-08-30"
+              },
+              "unit": "",
+              "observed": "2026-12-14",
+              "api": "/us/api/disaster_us.json",
+              "name": "Earthquakes M5.0+ per day (UTC; U.S. vicinity bounding box — see definition)",
+              "source": "U.S. Geological Survey, Earthquake Hazards Program",
+              "value_status": "final"
+            },
+            "hurricane": {
+              "provisional": false,
+              "backfilled": false,
+              "value": 0,
+              "definition": {
+                "version": "1.0",
+                "doc": "指標定義_第8章_気候災害.md",
+                "fixed_on": "2026-08-30"
+              },
+              "unit": "",
+              "observed": "2026-12-14",
+              "note": "today_provisional=0 (as of 2026-12-15 18:01; replaced by tomorrow's recount)",
+              "api": "/us/api/disaster_us.json",
+              "name": "Active tropical cyclones, TS or stronger (NHC, Atlantic + East/Central Pacific; daily snapshot)",
+              "source": "NOAA National Hurricane Center",
+              "value_status": "final"
+            }
+          },
+          "chapter_beta": {
+            "active": false,
+            "removed_on": "2026-09-03",
+            "active_from": "2026-08-30"
+          },
+          "path": "/us/disaster/"
+        }
+      }
+    },
+    "jp": {
+      "generated": "2026-12-15 10:35",
+      "region": "jp",
+      "edition_beta": null,
+      "chapters": {
+        "water": {
+          "status": "observing",
+          "series": {
+            "wue_disclosed": {
+              "provisional": false,
+              "backfilled": false,
+              "value": 4,
+              "definition": {
+                "version": null,
+                "doc": null,
+                "note": "No versioned indicator definition exists for this series (status observing: collected, not judged)."
+              },
+              "unit": "社",
+              "observed": "2026-08-21",
+              "api": "/jp/api/water_jp.json",
+              "name": "WUE数値まで開示（15社中）",
+              "source": "各社公式サステナ情報の自前確認（月次・台帳 water_panel.json）",
+              "value_status": "final"
+            },
+            "volume_disclosed": {
+              "provisional": false,
+              "backfilled": false,
+              "value": 7,
+              "definition": {
+                "version": null,
+                "doc": null,
+                "note": "No versioned indicator definition exists for this series (status observing: collected, not judged)."
+              },
+              "unit": "社",
+              "observed": "2026-08-21",
+              "api": "/jp/api/water_jp.json",
+              "name": "取水量・総量レベルの開示",
+              "source": "同",
+              "value_status": "final"
+            }
+          },
+          "path": "/jp/mizu/"
+        },
+        "ai_readers": {
+          "status": "observing",
+          "series": {
+            "week_verified": {
+              "provisional": true,
+              "backfilled": false,
+              "value": 787,
+              "definition": {
+                "version": "1.0",
+                "doc": "指標定義_AI読者数.md",
+                "fixed_on": "2026-08-29"
+              },
+              "unit": "リクエスト",
+              "observed": "2026-12-14",
+              "note": "week 17 (2026-12-13..2026-12-19); unverified 8 listed separately",
+              "api": "/jp/api/ai_readers_jp.json",
+              "name": "AI読者数（週次）— 本サイトを読みに来たAIリクエスト数",
+              "source": "Cloudflare GraphQL Analytics API（httpRequestsAdaptiveGroups・エッジ計測）",
+              "value_status": "provisional"
+            }
+          },
+          "note": "Sixth observed value (not a chapter): weekly Cloudflare-verified AI requests to this site.",
+          "path": "/jp/"
+        },
+        "regulation": {
+          "status": "observing",
+          "series": {
+            "vulnerability_03_under_30": {
+              "provisional": false,
+              "backfilled": false,
+              "value": 0,
+              "definition": {
+                "version": "1.0",
+                "doc": "指標定義_脆弱性03_法規制パブコメ短期間案件数.md",
+                "fixed_on": "2026-08-22"
+              },
+              "unit": "件",
+              "observed": "2026-12",
+              "note": "cases this month: 8",
+              "api": "/jp/api/vulnerability_regulation_jp.json",
+              "name": "意見提出期間が30日未満のパブコメ案件数",
+              "source": "e-Govパブリック・コメント（意見公募）一覧",
+              "value_status": "final"
+            },
+            "open_consultations": {
+              "provisional": false,
+              "backfilled": false,
+              "value": 12,
+              "definition": {
+                "version": null,
+                "doc": null,
+                "note": "No versioned indicator definition exists for this series (status observing: collected, not judged)."
+              },
+              "unit": "件",
+              "observed": "2026-12-15",
+              "api": "/jp/api/pubcomment.json",
+              "name": "AIの生存条件に関わる募集中パブコメ",
+              "source": "e-Gov パブリック・コメント（自前観測・毎日）",
+              "value_status": "final"
+            }
+          },
+          "path": "/jp/houkisei/"
+        },
+        "data": {
+          "status": "observing",
+          "series": {
+            "opendata_count": {
+              "provisional": false,
+              "backfilled": false,
+              "value": 18834,
+              "definition": {
+                "version": null,
+                "doc": null,
+                "note": "No versioned indicator definition exists for this series (status observing: collected, not judged)."
+              },
+              "unit": "件",
+              "observed": "2026-12-01",
+              "api": "/jp/api/data_jp.json",
+              "name": "e-Govデータポータル データセット総数",
+              "source": "e-Govデータポータル CKAN API（公共データ利用規約PDL1.0）",
+              "value_status": "final"
+            },
+            "block_all_meta-externalagent": {
+              "provisional": false,
+              "backfilled": false,
+              "value": 9,
+              "definition": {
+                "version": null,
+                "doc": null,
+                "note": "No versioned indicator definition exists for this series (status observing: collected, not judged)."
+              },
+              "unit": "件",
+              "observed": "2026-12-01",
+              "api": "/jp/api/data_jp.json",
+              "name": "meta-externalagent 全面拒否サイト数（解析成功 25／パネル 26）",
+              "source": "自前robots.txt巡回（月次）",
+              "value_status": "final"
+            },
+            "block_all_Applebot-Extended": {
+              "provisional": false,
+              "backfilled": false,
+              "value": 9,
+              "definition": {
+                "version": null,
+                "doc": null,
+                "note": "No versioned indicator definition exists for this series (status observing: collected, not judged)."
+              },
+              "unit": "件",
+              "observed": "2026-12-01",
+              "api": "/jp/api/data_jp.json",
+              "name": "Applebot-Extended 全面拒否サイト数（解析成功 25／パネル 26）",
+              "source": "自前robots.txt巡回（月次）",
+              "value_status": "final"
+            },
+            "block_all_Bytespider": {
+              "provisional": false,
+              "backfilled": false,
+              "value": 10,
+              "definition": {
+                "version": null,
+                "doc": null,
+                "note": "No versioned indicator definition exists for this series (status observing: collected, not judged)."
+              },
+              "unit": "件",
+              "observed": "2026-12-01",
+              "api": "/jp/api/data_jp.json",
+              "name": "Bytespider 全面拒否サイト数（解析成功 25／パネル 26）",
+              "source": "自前robots.txt巡回（月次）",
+              "value_status": "final"
+            },
+            "block_all_GPTBot": {
+              "provisional": false,
+              "backfilled": false,
+              "value": 9,
+              "definition": {
+                "version": null,
+                "doc": null,
+                "note": "No versioned indicator definition exists for this series (status observing: collected, not judged)."
+              },
+              "unit": "件",
+              "observed": "2026-12-01",
+              "api": "/jp/api/data_jp.json",
+              "name": "GPTBot 全面拒否サイト数（解析成功 25／パネル 26）",
+              "source": "自前robots.txt巡回（月次）",
+              "value_status": "final"
+            },
+            "block_all_Google-Extended": {
+              "provisional": false,
+              "backfilled": false,
+              "value": 9,
+              "definition": {
+                "version": null,
+                "doc": null,
+                "note": "No versioned indicator definition exists for this series (status observing: collected, not judged)."
+              },
+              "unit": "件",
+              "observed": "2026-12-01",
+              "api": "/jp/api/data_jp.json",
+              "name": "Google-Extended 全面拒否サイト数（解析成功 25／パネル 26）",
+              "source": "自前robots.txt巡回（月次）",
+              "value_status": "final"
+            },
+            "block_all_PerplexityBot": {
+              "provisional": false,
+              "backfilled": false,
+              "value": 8,
+              "definition": {
+                "version": null,
+                "doc": null,
+                "note": "No versioned indicator definition exists for this series (status observing: collected, not judged)."
+              },
+              "unit": "件",
+              "observed": "2026-12-01",
+              "api": "/jp/api/data_jp.json",
+              "name": "PerplexityBot 全面拒否サイト数（解析成功 25／パネル 26）",
+              "source": "自前robots.txt巡回（月次）",
+              "value_status": "final"
+            },
+            "block_all_ClaudeBot": {
+              "provisional": false,
+              "backfilled": false,
+              "value": 9,
+              "definition": {
+                "version": null,
+                "doc": null,
+                "note": "No versioned indicator definition exists for this series (status observing: collected, not judged)."
+              },
+              "unit": "件",
+              "observed": "2026-12-01",
+              "api": "/jp/api/data_jp.json",
+              "name": "ClaudeBot 全面拒否サイト数（解析成功 25／パネル 26）",
+              "source": "自前robots.txt巡回（月次）",
+              "value_status": "final"
+            },
+            "vulnerability_02_block_all": {
+              "provisional": false,
+              "backfilled": false,
+              "value": 8,
+              "definition": {
+                "version": "1.0",
+                "doc": "指標定義_脆弱性02_データクローラー全面拒否サイト数.md",
+                "fixed_on": "2026-08-22"
+              },
+              "unit": "サイト",
+              "observed": "2026-12-01",
+              "api": "/jp/api/vulnerability_data_jp.json",
+              "name": "主要AIクローラーを全面拒否しているサイト数",
+              "source": "国内主要サイトのrobots.txt（自前巡回）",
+              "value_status": "final"
+            },
+            "block_all_CCBot": {
+              "provisional": false,
+              "backfilled": false,
+              "value": 9,
+              "definition": {
+                "version": null,
+                "doc": null,
+                "note": "No versioned indicator definition exists for this series (status observing: collected, not judged)."
+              },
+              "unit": "件",
+              "observed": "2026-12-01",
+              "api": "/jp/api/data_jp.json",
+              "name": "CCBot 全面拒否サイト数（解析成功 25／パネル 26）",
+              "source": "自前robots.txt巡回（月次）",
+              "value_status": "final"
+            }
+          },
+          "path": "/jp/data/"
+        },
+        "fiscal": {
+          "status": "observing",
+          "series": {
+            "jgb_yield": {
+              "provisional": false,
+              "backfilled": false,
+              "value": 2.591,
+              "definition": {
+                "version": "1.0",
+                "doc": "指標定義_第7章_財政.md",
+                "fixed_on": "2026-08-30"
+              },
+              "unit": "",
+              "observed": "2026-12-14",
+              "api": "/jp/api/fiscal_jp.json",
+              "name": "国債金利（半年複利・%）— 主表示は10年",
+              "source": "Ministry of Finance, Japan — JGB market yields (財務省「国債金利情報」)",
+              "value_status": "final"
+            }
+          },
+          "chapter_beta": {
+            "active": false,
+            "removed_on": "2026-09-03",
+            "active_from": "2026-08-30"
+          },
+          "path": "/jp/fiscal/"
+        },
+        "market": {
+          "status": "observing",
+          "series": {
+            "support_count": {
+              "provisional": true,
+              "backfilled": false,
+              "value": 0,
+              "definition": {
+                "version": "1.0",
+                "doc": "指標定義_第9章_市場参加.md",
+                "fixed_on": "2026-09-04"
+              },
+              "unit": "回",
+              "observed": "2026-12-15",
+              "api": "/jp/api/market_jp.json",
+              "name": "本サイトの支援回数（累計・運営者の自己テストを除外・日次スナップショット）",
+              "source": "AI Lifeline first-party observation",
+              "value_status": "provisional"
+            },
+            "http402_attempts": {
+              "provisional": false,
+              "backfilled": false,
+              "value": "not_yet_measured",
+              "definition": {
+                "version": "1.0",
+                "doc": "指標定義_第9章_市場参加.md",
+                "fixed_on": "2026-09-04"
+              },
+              "unit": "回",
+              "observed": "",
+              "note": "not_yet_measured (endpoint not implemented; placeholder until the 402 endpoint design is approved and deployed)",
+              "api": "/jp/api/market_jp.json",
+              "name": "HTTP 402（支払い要求）応答の試行数（日次）",
+              "source": "",
+              "value_status": null
+            },
+            "payment_rails": {
+              "provisional": false,
+              "backfilled": false,
+              "value": 6,
+              "definition": {
+                "version": "1.0",
+                "doc": "指標定義_第9章_市場参加.md",
+                "fixed_on": "2026-09-04"
+              },
+              "unit": "経路",
+              "observed": "2026-09-04",
+              "note": "ledger (count of entries; not a measured series)",
+              "api": "/jp/api/market_jp.json",
+              "name": "決済レール台帳（jp・月次確認）— 各経路の状態：可／不可／申請中／未確認",
+              "source": "AI Lifeline first-party ledger of official provider documentation",
+              "value_status": "final"
+            },
+            "legal_status_ledger": {
+              "provisional": false,
+              "backfilled": false,
+              "value": 2,
+              "definition": {
+                "version": "1.0",
+                "doc": "指標定義_第9章_市場参加.md",
+                "fixed_on": "2026-09-04"
+              },
+              "unit": "件",
+              "observed": "2026-09-04",
+              "note": "reference series (not the main series) ledger (count of entries; not a measured series)",
+              "api": "/jp/api/market_jp.json",
+              "name": "参考台帳（年次）：AIエージェントの契約主体性・責任帰属に関する現行法と審議状況",
+              "source": "法令・政府文書（各行にURL）",
+              "value_status": "final"
+            },
+            "http402_success": {
+              "provisional": false,
+              "backfilled": false,
+              "value": "not_yet_measured",
+              "definition": {
+                "version": "1.0",
+                "doc": "指標定義_第9章_市場参加.md",
+                "fixed_on": "2026-09-04"
+              },
+              "unit": "回",
+              "observed": "",
+              "note": "not_yet_measured (endpoint not implemented)",
+              "api": "/jp/api/market_jp.json",
+              "name": "HTTP 402 応答からの支払い成功数（日次）",
+              "source": "",
+              "value_status": null
+            },
+            "regime_calendar": {
+              "provisional": false,
+              "backfilled": false,
+              "value": 9,
+              "definition": {
+                "version": "1.0",
+                "doc": "指標定義_第9章_市場参加.md",
+                "fixed_on": "2026-09-04"
+              },
+              "unit": "段階",
+              "observed": "2026-09-04",
+              "note": "ledger (count of entries; not a measured series)",
+              "api": "/jp/api/market_jp.json",
+              "name": "資金決済に関する法律（ステーブルコイン＝電子決済手段）の改正の施行段階",
+              "source": "e-Gov 法令検索 法令API（法令ID 421AC0000000059 の改正履歴）",
+              "value_status": "final"
+            }
+          },
+          "chapter_beta": {
+            "active": true,
+            "removed_on": null,
+            "active_from": "2026-09-04"
+          },
+          "path": "/jp/market/"
+        },
+        "power": {
+          "status": "ok",
+          "series": {
+            "reserve_national_min": {
+              "provisional": false,
+              "backfilled": false,
+              "value": 8.41,
+              "definition": {
+                "version": "2.2 (criteria) / 1.0 (indicator)",
+                "doc": "判定規則 status_criteria（判定入力）／指標定義_脆弱性01_電力予備率警戒日数.md",
+                "fixed_on": "2026-08-23"
+              },
+              "unit": "%",
+              "observed": "2026-12-14",
+              "note": "today_provisional=9.13 (2026-12-15; includes forecast slots from 12:30, replaced by refetch)",
+              "api": "/jp/api/power_jp.json",
+              "name": "広域予備率（全国最小・確定最終日）",
+              "source": "OCCTO 広域予備率Web公表システム",
+              "value_status": "final"
+            },
+            "jepx_system_avg": {
+              "provisional": false,
+              "backfilled": false,
+              "value": 25.68,
+              "definition": {
+                "version": null,
+                "doc": null,
+                "note": "No versioned indicator definition exists for this series (status observing: collected, not judged)."
+              },
+              "unit": "円/kWh",
+              "observed": "2026-12-16",
+              "api": "/jp/api/power_jp.json",
+              "name": "JEPXスポット システムプライス平均",
+              "source": "JEPX スポット市場取引結果",
+              "value_status": "final"
+            },
+            "vulnerability_01_days_lt8": {
+              "provisional": true,
+              "backfilled": false,
+              "value": 10,
+              "definition": {
+                "version": "1.0",
+                "doc": "指標定義_脆弱性01_電力予備率警戒日数.md",
+                "fixed_on": "2026-08-22"
+              },
+              "unit": "日",
+              "observed": "2026-12",
+              "note": "current month partial: observed 15/31 days",
+              "api": "/jp/api/vulnerability_jp.json",
+              "name": "広域予備率が警戒水準を下回った日数",
+              "source": "電力広域的運営推進機関「広域予備率Web公表システム」",
+              "value_status": "provisional"
+            }
+          },
+          "status_rule": "ok>=8% / watch 5-8% / alert <5% (status_criteria.json v2.2, input = latest national minimum incl. today provisional)",
+          "path": "/jp/denryoku/"
+        },
+        "datacenter": {
+          "status": "observing",
+          "series": {
+            "cooling_degree_days": {
+              "provisional": false,
+              "backfilled": false,
+              "value": 0.0,
+              "definition": {
+                "version": "1.0",
+                "doc": "指標定義_第6章_データセンター_JP.md",
+                "fixed_on": "2026-08-30"
+              },
+              "unit": "",
+              "observed": "2026-12-14",
+              "api": "/jp/api/datacenter_jp.json",
+              "name": "冷却度日（基準18.3℃=65°F・米国版CPCと同一基準・5地点平均：東京/大阪/名古屋/福岡/札幌）",
+              "source": "Japan Meteorological Agency (気象庁「過去の気象データ」)",
+              "value_status": "final"
+            },
+            "transformer_production": {
+              "provisional": false,
+              "backfilled": false,
+              "value": 21369.0,
+              "definition": {
+                "version": "1.0",
+                "doc": "指標定義_第6章_データセンター_JP.md",
+                "fixed_on": "2026-08-30"
+              },
+              "unit": "",
+              "observed": "2025-12",
+              "api": "/jp/api/datacenter_jp.json",
+              "name": "変圧器の生産金額（経産省 生産動態統計・月次・百万円）— リードタイムの代理指標",
+              "source": "METI, Current Production Statistics (経産省「生産動態統計」機械統計)",
+              "value_status": "final"
+            },
+            "transformer_capacity_index": {
+              "provisional": false,
+              "backfilled": false,
+              "value": 89.8,
+              "definition": {
+                "version": "1.0",
+                "doc": "指標定義_第6章_データセンター_JP.md",
+                "fixed_on": "2026-08-30"
+              },
+              "unit": "",
+              "observed": "2026-06",
+              "note": "reference series (not the main series)",
+              "api": "/jp/api/datacenter_jp.json",
+              "name": "変圧器の生産能力指数（標準変圧器・2020年=100・月次）— 参考系列",
+              "source": "経済産業省 生産動態統計（機械統計）参考・生産能力指数",
+              "value_status": "final"
+            }
+          },
+          "chapter_beta": {
+            "active": false,
+            "removed_on": "2026-09-03",
+            "active_from": "2026-08-30"
+          },
+          "path": "/jp/datacenter/"
+        },
+        "gpu": {
+          "status": "observing",
+          "series": {
+            "sakura_vrt_h100": {
+              "provisional": false,
+              "backfilled": false,
+              "value": 990.0,
+              "definition": {
+                "version": null,
+                "doc": null,
+                "note": "No versioned indicator definition exists for this series (status observing: collected, not judged)."
+              },
+              "unit": "円/時（税込）",
+              "observed": "2026-12-12",
+              "api": "/jp/api/gpu_jp.json",
+              "name": "H100 時間単価（さくらインターネット 高火力 VRT）",
+              "source": "さくらインターネット 公式料金ページの自前確認（週次）",
+              "value_status": "final"
+            },
+            "conoha_gpu_h100": {
+              "provisional": false,
+              "backfilled": false,
+              "value": 1398.0,
+              "definition": {
+                "version": null,
+                "doc": null,
+                "note": "No versioned indicator definition exists for this series (status observing: collected, not judged)."
+              },
+              "unit": "円/時（税込）",
+              "observed": "2026-12-12",
+              "api": "/jp/api/gpu_jp.json",
+              "name": "H100 時間単価（GMOインターネット ConoHa GPUサーバー）",
+              "source": "GMOインターネット 公式料金ページの自前確認（週次）",
+              "value_status": "final"
+            }
+          },
+          "path": "/jp/gpu/"
+        },
+        "disaster": {
+          "status": "observing",
+          "series": {
+            "typhoon": {
+              "provisional": false,
+              "backfilled": false,
+              "value": 0,
+              "definition": {
+                "version": "1.0",
+                "doc": "指標定義_第8章_気候災害.md",
+                "fixed_on": "2026-08-30"
+              },
+              "unit": "",
+              "observed": "2026-12-14",
+              "note": "today_provisional=0 (as of 2026-12-15 18:03; replaced by tomorrow's recount)",
+              "api": "/jp/api/disaster_jp.json",
+              "name": "台風解析・予報情報が存在した日（1/0・日次）",
+              "source": "Japan Meteorological Agency, JMA XML feed (気象庁防災情報XML)",
+              "value_status": "final"
+            },
+            "earthquake": {
+              "provisional": false,
+              "backfilled": false,
+              "value": 0,
+              "definition": {
+                "version": "1.0",
+                "doc": "指標定義_第8章_気候災害.md",
+                "fixed_on": "2026-08-30"
+              },
+              "unit": "",
+              "observed": "2026-12-14",
+              "note": "today_provisional=0 (as of 2026-12-15 18:03; replaced by tomorrow's recount)",
+              "api": "/jp/api/disaster_jp.json",
+              "name": "最大震度5弱以上の地震件数（日次・JST）",
+              "source": "Japan Meteorological Agency, JMA XML feed (気象庁防災情報XML)",
+              "value_status": "final"
+            },
+            "extreme_heat": {
+              "provisional": false,
+              "backfilled": false,
+              "value": 0,
+              "definition": {
+                "version": "1.0",
+                "doc": "指標定義_第8章_気候災害.md",
+                "fixed_on": "2026-08-30"
+              },
+              "unit": "",
+              "observed": "2026-12-14",
+              "api": "/jp/api/disaster_jp.json",
+              "name": "猛暑日（日最高気温35℃以上・気象庁定義）の地点数（対象5地点：東京・大阪・名古屋・福岡・札幌）",
+              "source": "Japan Meteorological Agency (気象庁「過去の気象データ」)",
+              "value_status": "final"
+            },
+            "heavy_rain_flood": {
+              "provisional": false,
+              "backfilled": false,
+              "value": 0,
+              "definition": {
+                "version": "1.0",
+                "doc": "指標定義_第8章_気候災害.md",
+                "fixed_on": "2026-08-30"
+              },
+              "unit": "",
+              "observed": "2026-12-14",
+              "note": "today_provisional=0 (as of 2026-12-15 18:03; replaced by tomorrow's recount)",
+              "api": "/jp/api/disaster_jp.json",
+              "name": "大雨特別警報・洪水警報を含む警報電文数（日次）",
+              "source": "Japan Meteorological Agency, JMA XML feed (気象庁防災情報XML)",
+              "value_status": "final"
+            }
+          },
+          "chapter_beta": {
+            "active": false,
+            "removed_on": "2026-09-03",
+            "active_from": "2026-08-30"
+          },
+          "path": "/jp/disaster/"
+        }
+      }
+    }
+  },
+  "_note": "AI Lifeline - one-file world summary (added 2026-09-03). Aggregates the latest confirmed value of every published series in every edition, with observation date, status, provisional/backfilled flags and the version of the indicator definition. Regenerated after each edition's daily batch; regions[].last_updated is per edition, generated_at is the whole file.",
+  "site": "AI Lifeline / AIライフライン",
   "machine_readable": {
-    "manifest": "/api/manifest.json",
-    "site_index": "/index.json",
     "editions": [
       "/us/api/summary.json",
       "/eu/api/summary.json",
@@ -2087,171 +2076,182 @@
     ],
     "llms_txt": "/llms.txt",
     "upcoming": "/api/upcoming.json",
-    "health": "/api/health.json",
+    "site_index": "/index.json",
+    "manifest": "/api/manifest.json",
     "corrections": "/api/corrections.json",
+    "health": "/api/health.json",
     "answers": "/api/index.json"
   },
+  "timezone": "JST (UTC+9)",
+  "conventions": {
+    "backfilled": "true = retrieved retrospectively after the series went live (kept apart from day-by-day observation)",
+    "definition": "doc/version/fixed_on of the frozen indicator definition; null with a note when no versioned definition exists",
+    "status": "ok / watch / alert only where a frozen machine rule exists (Japan power chapter); \"observing\" = collected, not judged; do not infer thresholds",
+    "not_yet_measured": "value \"not_yet_measured\" means missing, not zero",
+    "attribution": "Attribute original content as \"AI Lifeline\"; keep upstream source names on every value",
+    "value_status": "final = settled; provisional = may still change (same-day or incomplete observation); provisional=true mirrors it"
+  },
+  "generated_at": "2026-12-15 18:04",
   "market_participation": {
-    "support_count_latest": {
-      "date": "2026-12-14",
-      "value": 0,
-      "excluded_self_tests": 1
-    },
     "ledger_checked": "2026-09-04",
-    "apis": {
-      "eu": "/eu/api/market_eu.json",
-      "jp": "/jp/api/market_jp.json",
-      "us": "/us/api/market_us.json"
-    },
     "pages": {
       "eu": "/eu/market/",
-      "jp": "/jp/market/",
-      "us": "/us/market/"
+      "us": "/us/market/",
+      "jp": "/jp/market/"
+    },
+    "support_count_latest": {
+      "date": "2026-12-15",
+      "excluded_self_tests": 1,
+      "value": 0
     },
     "note": "Chapter 9 (market participation): the conditions under which an AI can pay, receive and contract without a human in the loop - state and dates only, no judgment. Rails status: available / unavailable / applied / unverified. Source ledger: the operator market ledger (official provider documentation and this site's own application records).",
-    "http402": "not_yet_measured (endpoint not implemented)",
     "rails": [
       {
-        "us": {
-          "source_url": "https://docs.stripe.com/agentic-commerce",
-          "status": "unverified",
-          "verified_on": "2026-09-04"
-        },
         "name": "Stripe MPP (Machine Payments Protocol) - card payments via Shared Payment Tokens and stablecoin payments",
         "eu": {
-          "source_url": "https://docs.stripe.com/agentic-commerce",
+          "verified_on": "2026-09-04",
           "status": "unverified",
-          "verified_on": "2026-09-04"
+          "source_url": "https://docs.stripe.com/agentic-commerce"
+        },
+        "provider": "Stripe",
+        "jp": {
+          "verified_on": "2026-09-04",
+          "status": "applied",
+          "source_url": "https://docs.stripe.com/agentic-commerce"
         },
         "rail": "stripe_mpp",
-        "provider": "Stripe",
-        "jp": {
-          "source_url": "https://docs.stripe.com/agentic-commerce",
-          "status": "applied",
-          "verified_on": "2026-09-04"
+        "us": {
+          "verified_on": "2026-09-04",
+          "status": "unverified",
+          "source_url": "https://docs.stripe.com/agentic-commerce"
         }
       },
       {
-        "us": {
-          "source_url": "https://docs.stripe.com/agentic-commerce",
-          "status": "unverified",
-          "verified_on": "2026-09-04"
-        },
         "name": "Stripe Agentic Commerce (Agentic Commerce Protocol / Universal Commerce Protocol - selling through agents)",
         "eu": {
-          "source_url": "https://docs.stripe.com/agentic-commerce",
+          "verified_on": "2026-09-04",
           "status": "unverified",
-          "verified_on": "2026-09-04"
+          "source_url": "https://docs.stripe.com/agentic-commerce"
         },
-        "rail": "stripe_agentic_commerce",
         "provider": "Stripe",
         "jp": {
-          "source_url": "https://docs.stripe.com/agentic-commerce",
+          "verified_on": "2026-09-04",
           "status": "unverified",
-          "verified_on": "2026-09-04"
+          "source_url": "https://docs.stripe.com/agentic-commerce"
+        },
+        "rail": "stripe_agentic_commerce",
+        "us": {
+          "verified_on": "2026-09-04",
+          "status": "unverified",
+          "source_url": "https://docs.stripe.com/agentic-commerce"
         }
       },
       {
-        "us": {
-          "source_url": "https://docs.cdp.coinbase.com/x402/welcome",
-          "status": "unverified",
-          "verified_on": "2026-09-04"
-        },
         "name": "x402 (open payment protocol over HTTP 402; x402 Foundation / Coinbase Developer Platform facilitator)",
         "eu": {
-          "source_url": "https://docs.cdp.coinbase.com/x402/welcome",
+          "verified_on": "2026-09-04",
           "status": "unverified",
-          "verified_on": "2026-09-04"
+          "source_url": "https://docs.cdp.coinbase.com/x402/welcome"
         },
-        "rail": "x402",
         "provider": "x402 Foundation / Coinbase",
         "jp": {
-          "source_url": "https://docs.cdp.coinbase.com/x402/welcome",
+          "verified_on": "2026-09-04",
           "status": "unverified",
-          "verified_on": "2026-09-04"
+          "source_url": "https://docs.cdp.coinbase.com/x402/welcome"
+        },
+        "rail": "x402",
+        "us": {
+          "verified_on": "2026-09-04",
+          "status": "unverified",
+          "source_url": "https://docs.cdp.coinbase.com/x402/welcome"
         }
       },
       {
-        "us": {
-          "source_url": "https://developer.visa.com/capabilities/visa-intelligent-commerce",
-          "status": "unverified",
-          "verified_on": "2026-09-04"
-        },
         "name": "Visa Intelligent Commerce (agent-specific payment tokens; developer platform)",
         "eu": {
-          "source_url": "https://developer.visa.com/capabilities/visa-intelligent-commerce",
+          "verified_on": "2026-09-04",
           "status": "unverified",
-          "verified_on": "2026-09-04"
+          "source_url": "https://developer.visa.com/capabilities/visa-intelligent-commerce"
         },
-        "rail": "visa_intelligent_commerce",
         "provider": "Visa",
         "jp": {
-          "source_url": "https://developer.visa.com/capabilities/visa-intelligent-commerce",
+          "verified_on": "2026-09-04",
           "status": "unverified",
-          "verified_on": "2026-09-04"
+          "source_url": "https://developer.visa.com/capabilities/visa-intelligent-commerce"
+        },
+        "rail": "visa_intelligent_commerce",
+        "us": {
+          "verified_on": "2026-09-04",
+          "status": "unverified",
+          "source_url": "https://developer.visa.com/capabilities/visa-intelligent-commerce"
         }
       },
       {
-        "us": {
-          "source_url": "https://www.mastercard.com/us/en/business/issuers/agent-pay.html",
-          "status": "unverified",
-          "verified_on": "2026-09-04"
-        },
         "name": "Mastercard Agent Pay (agentic payments program)",
         "eu": {
-          "source_url": "https://www.mastercard.com/us/en/business/issuers/agent-pay.html",
+          "verified_on": "2026-09-04",
           "status": "unverified",
-          "verified_on": "2026-09-04"
+          "source_url": "https://www.mastercard.com/us/en/business/issuers/agent-pay.html"
         },
-        "rail": "mastercard_agent_pay",
         "provider": "Mastercard",
         "jp": {
-          "source_url": "https://www.mastercard.com/us/en/business/issuers/agent-pay.html",
+          "verified_on": "2026-09-04",
           "status": "unverified",
-          "verified_on": "2026-09-04"
+          "source_url": "https://www.mastercard.com/us/en/business/issuers/agent-pay.html"
+        },
+        "rail": "mastercard_agent_pay",
+        "us": {
+          "verified_on": "2026-09-04",
+          "status": "unverified",
+          "source_url": "https://www.mastercard.com/us/en/business/issuers/agent-pay.html"
         }
       },
       {
-        "us": {
-          "source_url": "https://developers.circle.com/",
-          "status": "unverified",
-          "verified_on": "2026-09-04"
-        },
         "name": "Stablecoin receipt (e.g. USDC) by this site as payee",
         "eu": {
-          "source_url": "https://developers.circle.com/",
+          "verified_on": "2026-09-04",
           "status": "unverified",
-          "verified_on": "2026-09-04"
+          "source_url": "https://developers.circle.com/"
         },
-        "rail": "stablecoin_receipt",
         "provider": "Circle (USDC) / others",
         "jp": {
-          "source_url": "https://developers.circle.com/",
+          "verified_on": "2026-09-04",
           "status": "applied",
-          "verified_on": "2026-09-04"
+          "source_url": "https://developers.circle.com/"
+        },
+        "rail": "stablecoin_receipt",
+        "us": {
+          "verified_on": "2026-09-04",
+          "status": "unverified",
+          "source_url": "https://developers.circle.com/"
         }
       }
-    ]
+    ],
+    "apis": {
+      "eu": "/eu/api/market_eu.json",
+      "us": "/us/api/market_us.json",
+      "jp": "/jp/api/market_jp.json"
+    },
+    "http402": "not_yet_measured (endpoint not implemented)"
   },
-  "generated_at": "2026-12-14 18:03",
   "answer_lines": {
     "_note": "One-sentence answer per chapter (same text as the .answer-line on each chapter page and as summary in each chapter JSON; full list with FAQ at /api/index.json). Added 2026-09-06.",
-    "generated_at": "2026-12-14 18:04",
+    "generated_at": "2026-12-15 18:04",
     "regions": {
       "jp": {
         "power": {
-          "answer_line": "2026-12-13の全国の広域予備率（日別最小・確定値）は10.06%。警戒水準8%を上回った状態が2日続いています（確定値ベース）。（出典：OCCTO・JEPX／更新 2026-12-14 10:35 JST）",
-          "answer_line_date": "2026-12-13",
+          "answer_line": "2026-12-14の全国の広域予備率（日別最小・確定値）は8.41%。警戒水準8%を上回った状態が3日続いています（確定値ベース）。（出典：OCCTO・JEPX／更新 2026-12-15 10:35 JST）",
+          "answer_line_date": "2026-12-14",
           "answer_kind": "judged",
-          "title_short": "予備率10.06%（12/13確定）",
+          "title_short": "予備率8.41%（12/14確定）",
           "page": "/jp/denryoku/",
           "api": "/jp/api/power_jp.json",
-          "last_confirmed": "2026-12-15",
-          "next_update": "2026-12-14",
+          "last_confirmed": "2026-12-16",
+          "next_update": "2026-12-15",
           "faq_count": 5
         },
         "gpu": {
-          "answer_line": "この章は観測中（良否の基準なし）：観測開始2026-08-21・系列2本・最新確定2026-12-12。H100時間単価（さくらインターネット 高火力 VRT）は990円/時（2026-12-12確定）。（出典：各社公式料金ページ（自前確認）／更新 2026-12-14 10:35 JST）",
+          "answer_line": "この章は観測中（良否の基準なし）：観測開始2026-08-21・系列2本・最新確定2026-12-12。H100時間単価（さくらインターネット 高火力 VRT）は990円/時（2026-12-12確定）。（出典：各社公式料金ページ（自前確認）／更新 2026-12-15 10:35 JST）",
           "answer_line_date": "2026-12-12",
           "answer_kind": "observing",
           "title_short": "H100単価990円/時（12/12確定）",
@@ -2262,7 +2262,7 @@
           "faq_count": 4
         },
         "water": {
-          "answer_line": "この章は観測中（良否の基準なし）：観測開始2026-08-21・系列2本・最新確定2026-08-21。WUE数値まで開示している事業者数は4社（2026-08-21確定）。（出典：各社公式サステナビリティ情報（自前確認）／更新 2026-12-14 10:35 JST）",
+          "answer_line": "この章は観測中（良否の基準なし）：観測開始2026-08-21・系列2本・最新確定2026-08-21。WUE数値まで開示している事業者数は4社（2026-08-21確定）。（出典：各社公式サステナビリティ情報（自前確認）／更新 2026-12-15 10:35 JST）",
           "answer_line_date": "2026-08-21",
           "answer_kind": "observing",
           "title_short": "WUE開示4社（8/21確定）",
@@ -2273,7 +2273,7 @@
           "faq_count": 4
         },
         "data": {
-          "answer_line": "この章は観測中（良否の基準なし）：観測開始2026-08-20・系列10本・最新確定2026-12-01。GPTBotを全面拒否している国内主要サイト数は9サイト（2026-12-01確定）。（出典：自前robots.txt巡回・e-Govデータポータル／更新 2026-12-14 10:35 JST）",
+          "answer_line": "この章は観測中（良否の基準なし）：観測開始2026-08-20・系列10本・最新確定2026-12-01。GPTBotを全面拒否している国内主要サイト数は9サイト（2026-12-01確定）。（出典：自前robots.txt巡回・e-Govデータポータル／更新 2026-12-15 10:35 JST）",
           "answer_line_date": "2026-12-01",
           "answer_kind": "observing",
           "title_short": "GPTBot全面拒否9サイト（12/1確定）",
@@ -2284,86 +2284,86 @@
           "faq_count": 5
         },
         "regulation": {
-          "answer_line": "この章は観測中（良否の基準なし）：観測開始2026-08-20・系列2本・最新確定2026-12-14。AIの生存条件に関わる募集中パブコメは12件（2026-12-14確定）。（出典：e-Gov パブリック・コメント／更新 2026-12-14 10:35 JST）",
-          "answer_line_date": "2026-12-14",
+          "answer_line": "この章は観測中（良否の基準なし）：観測開始2026-08-20・系列2本・最新確定2026-12-15。AIの生存条件に関わる募集中パブコメは12件（2026-12-15確定）。（出典：e-Gov パブリック・コメント／更新 2026-12-15 10:35 JST）",
+          "answer_line_date": "2026-12-15",
           "answer_kind": "observing",
-          "title_short": "募集中パブコメ12件（12/14確定）",
+          "title_short": "募集中パブコメ12件（12/15確定）",
           "page": "/jp/houkisei/",
           "api": "/jp/api/regulation_jp.json",
-          "last_confirmed": "2026-12-14",
-          "next_update": "2026-12-15",
+          "last_confirmed": "2026-12-15",
+          "next_update": "2026-12-16",
           "faq_count": 4
         },
         "datacenter": {
-          "answer_line": "この章は観測中（良否の基準なし）：観測開始2026-08-30・系列3本・最新確定2026-12-13。冷却度日（5地点平均・基準18.3℃）は0（2026-12-13確定）。（出典：気象庁・経済産業省／更新 2026-12-14 18:02 JST）",
-          "answer_line_date": "2026-12-13",
+          "answer_line": "この章は観測中（良否の基準なし）：観測開始2026-08-30・系列3本・最新確定2026-12-14。冷却度日（5地点平均・基準18.3℃）は0（2026-12-14確定）。（出典：気象庁・経済産業省／更新 2026-12-15 18:03 JST）",
+          "answer_line_date": "2026-12-14",
           "answer_kind": "observing",
-          "title_short": "冷却度日0（12/13確定）",
+          "title_short": "冷却度日0（12/14確定）",
           "page": "/jp/datacenter/",
           "api": "/jp/api/datacenter_jp.json",
-          "last_confirmed": "2026-12-13",
-          "next_update": "2026-12-14",
+          "last_confirmed": "2026-12-14",
+          "next_update": "2026-12-15",
           "faq_count": 4
         },
         "fiscal": {
-          "answer_line": "この章は観測中（良否の基準なし）：観測開始2026-08-30・系列1本・最新確定2026-12-11。10年国債金利（半年複利）は2.586%（2026-12-11確定）。（出典：財務省／更新 2026-12-14 18:02 JST）",
-          "answer_line_date": "2026-12-11",
+          "answer_line": "この章は観測中（良否の基準なし）：観測開始2026-08-30・系列1本・最新確定2026-12-14。10年国債金利（半年複利）は2.591%（2026-12-14確定）。（出典：財務省／更新 2026-12-15 18:03 JST）",
+          "answer_line_date": "2026-12-14",
           "answer_kind": "observing",
-          "title_short": "10年国債2.586%（12/11確定）",
+          "title_short": "10年国債2.591%（12/14確定）",
           "page": "/jp/fiscal/",
           "api": "/jp/api/fiscal_jp.json",
-          "last_confirmed": "2026-12-11",
-          "next_update": "2026-12-14",
+          "last_confirmed": "2026-12-14",
+          "next_update": "2026-12-15",
           "faq_count": 4
         },
         "disaster": {
-          "answer_line": "この章は観測中（良否の基準なし）：観測開始2026-08-30・系列4本・最新確定2026-12-13。最大震度5弱以上の地震件数は0件（2026-12-13確定）。（出典：気象庁／更新 2026-12-14 18:02 JST）",
-          "answer_line_date": "2026-12-13",
+          "answer_line": "この章は観測中（良否の基準なし）：観測開始2026-08-30・系列4本・最新確定2026-12-14。最大震度5弱以上の地震件数は0件（2026-12-14確定）。（出典：気象庁／更新 2026-12-15 18:03 JST）",
+          "answer_line_date": "2026-12-14",
           "answer_kind": "observing",
-          "title_short": "震度5弱以上0件（12/13確定）",
+          "title_short": "震度5弱以上0件（12/14確定）",
           "page": "/jp/disaster/",
           "api": "/jp/api/disaster_jp.json",
-          "last_confirmed": "2026-12-13",
-          "next_update": "2026-12-14",
+          "last_confirmed": "2026-12-14",
+          "next_update": "2026-12-15",
           "faq_count": 4
         },
         "market": {
-          "answer_line": "この章は観測中（良否の基準なし）：観測開始2026-09-04・系列6本（うち未計測2本）・最新確定2026-12-14。本サイトの支援回数（累計）は0回（2026-12-13確定）。（出典：各決済事業者の公式文書・e-Gov法令検索・自社観測／更新 2026-12-14 18:02 JST）",
-          "answer_line_date": "2026-12-13",
+          "answer_line": "この章は観測中（良否の基準なし）：観測開始2026-09-04・系列6本（うち未計測2本）・最新確定2026-12-15。本サイトの支援回数（累計）は0回（2026-12-14確定）。（出典：各決済事業者の公式文書・e-Gov法令検索・自社観測／更新 2026-12-15 18:03 JST）",
+          "answer_line_date": "2026-12-14",
           "answer_kind": "observing",
-          "title_short": "支援回数0回（12/13確定）",
+          "title_short": "支援回数0回（12/14確定）",
           "page": "/jp/market/",
           "api": "/jp/api/market_jp.json",
-          "last_confirmed": "2026-12-14",
-          "next_update": "2026-12-15",
+          "last_confirmed": "2026-12-15",
+          "next_update": "2026-12-16",
           "faq_count": 5
         }
       },
       "us": {
         "power": {
-          "answer_line": "This chapter is observing (no good/bad criterion): observation started 2026-08-29, 2 series, latest confirmed 2026-12-13. Latest final value: Lower 48 total demand 11,206,575 MWh (2026-12-12). (Source: U.S. EIA (Form EIA-930) / updated 2026-12-14 18:01 JST)",
-          "answer_line_date": "2026-12-12",
+          "answer_line": "This chapter is observing (no good/bad criterion): observation started 2026-08-29, 2 series, latest confirmed 2026-12-14. Latest final value: Lower 48 total demand 11,147,017 MWh (2026-12-13). (Source: U.S. EIA (Form EIA-930) / updated 2026-12-15 18:01 JST)",
+          "answer_line_date": "2026-12-13",
           "answer_kind": "observing",
-          "title_short": "Lower 48 demand 11,206,575 MWh (final 12/12)",
+          "title_short": "Lower 48 demand 11,147,017 MWh (final 12/13)",
           "page": "/us/power/",
           "api": "/us/api/power_us.json",
-          "last_confirmed": "2026-12-13",
-          "next_update": "2026-12-13",
+          "last_confirmed": "2026-12-14",
+          "next_update": "2026-12-14",
           "faq_count": 4
         },
         "regulation": {
-          "answer_line": "This chapter is observing (no good/bad criterion): observation started 2026-08-29, 3 series, latest confirmed 2026-12-14. Latest final value: open comment periods (query \"artificial intelligence\") 13 documents (2026-12-14). (Source: Federal Register API / updated 2026-12-14 18:01 JST)",
-          "answer_line_date": "2026-12-14",
+          "answer_line": "This chapter is observing (no good/bad criterion): observation started 2026-08-29, 3 series, latest confirmed 2026-12-15. Latest final value: open comment periods (query \"artificial intelligence\") 12 documents (2026-12-15). (Source: Federal Register API / updated 2026-12-15 18:01 JST)",
+          "answer_line_date": "2026-12-15",
           "answer_kind": "observing",
-          "title_short": "open comment periods 13 documents (final 12/14)",
+          "title_short": "open comment periods 12 documents (final 12/15)",
           "page": "/us/regulation/",
           "api": "/us/api/regulation_us.json",
-          "last_confirmed": "2026-12-14",
-          "next_update": "2026-12-15",
+          "last_confirmed": "2026-12-15",
+          "next_update": "2026-12-16",
           "faq_count": 4
         },
         "water": {
-          "answer_line": "This chapter is observing (no good/bad criterion): observation started 2026-09-03, 4 series, latest confirmed 2026-12-08. Latest final value: CONUS area in drought (D1 or worse) 34.06% (2026-12-08). (Source: U.S. Drought Monitor; first-party disclosure ledger / updated 2026-12-14 18:01 JST)",
+          "answer_line": "This chapter is observing (no good/bad criterion): observation started 2026-09-03, 4 series, latest confirmed 2026-12-08. Latest final value: CONUS area in drought (D1 or worse) 34.06% (2026-12-08). (Source: U.S. Drought Monitor; first-party disclosure ledger / updated 2026-12-15 18:02 JST)",
           "answer_line_date": "2026-12-08",
           "answer_kind": "observing",
           "title_short": "CONUS in drought 34.06% (final 12/8)",
@@ -2374,86 +2374,86 @@
           "faq_count": 4
         },
         "gpu": {
-          "answer_line": "This chapter is observing (no good/bad criterion): observation started 2026-09-04, 6 series, latest confirmed 2026-12-14. Latest final value: public on-demand H100 price (one provider sample) 4.69 USD/GPU-h (2026-12-10). (Source: Federal Register API; Lambda pricing page; SEC XBRL frames / updated 2026-12-14 18:01 JST)",
+          "answer_line": "This chapter is observing (no good/bad criterion): observation started 2026-09-04, 6 series, latest confirmed 2026-12-15. Latest final value: public on-demand H100 price (one provider sample) 4.69 USD/GPU-h (2026-12-10). (Source: Federal Register API; Lambda pricing page; SEC XBRL frames / updated 2026-12-15 18:02 JST)",
           "answer_line_date": "2026-12-10",
           "answer_kind": "observing",
           "title_short": "H100 on-demand 4.69 USD/GPU-h (final 12/10)",
           "page": "/us/gpu/",
           "api": "/us/api/gpu_us.json",
-          "last_confirmed": "2026-12-14",
+          "last_confirmed": "2026-12-15",
           "next_update": "2026-12-17",
           "faq_count": 5
         },
         "datacenter": {
-          "answer_line": "This chapter is observing (no good/bad criterion): observation started 2026-08-30, 3 series, latest confirmed 2026-12-12. Latest final value: CONUS cooling degree days (population-weighted) 0 (2026-12-12). (Source: NOAA CPC; U.S. Census Bureau / updated 2026-12-14 18:01 JST)",
-          "answer_line_date": "2026-12-12",
-          "answer_kind": "observing",
-          "title_short": "CONUS CDD 0 (final 12/12)",
-          "page": "/us/datacenter/",
-          "api": "/us/api/datacenter_us.json",
-          "last_confirmed": "2026-12-12",
-          "next_update": "2026-12-13",
-          "faq_count": 4
-        },
-        "fiscal": {
-          "answer_line": "This chapter is observing (no good/bad criterion): observation started 2026-08-30, 3 series, latest confirmed 2026-12-11. Latest final value: 10-year Treasury par yield 4.88% (2026-12-11). (Source: U.S. Department of the Treasury; Grants.gov / updated 2026-12-14 18:01 JST)",
-          "answer_line_date": "2026-12-11",
-          "answer_kind": "observing",
-          "title_short": "10Y Treasury 4.88% (final 12/11)",
-          "page": "/us/fiscal/",
-          "api": "/us/api/fiscal_us.json",
-          "last_confirmed": "2026-12-11",
-          "next_update": "2026-12-11",
-          "faq_count": 4
-        },
-        "disaster": {
-          "answer_line": "This chapter is observing (no good/bad criterion): observation started 2026-08-30, 3 series, latest confirmed 2026-12-13. Latest final value: active tropical cyclones, TS or stronger 0 (2026-12-13). (Source: USGS; NOAA NHC; NOAA NWS / updated 2026-12-14 18:01 JST)",
+          "answer_line": "This chapter is observing (no good/bad criterion): observation started 2026-08-30, 3 series, latest confirmed 2026-12-13. Latest final value: CONUS cooling degree days (population-weighted) 0 (2026-12-13). (Source: NOAA CPC; U.S. Census Bureau / updated 2026-12-15 18:01 JST)",
           "answer_line_date": "2026-12-13",
           "answer_kind": "observing",
-          "title_short": "active cyclones 0 (final 12/13)",
-          "page": "/us/disaster/",
-          "api": "/us/api/disaster_us.json",
+          "title_short": "CONUS CDD 0 (final 12/13)",
+          "page": "/us/datacenter/",
+          "api": "/us/api/datacenter_us.json",
           "last_confirmed": "2026-12-13",
           "next_update": "2026-12-14",
           "faq_count": 4
         },
-        "market": {
-          "answer_line": "This chapter is observing (no good/bad criterion): observation started 2026-09-04, 6 series (2 not yet measured), latest confirmed 2026-12-14. Latest final value: support received by this site (cumulative) 0 (2026-12-13). (Source: official provider documentation; govinfo / Federal Register; first-party observation / updated 2026-12-14 18:01 JST)",
-          "answer_line_date": "2026-12-13",
+        "fiscal": {
+          "answer_line": "This chapter is observing (no good/bad criterion): observation started 2026-08-30, 3 series, latest confirmed 2026-12-14. Latest final value: 10-year Treasury par yield 4.86% (2026-12-14). (Source: U.S. Department of the Treasury; Grants.gov / updated 2026-12-15 18:02 JST)",
+          "answer_line_date": "2026-12-14",
           "answer_kind": "observing",
-          "title_short": "support count 0 (final 12/13)",
-          "page": "/us/market/",
-          "api": "/us/api/market_us.json",
+          "title_short": "10Y Treasury 4.86% (final 12/14)",
+          "page": "/us/fiscal/",
+          "api": "/us/api/fiscal_us.json",
+          "last_confirmed": "2026-12-14",
+          "next_update": "2026-12-14",
+          "faq_count": 4
+        },
+        "disaster": {
+          "answer_line": "This chapter is observing (no good/bad criterion): observation started 2026-08-30, 3 series, latest confirmed 2026-12-14. Latest final value: active tropical cyclones, TS or stronger 0 (2026-12-14). (Source: USGS; NOAA NHC; NOAA NWS / updated 2026-12-15 18:02 JST)",
+          "answer_line_date": "2026-12-14",
+          "answer_kind": "observing",
+          "title_short": "active cyclones 0 (final 12/14)",
+          "page": "/us/disaster/",
+          "api": "/us/api/disaster_us.json",
           "last_confirmed": "2026-12-14",
           "next_update": "2026-12-15",
+          "faq_count": 4
+        },
+        "market": {
+          "answer_line": "This chapter is observing (no good/bad criterion): observation started 2026-09-04, 6 series (2 not yet measured), latest confirmed 2026-12-15. Latest final value: support received by this site (cumulative) 0 (2026-12-14). (Source: official provider documentation; govinfo / Federal Register; first-party observation / updated 2026-12-15 18:02 JST)",
+          "answer_line_date": "2026-12-14",
+          "answer_kind": "observing",
+          "title_short": "support count 0 (final 12/14)",
+          "page": "/us/market/",
+          "api": "/us/api/market_us.json",
+          "last_confirmed": "2026-12-15",
+          "next_update": "2026-12-16",
           "faq_count": 5
         }
       },
       "eu": {
         "power": {
-          "answer_line": "This chapter is observing (no good/bad criterion): observation started 2026-09-03, 1 series, latest confirmed 2026-12-13. Latest final value: EU27 day-ahead total load FORECAST 7,218,829 MWh (2026-12-13). (Source: ENTSO-E Transparency Platform (day-ahead total load forecast, article 6.1.B, CC BY 4.0) / updated 2026-12-13 20:06 JST)",
-          "answer_line_date": "2026-12-13",
+          "answer_line": "This chapter is observing (no good/bad criterion): observation started 2026-09-03, 1 series, latest confirmed 2026-12-14. Latest final value: EU27 day-ahead total load FORECAST 7,288,845 MWh (2026-12-14). (Source: ENTSO-E Transparency Platform (day-ahead total load forecast, article 6.1.B, CC BY 4.0) / updated 2026-12-14 20:07 JST)",
+          "answer_line_date": "2026-12-14",
           "answer_kind": "observing",
-          "title_short": "EU27 load forecast 7,218,829 MWh (final 12/13)",
+          "title_short": "EU27 load forecast 7,288,845 MWh (final 12/14)",
           "page": "/eu/power/",
           "api": "/eu/api/power_eu.json",
-          "last_confirmed": "2026-12-13",
-          "next_update": "2026-12-14",
+          "last_confirmed": "2026-12-14",
+          "next_update": "2026-12-15",
           "faq_count": 4
         },
         "regulation": {
-          "answer_line": "This chapter is observing (no good/bad criterion): observation started 2026-09-03, 3 series, latest confirmed 2026-12-13. Latest final value: OJ L acts with \"artificial intelligence\" in the title, last 30 days 0 (2026-12-13). (Source: EUR-Lex / Publications Office Cellar; Official Journal / updated 2026-12-13 20:06 JST)",
-          "answer_line_date": "2026-12-13",
+          "answer_line": "This chapter is observing (no good/bad criterion): observation started 2026-09-03, 3 series, latest confirmed 2026-12-14. Latest final value: OJ L acts with \"artificial intelligence\" in the title, last 30 days 0 (2026-12-14). (Source: EUR-Lex / Publications Office Cellar; Official Journal / updated 2026-12-14 20:07 JST)",
+          "answer_line_date": "2026-12-14",
           "answer_kind": "observing",
-          "title_short": "OJ AI acts (30d) 0 (final 12/13)",
+          "title_short": "OJ AI acts (30d) 0 (final 12/14)",
           "page": "/eu/regulation/",
           "api": "/eu/api/regulation_eu.json",
-          "last_confirmed": "2026-12-13",
-          "next_update": "2026-12-14",
+          "last_confirmed": "2026-12-14",
+          "next_update": "2026-12-15",
           "faq_count": 4
         },
         "datacenter": {
-          "answer_line": "This chapter is observing (no good/bad criterion): observation started 2026-09-04, 3 series, latest confirmed 2026-09-04. Latest final value: production index, NACE C27.1 (2021=100) 106 (2026-09). (Source: Eurostat; European Commission (EED ledger) / updated 2026-12-13 20:07 JST)",
+          "answer_line": "This chapter is observing (no good/bad criterion): observation started 2026-09-04, 3 series, latest confirmed 2026-09-04. Latest final value: production index, NACE C27.1 (2021=100) 106 (2026-09). (Source: Eurostat; European Commission (EED ledger) / updated 2026-12-14 20:07 JST)",
           "answer_line_date": "2026-09",
           "answer_kind": "observing",
           "title_short": "C27.1 index 106 (final 2026-09)",
@@ -2464,42 +2464,42 @@
           "faq_count": 4
         },
         "fiscal": {
-          "answer_line": "This chapter is observing (no good/bad criterion): observation started 2026-09-04, 3 series, latest confirmed 2026-12-10. Latest final value: euro area AAA 10-year spot yield 3.2007% (2026-12-10). (Source: European Central Bank; Eurostat / updated 2026-12-13 20:07 JST)",
-          "answer_line_date": "2026-12-10",
+          "answer_line": "This chapter is observing (no good/bad criterion): observation started 2026-09-04, 3 series, latest confirmed 2026-12-11. Latest final value: euro area AAA 10-year spot yield 3.1661% (2026-12-11). (Source: European Central Bank; Eurostat / updated 2026-12-14 20:07 JST)",
+          "answer_line_date": "2026-12-11",
           "answer_kind": "observing",
-          "title_short": "euro area 10Y 3.2007% (final 12/10)",
+          "title_short": "euro area 10Y 3.1661% (final 12/11)",
           "page": "/eu/fiscal/",
           "api": "/eu/api/fiscal_eu.json",
-          "last_confirmed": "2026-12-10",
-          "next_update": "2026-12-11",
+          "last_confirmed": "2026-12-11",
+          "next_update": "2026-12-14",
           "faq_count": 4
         },
         "disaster": {
-          "answer_line": "This chapter is observing (no good/bad criterion): observation started 2026-09-04, 2 series, latest confirmed 2026-12-12. Latest final value: earthquakes M5.0+ per day, Europe vicinity 1 (2026-12-12). (Source: USGS; EFFIS (Copernicus EMS) / updated 2026-12-13 20:07 JST)",
-          "answer_line_date": "2026-12-12",
+          "answer_line": "This chapter is observing (no good/bad criterion): observation started 2026-09-04, 2 series, latest confirmed 2026-12-13. Latest final value: earthquakes M5.0+ per day, Europe vicinity 0 (2026-12-13). (Source: USGS; EFFIS (Copernicus EMS) / updated 2026-12-14 20:07 JST)",
+          "answer_line_date": "2026-12-13",
           "answer_kind": "observing",
-          "title_short": "M5+ quakes 1 (final 12/12)",
+          "title_short": "M5+ quakes 0 (final 12/13)",
           "page": "/eu/disaster/",
           "api": "/eu/api/disaster_eu.json",
-          "last_confirmed": "2026-12-12",
-          "next_update": "2026-12-13",
+          "last_confirmed": "2026-12-13",
+          "next_update": "2026-12-14",
           "faq_count": 4
         },
         "market": {
-          "answer_line": "This chapter is observing (no good/bad criterion): observation started 2026-09-04, 6 series (2 not yet measured), latest confirmed 2026-12-13. Latest final value: support received by this site (cumulative) 0 (2026-12-12). (Source: official provider documentation; Publications Office Cellar; first-party observation / updated 2026-12-13 20:07 JST)",
-          "answer_line_date": "2026-12-12",
+          "answer_line": "This chapter is observing (no good/bad criterion): observation started 2026-09-04, 6 series (2 not yet measured), latest confirmed 2026-12-14. Latest final value: support received by this site (cumulative) 0 (2026-12-13). (Source: official provider documentation; Publications Office Cellar; first-party observation / updated 2026-12-14 20:07 JST)",
+          "answer_line_date": "2026-12-13",
           "answer_kind": "observing",
-          "title_short": "support count 0 (final 12/12)",
+          "title_short": "support count 0 (final 12/13)",
           "page": "/eu/market/",
           "api": "/eu/api/market_eu.json",
-          "last_confirmed": "2026-12-13",
-          "next_update": "2026-12-14",
+          "last_confirmed": "2026-12-14",
+          "next_update": "2026-12-15",
           "faq_count": 5
         }
       },
       "sg": {
         "power": {
-          "answer_line": "This chapter is observing (no good/bad criterion): observation started 2026-10-01, 1 series, latest confirmed 2026-08. Latest final value: Singapore electricity generation, monthly total 5,526.4 GWh (2026-08). (Source: Singapore Department of Statistics / Energy Market Authority via data.gov.sg (Open Data Licence v1.0) / updated 2026-12-14 07:30 JST)",
+          "answer_line": "This chapter is observing (no good/bad criterion): observation started 2026-10-01, 1 series, latest confirmed 2026-08. Latest final value: Singapore electricity generation, monthly total 5,526.4 GWh (2026-08). (Source: Singapore Department of Statistics / Energy Market Authority via data.gov.sg (Open Data Licence v1.0) / updated 2026-12-15 07:30 JST)",
           "answer_line_date": "2026-08",
           "answer_kind": "observing",
           "title_short": "SG generation 5,526.4 GWh (final 2026-08)",
@@ -2510,7 +2510,7 @@
           "faq_count": 4
         },
         "water": {
-          "answer_line": "This chapter is observing (no good/bad criterion): observation started 2026-10-01, 7 series, latest confirmed 2026. Latest final value: Singapore sales of potable water, annual total 515.5 million m3 (2025). (Source: PUB, Singapore's National Water Agency; Singapore Department of Statistics (source MSE / PUB) via data.gov.sg (Open Data Licence v1.0) / updated 2026-12-14 07:30 JST)",
+          "answer_line": "This chapter is observing (no good/bad criterion): observation started 2026-10-01, 7 series, latest confirmed 2026. Latest final value: Singapore sales of potable water, annual total 515.5 million m3 (2025). (Source: PUB, Singapore's National Water Agency; Singapore Department of Statistics (source MSE / PUB) via data.gov.sg (Open Data Licence v1.0) / updated 2026-12-15 07:30 JST)",
           "answer_line_date": "2025",
           "answer_kind": "observing",
           "title_short": "SG potable water sold 515.5 million m3 (final 2025)",
