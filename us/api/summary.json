@@ -1,59 +1,59 @@
 {
+  "beta": {
+    "removed_on": "2026-09-02",
+    "active_from": "2026-08-29",
+    "active": false
+  },
   "conventions_note": "All statuses in this edition are \"observing\" (collected but not judged; no criterion has been defined). \"not_yet_measured\" means missing, not zero.",
-  "region": "US",
-  "generated": "2026-12-15 18:01",
+  "generated": "2026-12-16 18:02",
+  "edition": "United States edition (electricity, water (Beta), regulation, data centers, fiscal & disasters live; GPU and data chapters planned)",
   "chapters": {
-    "regulation": {
-      "source": "Federal Register (federalregister.gov) API",
-      "status": "observing",
-      "path": "/us/regulation/",
-      "open_comment_periods": 12
-    },
-    "data": {
-      "note": "Phase 2",
-      "status": "planned"
-    },
     "water": {
-      "latest_drought": {
-        "source": "U.S. Drought Monitor",
-        "map_date": "2026-12-08",
-        "conus_d1_plus_pct": 34.06
-      },
-      "frequency": "mixed (drought weekly; disclosure ledger monthly)",
-      "status": "observing",
       "path": "/us/water/",
+      "latest_drought": {
+        "conus_d1_plus_pct": 34.06,
+        "source": "U.S. Drought Monitor",
+        "map_date": "2026-12-08"
+      },
+      "status": "observing",
+      "frequency": "mixed (drought weekly; disclosure ledger monthly)",
       "api": "/us/api/water_us.json"
     },
-    "gpu": {
-      "note": "Phase 2",
-      "status": "planned"
-    },
     "datacenter": {
-      "api": "/us/api/datacenter_us.json",
-      "frequency": "mixed (cooling degree days daily; construction & backlog monthly)",
-      "status": "observing",
       "path": "/us/datacenter/",
+      "status": "observing",
+      "frequency": "mixed (cooling degree days daily; construction & backlog monthly)",
+      "api": "/us/api/datacenter_us.json",
       "latest_cdd": {
-        "conus_cdd": 0,
-        "fetched_at": "2026-12-15 18:01",
-        "date": "2026-12-13"
+        "date": "2026-12-14",
+        "fetched_at": "2026-12-16 18:01",
+        "conus_cdd": 0
       }
     },
     "power": {
-      "latest": {
-        "us48_demand_mwh": 11857125.0,
-        "source": "U.S. Energy Information Administration, Hourly Electric Grid Monitor (Form EIA-930)",
-        "value_status": "provisional",
-        "date": "2026-12-14"
-      },
+      "path": "/us/power/",
       "status": "observing",
-      "path": "/us/power/"
+      "latest": {
+        "value_status": "provisional",
+        "source": "U.S. Energy Information Administration, Hourly Electric Grid Monitor (Form EIA-930)",
+        "date": "2026-12-15",
+        "us48_demand_mwh": 12119199.0
+      }
+    },
+    "gpu": {
+      "status": "planned",
+      "note": "Phase 2"
+    },
+    "data": {
+      "status": "planned",
+      "note": "Phase 2"
+    },
+    "regulation": {
+      "path": "/us/regulation/",
+      "open_comment_periods": 11,
+      "status": "observing",
+      "source": "Federal Register (federalregister.gov) API"
     }
   },
-  "beta": {
-    "removed_on": "2026-09-02",
-    "active": false,
-    "active_from": "2026-08-29"
-  },
-  "edition": "United States edition (electricity, water (Beta), regulation, data centers, fiscal & disasters live; GPU and data chapters planned)"
+  "region": "US"
 }
