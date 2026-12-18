@@ -1,47 +1,21 @@
 {
-  "summary": "This chapter is observing (no good/bad criterion): observation started 2026-09-04, 3 series, latest confirmed 2026-12-15. Latest final value: euro area AAA 10-year spot yield 3.1589% (2026-12-15). (Source: European Central Bank; Eurostat / updated 2026-12-16 20:08 JST)",
-  "cite_as": "AI Lifeline, Fiscal & capital (European Union edition), data confirmed 2026-12-15, https://ai-lifeline.org/eu/fiscal/",
-  "scope_note": "The yield curve covers the euro area (changing composition, ECB code U2), not the EU27; the Eurostat series cover the EU27. Both scopes are stated on every figure.",
-  "cannot_say": [
-    "Whether a yield or a debt ratio is good or bad for AI, or where rates are heading (no criterion; nothing here is financial advice).",
-    "How much the EU or its member states budget or spend on AI (annual budget lines and Funding & Tenders calls are candidates, not observed).",
-    "Conditions of any single member state, or general economic indicators (stocks, exchange rates and inflation are out of scope by design)."
-  ],
-  "candidates": [
-    {
-      "status": "candidate_unobserved",
-      "name": "Open EU funding calls matching an AI query (Funding & Tenders portal)",
-      "reason": "The portal search API is not documented for public re-use; not used until an official machine-readable feed is confirmed (same rule as \"Have your say\")."
-    },
-    {
-      "status": "candidate_ledger",
-      "name": "AI-related EU budget lines (annual; irregular ledger)",
-      "reason": "Annual frequency does not meet the monthly-or-better rule; kept as a manual sourced ledger candidate."
-    }
-  ],
-  "status_note": "Observing only: no good/bad criterion is defined. Not a macro-economics dashboard - series are limited to those with a stated causal link to AI infrastructure.",
+  "summary": "This chapter is observing (no good/bad criterion): observation started 2026-09-04, 3 series, latest confirmed 2026-12-16. Latest final value: euro area AAA 10-year spot yield 3.1524% (2026-12-16). (Source: European Central Bank; Eurostat / updated 2026-12-17 20:08 JST)",
+  "cite_as": "AI Lifeline, Fiscal & capital (European Union edition), data confirmed 2026-12-16, https://ai-lifeline.org/eu/fiscal/",
   "frequency_note": "Mixed-frequency chapter: the yield is business daily; the two Eurostat government-finance series are quarterly. Quarterly series are run as \"quarterly confirmed operation\": a new point appears with each Eurostat release (about three months after the quarter) and stays flagged provisional as published until Eurostat finalises it.",
   "confirmed_note": "The daily array holds published business days only (the ECB publishes the previous business day on the next day); no same-day provisional value exists for this series.",
   "series": {
     "euro_area_yield_10y": {
-      "name": "Euro area yield curve - AAA-rated central government bonds, 10-year spot rate, % per annum (ECB, business daily)",
       "data_status": "live",
+      "causal_note": "Data centres and GPUs are financed with debt; the long risk-free rate sets the funding cost and the discount rate of future AI revenue across the euro area.",
+      "unit": "%",
+      "name": "Euro area yield curve - AAA-rated central government bonds, 10-year spot rate, % per annum (ECB, business daily)",
       "update_frequency": "business daily",
-      "scope_note": "Euro area (U2, changing composition) - not EU27.",
       "source": {
-        "url": "https://data.ecb.europa.eu/data/datasets/YC",
         "name": "European Central Bank (ECB), Euro area yield curves",
+        "url": "https://data.ecb.europa.eu/data/datasets/YC",
         "license": "ECB disclaimer and copyright: information may be used freely; the ECB must be cited as the source; changes must be indicated. Verified 2026-09-03 (EU edition survey)."
       },
       "daily": [
-        {
-          "date": "2026-08-12",
-          "value": 3.1654,
-          "obs_status": "A",
-          "value_status": "final",
-          "fetched_at": "2026-09-04 07:41",
-          "retrieved_retrospectively": true
-        },
         {
           "date": "2026-08-13",
           "value": 3.1557,
@@ -687,7 +661,7 @@
           "value": 3.3089,
           "obs_status": "A",
           "value_status": "final",
-          "fetched_at": "2026-12-16 20:08",
+          "fetched_at": "2026-12-17 20:07",
           "retrieved_retrospectively": false
         },
         {
@@ -695,7 +669,7 @@
           "value": 3.265,
           "obs_status": "A",
           "value_status": "final",
-          "fetched_at": "2026-12-16 20:08",
+          "fetched_at": "2026-12-17 20:07",
           "retrieved_retrospectively": false
         },
         {
@@ -703,7 +677,7 @@
           "value": 3.2559,
           "obs_status": "A",
           "value_status": "final",
-          "fetched_at": "2026-12-16 20:08",
+          "fetched_at": "2026-12-17 20:07",
           "retrieved_retrospectively": false
         },
         {
@@ -711,7 +685,7 @@
           "value": 3.2292,
           "obs_status": "A",
           "value_status": "final",
-          "fetched_at": "2026-12-16 20:08",
+          "fetched_at": "2026-12-17 20:07",
           "retrieved_retrospectively": false
         },
         {
@@ -719,7 +693,7 @@
           "value": 3.2302,
           "obs_status": "A",
           "value_status": "final",
-          "fetched_at": "2026-12-16 20:08",
+          "fetched_at": "2026-12-17 20:07",
           "retrieved_retrospectively": false
         },
         {
@@ -727,7 +701,7 @@
           "value": 3.2007,
           "obs_status": "A",
           "value_status": "final",
-          "fetched_at": "2026-12-16 20:08",
+          "fetched_at": "2026-12-17 20:07",
           "retrieved_retrospectively": false
         },
         {
@@ -735,7 +709,7 @@
           "value": 3.1661,
           "obs_status": "A",
           "value_status": "final",
-          "fetched_at": "2026-12-16 20:08",
+          "fetched_at": "2026-12-17 20:07",
           "retrieved_retrospectively": false
         },
         {
@@ -743,7 +717,7 @@
           "value": 3.1562,
           "obs_status": "A",
           "value_status": "final",
-          "fetched_at": "2026-12-16 20:08",
+          "fetched_at": "2026-12-17 20:07",
           "retrieved_retrospectively": false
         },
         {
@@ -751,255 +725,254 @@
           "value": 3.1589,
           "obs_status": "A",
           "value_status": "final",
-          "fetched_at": "2026-12-16 20:08",
+          "fetched_at": "2026-12-17 20:07",
+          "retrieved_retrospectively": false
+        },
+        {
+          "date": "2026-12-16",
+          "value": 3.1524,
+          "obs_status": "A",
+          "value_status": "final",
+          "fetched_at": "2026-12-17 20:07",
           "retrieved_retrospectively": false
         }
       ],
-      "causal_note": "Data centres and GPUs are financed with debt; the long risk-free rate sets the funding cost and the discount rate of future AI revenue across the euro area.",
-      "unit": "%"
+      "scope_note": "Euro area (U2, changing composition) - not EU27."
     },
     "gov_net_lending_pct_gdp": {
-      "name": "General government net lending (+) / net borrowing (-), EU27, % of GDP, not seasonally adjusted (Eurostat gov_10q_ggnfa, quarterly)",
       "data_status": "live",
-      "operation_note": "Quarterly confirmed operation; negative values mean net borrowing. Not seasonally adjusted, as published.",
-      "update_frequency": "quarterly",
-      "source": {
-        "url": "https://ec.europa.eu/eurostat/databrowser/view/gov_10q_ggnfa/default/table",
-        "name": "Eurostat, Quarterly non-financial accounts for general government (gov_10q_ggnfa)",
-        "license": "Eurostat copyright notice: statistical data may be re-used free of charge for commercial and non-commercial purposes under Commission Decision 2011/833/EU (source must be acknowledged; the original meaning must not be distorted). Verified 2026-09-03 (EU edition survey) and 2026-09-04."
-      },
       "quarterly": [
         {
           "period": "2019-Q1",
           "value": -1.3,
           "value_status": "final",
-          "fetched_at": "2026-12-16 20:08",
+          "fetched_at": "2026-12-17 20:08",
           "retrieved_retrospectively": true
         },
         {
           "period": "2019-Q2",
           "value": 0.1,
           "value_status": "final",
-          "fetched_at": "2026-12-16 20:08",
+          "fetched_at": "2026-12-17 20:08",
           "retrieved_retrospectively": true
         },
         {
           "period": "2019-Q3",
           "value": -0.9,
           "value_status": "final",
-          "fetched_at": "2026-12-16 20:08",
+          "fetched_at": "2026-12-17 20:08",
           "retrieved_retrospectively": true
         },
         {
           "period": "2019-Q4",
           "value": 0.1,
           "value_status": "final",
-          "fetched_at": "2026-12-16 20:08",
+          "fetched_at": "2026-12-17 20:08",
           "retrieved_retrospectively": true
         },
         {
           "period": "2020-Q1",
           "value": -3.9,
           "value_status": "final",
-          "fetched_at": "2026-12-16 20:08",
+          "fetched_at": "2026-12-17 20:08",
           "retrieved_retrospectively": true
         },
         {
           "period": "2020-Q2",
           "value": -11.3,
           "value_status": "final",
-          "fetched_at": "2026-12-16 20:08",
+          "fetched_at": "2026-12-17 20:08",
           "retrieved_retrospectively": true
         },
         {
           "period": "2020-Q3",
           "value": -5.8,
           "value_status": "final",
-          "fetched_at": "2026-12-16 20:08",
+          "fetched_at": "2026-12-17 20:08",
           "retrieved_retrospectively": true
         },
         {
           "period": "2020-Q4",
           "value": -6.2,
           "value_status": "final",
-          "fetched_at": "2026-12-16 20:08",
+          "fetched_at": "2026-12-17 20:08",
           "retrieved_retrospectively": true
         },
         {
           "period": "2021-Q1",
           "value": -7.5,
           "value_status": "final",
-          "fetched_at": "2026-12-16 20:08",
+          "fetched_at": "2026-12-17 20:08",
           "retrieved_retrospectively": true
         },
         {
           "period": "2021-Q2",
           "value": -5.4,
           "value_status": "final",
-          "fetched_at": "2026-12-16 20:08",
+          "fetched_at": "2026-12-17 20:08",
           "retrieved_retrospectively": true
         },
         {
           "period": "2021-Q3",
           "value": -3.2,
           "value_status": "final",
-          "fetched_at": "2026-12-16 20:08",
+          "fetched_at": "2026-12-17 20:08",
           "retrieved_retrospectively": true
         },
         {
           "period": "2021-Q4",
           "value": -2.8,
           "value_status": "final",
-          "fetched_at": "2026-12-16 20:08",
+          "fetched_at": "2026-12-17 20:08",
           "retrieved_retrospectively": true
         },
         {
           "period": "2022-Q1",
           "value": -3.3,
           "value_status": "final",
-          "fetched_at": "2026-12-16 20:08",
+          "fetched_at": "2026-12-17 20:08",
           "retrieved_retrospectively": true
         },
         {
           "period": "2022-Q2",
           "value": -1.6,
           "value_status": "final",
-          "fetched_at": "2026-12-16 20:08",
+          "fetched_at": "2026-12-17 20:08",
           "retrieved_retrospectively": true
         },
         {
           "period": "2022-Q3",
           "value": -3.4,
           "value_status": "final",
-          "fetched_at": "2026-12-16 20:08",
+          "fetched_at": "2026-12-17 20:08",
           "retrieved_retrospectively": true
         },
         {
           "period": "2022-Q4",
           "value": -4.2,
           "value_status": "final",
-          "fetched_at": "2026-12-16 20:08",
+          "fetched_at": "2026-12-17 20:08",
           "retrieved_retrospectively": true
         },
         {
           "period": "2023-Q1",
           "value": -4.1,
           "value_status": "final",
-          "fetched_at": "2026-12-16 20:08",
+          "fetched_at": "2026-12-17 20:08",
           "retrieved_retrospectively": true
         },
         {
           "period": "2023-Q2",
           "value": -2.7,
           "value_status": "final",
-          "fetched_at": "2026-12-16 20:08",
+          "fetched_at": "2026-12-17 20:08",
           "retrieved_retrospectively": true
         },
         {
           "period": "2023-Q3",
           "value": -3.1,
           "value_status": "final",
-          "fetched_at": "2026-12-16 20:08",
+          "fetched_at": "2026-12-17 20:08",
           "retrieved_retrospectively": true
         },
         {
           "period": "2023-Q4",
           "value": -3.6,
           "value_status": "final",
-          "fetched_at": "2026-12-16 20:08",
+          "fetched_at": "2026-12-17 20:08",
           "retrieved_retrospectively": true
         },
         {
           "period": "2024-Q1",
           "value": -3.9,
           "value_status": "final",
-          "fetched_at": "2026-12-16 20:08",
+          "fetched_at": "2026-12-17 20:08",
           "retrieved_retrospectively": true
         },
         {
           "period": "2024-Q2",
           "value": -2.7,
           "value_status": "final",
-          "fetched_at": "2026-12-16 20:08",
+          "fetched_at": "2026-12-17 20:08",
           "retrieved_retrospectively": true
         },
         {
           "period": "2024-Q3",
           "value": -2.7,
           "value_status": "final",
-          "fetched_at": "2026-12-16 20:08",
+          "fetched_at": "2026-12-17 20:08",
           "retrieved_retrospectively": true
         },
         {
           "period": "2024-Q4",
           "value": -3.2,
           "value_status": "final",
-          "fetched_at": "2026-12-16 20:08",
+          "fetched_at": "2026-12-17 20:08",
           "retrieved_retrospectively": true
         },
         {
           "period": "2025-Q1",
           "value": -3.8,
           "value_status": "final",
-          "fetched_at": "2026-12-16 20:08",
+          "fetched_at": "2026-12-17 20:08",
           "retrieved_retrospectively": true
         },
         {
           "period": "2025-Q2",
           "value": -2.6,
           "value_status": "final",
-          "fetched_at": "2026-12-16 20:08",
+          "fetched_at": "2026-12-17 20:08",
           "retrieved_retrospectively": true
         },
         {
           "period": "2025-Q3",
           "value": -3.0,
           "value_status": "final",
-          "fetched_at": "2026-12-16 20:08",
+          "fetched_at": "2026-12-17 20:08",
           "retrieved_retrospectively": true
         },
         {
           "period": "2025-Q4",
           "value": -3.2,
           "value_status": "final",
-          "fetched_at": "2026-12-16 20:08",
+          "fetched_at": "2026-12-17 20:08",
           "retrieved_retrospectively": true
         },
         {
           "period": "2026-Q1",
           "value": -4.0,
           "value_status": "final",
-          "fetched_at": "2026-12-16 20:08",
+          "fetched_at": "2026-12-17 20:08",
           "retrieved_retrospectively": true
         },
         {
           "period": "2026-Q2",
           "value": -3.2,
           "value_status": "final",
-          "fetched_at": "2026-12-16 20:08",
+          "fetched_at": "2026-12-17 20:08",
           "retrieved_retrospectively": true
         }
       ],
       "causal_note": "The quarterly balance is the flow behind the debt ratio: a widening deficit tightens public AI investment before private demand feels it.",
-      "unit": "% of GDP"
-    },
-    "gov_debt_pct_gdp": {
-      "name": "General government gross debt (Maastricht), EU27, % of GDP (Eurostat gov_10q_ggdebt, quarterly)",
-      "data_status": "live",
-      "operation_note": "Quarterly confirmed operation: values as published (all points currently flagged p = provisional by Eurostat).",
+      "operation_note": "Quarterly confirmed operation; negative values mean net borrowing. Not seasonally adjusted, as published.",
+      "unit": "% of GDP",
       "update_frequency": "quarterly",
       "source": {
-        "url": "https://ec.europa.eu/eurostat/databrowser/view/gov_10q_ggdebt/default/table",
-        "name": "Eurostat, Quarterly government debt (gov_10q_ggdebt)",
+        "name": "Eurostat, Quarterly non-financial accounts for general government (gov_10q_ggnfa)",
+        "url": "https://ec.europa.eu/eurostat/databrowser/view/gov_10q_ggnfa/default/table",
         "license": "Eurostat copyright notice: statistical data may be re-used free of charge for commercial and non-commercial purposes under Commission Decision 2011/833/EU (source must be acknowledged; the original meaning must not be distorted). Verified 2026-09-03 (EU edition survey) and 2026-09-04."
       },
+      "name": "General government net lending (+) / net borrowing (-), EU27, % of GDP, not seasonally adjusted (Eurostat gov_10q_ggnfa, quarterly)"
+    },
+    "gov_debt_pct_gdp": {
+      "data_status": "live",
       "quarterly": [
         {
           "period": "2019-Q1",
           "value": 79.8,
           "flag": "p",
           "value_status": "provisional",
-          "fetched_at": "2026-12-16 20:08",
+          "fetched_at": "2026-12-17 20:07",
           "retrieved_retrospectively": true
         },
         {
@@ -1007,7 +980,7 @@
           "value": 79.5,
           "flag": "p",
           "value_status": "provisional",
-          "fetched_at": "2026-12-16 20:08",
+          "fetched_at": "2026-12-17 20:07",
           "retrieved_retrospectively": true
         },
         {
@@ -1015,7 +988,7 @@
           "value": 78.9,
           "flag": "p",
           "value_status": "provisional",
-          "fetched_at": "2026-12-16 20:08",
+          "fetched_at": "2026-12-17 20:07",
           "retrieved_retrospectively": true
         },
         {
@@ -1023,7 +996,7 @@
           "value": 77.4,
           "flag": "p",
           "value_status": "provisional",
-          "fetched_at": "2026-12-16 20:08",
+          "fetched_at": "2026-12-17 20:07",
           "retrieved_retrospectively": true
         },
         {
@@ -1031,7 +1004,7 @@
           "value": 79.0,
           "flag": "p",
           "value_status": "provisional",
-          "fetched_at": "2026-12-16 20:08",
+          "fetched_at": "2026-12-17 20:07",
           "retrieved_retrospectively": true
         },
         {
@@ -1039,7 +1012,7 @@
           "value": 86.9,
           "flag": "p",
           "value_status": "provisional",
-          "fetched_at": "2026-12-16 20:08",
+          "fetched_at": "2026-12-17 20:07",
           "retrieved_retrospectively": true
         },
         {
@@ -1047,7 +1020,7 @@
           "value": 88.9,
           "flag": "p",
           "value_status": "provisional",
-          "fetched_at": "2026-12-16 20:08",
+          "fetched_at": "2026-12-17 20:07",
           "retrieved_retrospectively": true
         },
         {
@@ -1055,7 +1028,7 @@
           "value": 89.4,
           "flag": "p",
           "value_status": "provisional",
-          "fetched_at": "2026-12-16 20:08",
+          "fetched_at": "2026-12-17 20:07",
           "retrieved_retrospectively": true
         },
         {
@@ -1063,7 +1036,7 @@
           "value": 91.4,
           "flag": "p",
           "value_status": "provisional",
-          "fetched_at": "2026-12-16 20:08",
+          "fetched_at": "2026-12-17 20:07",
           "retrieved_retrospectively": true
         },
         {
@@ -1071,7 +1044,7 @@
           "value": 89.6,
           "flag": "p",
           "value_status": "provisional",
-          "fetched_at": "2026-12-16 20:08",
+          "fetched_at": "2026-12-17 20:07",
           "retrieved_retrospectively": true
         },
         {
@@ -1079,7 +1052,7 @@
           "value": 88.6,
           "flag": "p",
           "value_status": "provisional",
-          "fetched_at": "2026-12-16 20:08",
+          "fetched_at": "2026-12-17 20:07",
           "retrieved_retrospectively": true
         },
         {
@@ -1087,7 +1060,7 @@
           "value": 86.6,
           "flag": "p",
           "value_status": "provisional",
-          "fetched_at": "2026-12-16 20:08",
+          "fetched_at": "2026-12-17 20:07",
           "retrieved_retrospectively": true
         },
         {
@@ -1095,7 +1068,7 @@
           "value": 86.0,
           "flag": "p",
           "value_status": "provisional",
-          "fetched_at": "2026-12-16 20:08",
+          "fetched_at": "2026-12-17 20:07",
           "retrieved_retrospectively": true
         },
         {
@@ -1103,7 +1076,7 @@
           "value": 84.8,
           "flag": "p",
           "value_status": "provisional",
-          "fetched_at": "2026-12-16 20:08",
+          "fetched_at": "2026-12-17 20:07",
           "retrieved_retrospectively": true
         },
         {
@@ -1111,7 +1084,7 @@
           "value": 83.4,
           "flag": "p",
           "value_status": "provisional",
-          "fetched_at": "2026-12-16 20:08",
+          "fetched_at": "2026-12-17 20:07",
           "retrieved_retrospectively": true
         },
         {
@@ -1119,7 +1092,7 @@
           "value": 82.3,
           "flag": "p",
           "value_status": "provisional",
-          "fetched_at": "2026-12-16 20:08",
+          "fetched_at": "2026-12-17 20:07",
           "retrieved_retrospectively": true
         },
         {
@@ -1127,7 +1100,7 @@
           "value": 82.1,
           "flag": "p",
           "value_status": "provisional",
-          "fetched_at": "2026-12-16 20:08",
+          "fetched_at": "2026-12-17 20:07",
           "retrieved_retrospectively": true
         },
         {
@@ -1135,7 +1108,7 @@
           "value": 81.7,
           "flag": "p",
           "value_status": "provisional",
-          "fetched_at": "2026-12-16 20:08",
+          "fetched_at": "2026-12-17 20:07",
           "retrieved_retrospectively": true
         },
         {
@@ -1143,7 +1116,7 @@
           "value": 81.1,
           "flag": "p",
           "value_status": "provisional",
-          "fetched_at": "2026-12-16 20:08",
+          "fetched_at": "2026-12-17 20:07",
           "retrieved_retrospectively": true
         },
         {
@@ -1151,7 +1124,7 @@
           "value": 80.3,
           "flag": "p",
           "value_status": "provisional",
-          "fetched_at": "2026-12-16 20:08",
+          "fetched_at": "2026-12-17 20:07",
           "retrieved_retrospectively": true
         },
         {
@@ -1159,7 +1132,7 @@
           "value": 80.7,
           "flag": "p",
           "value_status": "provisional",
-          "fetched_at": "2026-12-16 20:08",
+          "fetched_at": "2026-12-17 20:07",
           "retrieved_retrospectively": true
         },
         {
@@ -1167,7 +1140,7 @@
           "value": 80.9,
           "flag": "p",
           "value_status": "provisional",
-          "fetched_at": "2026-12-16 20:08",
+          "fetched_at": "2026-12-17 20:07",
           "retrieved_retrospectively": true
         },
         {
@@ -1175,7 +1148,7 @@
           "value": 80.8,
           "flag": "p",
           "value_status": "provisional",
-          "fetched_at": "2026-12-16 20:08",
+          "fetched_at": "2026-12-17 20:07",
           "retrieved_retrospectively": true
         },
         {
@@ -1183,7 +1156,7 @@
           "value": 80.3,
           "flag": "p",
           "value_status": "provisional",
-          "fetched_at": "2026-12-16 20:08",
+          "fetched_at": "2026-12-17 20:07",
           "retrieved_retrospectively": true
         },
         {
@@ -1191,7 +1164,7 @@
           "value": 81.0,
           "flag": "p",
           "value_status": "provisional",
-          "fetched_at": "2026-12-16 20:08",
+          "fetched_at": "2026-12-17 20:07",
           "retrieved_retrospectively": true
         },
         {
@@ -1199,7 +1172,7 @@
           "value": 81.4,
           "flag": "p",
           "value_status": "provisional",
-          "fetched_at": "2026-12-16 20:08",
+          "fetched_at": "2026-12-17 20:07",
           "retrieved_retrospectively": true
         },
         {
@@ -1207,7 +1180,7 @@
           "value": 81.7,
           "flag": "p",
           "value_status": "provisional",
-          "fetched_at": "2026-12-16 20:08",
+          "fetched_at": "2026-12-17 20:07",
           "retrieved_retrospectively": true
         },
         {
@@ -1215,7 +1188,7 @@
           "value": 81.5,
           "flag": "p",
           "value_status": "provisional",
-          "fetched_at": "2026-12-16 20:08",
+          "fetched_at": "2026-12-17 20:07",
           "retrieved_retrospectively": true
         },
         {
@@ -1223,7 +1196,7 @@
           "value": 82.5,
           "flag": "p",
           "value_status": "provisional",
-          "fetched_at": "2026-12-16 20:08",
+          "fetched_at": "2026-12-17 20:07",
           "retrieved_retrospectively": true
         },
         {
@@ -1231,12 +1204,20 @@
           "value": 82.9,
           "flag": "p",
           "value_status": "provisional",
-          "fetched_at": "2026-12-16 20:08",
+          "fetched_at": "2026-12-17 20:07",
           "retrieved_retrospectively": true
         }
       ],
       "causal_note": "Public AI programmes are funded from the same budgets that service this debt; the debt ratio is the quarterly public measure of how much room governments have to keep funding AI infrastructure.",
-      "unit": "% of GDP"
+      "operation_note": "Quarterly confirmed operation: values as published (all points currently flagged p = provisional by Eurostat).",
+      "unit": "% of GDP",
+      "update_frequency": "quarterly",
+      "source": {
+        "name": "Eurostat, Quarterly government debt (gov_10q_ggdebt)",
+        "url": "https://ec.europa.eu/eurostat/databrowser/view/gov_10q_ggdebt/default/table",
+        "license": "Eurostat copyright notice: statistical data may be re-used free of charge for commercial and non-commercial purposes under Commission Decision 2011/833/EU (source must be acknowledged; the original meaning must not be distorted). Verified 2026-09-03 (EU edition survey) and 2026-09-04."
+      },
+      "name": "General government gross debt (Maastricht), EU27, % of GDP (Eurostat gov_10q_ggdebt, quarterly)"
     }
   },
   "status": "observing",
@@ -1245,23 +1226,42 @@
     "EU27 general government gross debt and net lending/borrowing as a percent of GDP, quarter by quarter, as Eurostat releases them (about three months after the quarter).",
     "Which scope each figure covers (euro area for the yield, EU27 for the Eurostat series) and when it was retrieved."
   ],
+  "generated": "2026-12-17 20:08",
+  "status_note": "Observing only: no good/bad criterion is defined. Not a macro-economics dashboard - series are limited to those with a stated causal link to AI infrastructure.",
+  "cannot_say": [
+    "Whether a yield or a debt ratio is good or bad for AI, or where rates are heading (no criterion; nothing here is financial advice).",
+    "How much the EU or its member states budget or spend on AI (annual budget lines and Funding & Tenders calls are candidates, not observed).",
+    "Conditions of any single member state, or general economic indicators (stocks, exchange rates and inflation are out of scope by design)."
+  ],
+  "candidates": [
+    {
+      "status": "candidate_unobserved",
+      "name": "Open EU funding calls matching an AI query (Funding & Tenders portal)",
+      "reason": "The portal search API is not documented for public re-use; not used until an official machine-readable feed is confirmed (same rule as \"Have your say\")."
+    },
+    {
+      "status": "candidate_ledger",
+      "name": "AI-related EU budget lines (annual; irregular ledger)",
+      "reason": "Annual frequency does not meet the monthly-or-better rule; kept as a manual sourced ledger candidate."
+    }
+  ],
   "region": "eu",
-  "generated": "2026-12-16 20:08",
-  "answer_line": "This chapter is observing (no good/bad criterion): observation started 2026-09-04, 3 series, latest confirmed 2026-12-15. Latest final value: euro area AAA 10-year spot yield 3.1589% (2026-12-15). (Source: European Central Bank; Eurostat / updated 2026-12-16 20:08 JST)",
-  "answer_line_date": "2026-12-15",
+  "scope_note": "The yield curve covers the euro area (changing composition, ECB code U2), not the EU27; the Eurostat series cover the EU27. Both scopes are stated on every figure.",
+  "answer_line": "This chapter is observing (no good/bad criterion): observation started 2026-09-04, 3 series, latest confirmed 2026-12-16. Latest final value: euro area AAA 10-year spot yield 3.1524% (2026-12-16). (Source: European Central Bank; Eurostat / updated 2026-12-17 20:08 JST)",
+  "answer_line_date": "2026-12-16",
   "answer_kind": "observing",
   "headline_answer": {
     "series": "euro_area_yield_10y",
     "label": "euro area AAA 10-year spot yield",
-    "value": 3.1589,
+    "value": 3.1524,
     "unit": "%",
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "threshold": null
   },
   "faq": [
     {
       "q": "What is the euro area 10-year AAA yield on the latest confirmed day?",
-      "a": "3.1589% on 2026-12-15 (ECB Data Portal, euro area yield curve, AAA-rated central government bonds, 10-year spot; euro area, not EU27)."
+      "a": "3.1524% on 2026-12-16 (ECB Data Portal, euro area yield curve, AAA-rated central government bonds, 10-year spot; euro area, not EU27)."
     },
     {
       "q": "What are EU27 government debt and balance in the latest quarter?",
@@ -1269,7 +1269,7 @@
     },
     {
       "q": "What is the source and how often is it updated?",
-      "a": "ECB yield business-daily; Eurostat quarterly (\"quarterly confirmed operation\", provisional as published). Each series carries a stated causal link to AI infrastructure; not a macro dashboard. Observation started 2026-09-04. Last updated 2026-12-16 20:08 JST. Definition: 指標定義_EU_財政.md v1.0. Machine-readable: https://ai-lifeline.org/eu/api/fiscal_eu.json"
+      "a": "ECB yield business-daily; Eurostat quarterly (\"quarterly confirmed operation\", provisional as published). Each series carries a stated causal link to AI infrastructure; not a macro dashboard. Observation started 2026-09-04. Last updated 2026-12-17 20:08 JST. Definition: 指標定義_EU_財政.md v1.0. Machine-readable: https://ai-lifeline.org/eu/api/fiscal_eu.json"
     },
     {
       "q": "What can this data not tell you?",
@@ -1279,13 +1279,13 @@
   "citation": {
     "page": "https://ai-lifeline.org/eu/fiscal/",
     "api": "https://ai-lifeline.org/eu/api/fiscal_eu.json",
-    "last_confirmed": "2026-12-15",
-    "next_expected": "2026-12-16",
-    "generated": "2026-12-16 20:08",
+    "last_confirmed": "2026-12-16",
+    "next_expected": "2026-12-17",
+    "generated": "2026-12-17 20:08",
     "observation_start": "2026-09-04",
     "series_count": 3,
     "series_not_yet_measured": 0,
-    "title_short": "euro area 10Y 3.1589% (final 12/15)",
+    "title_short": "euro area 10Y 3.1524% (final 12/16)",
     "generated_by": "citation layer (post-processing after each daily batch)",
     "ledger_version": "v1.1-2026-09-06",
     "keys_written": [
