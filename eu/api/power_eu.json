@@ -1,917 +1,1095 @@
 {
-  "summary": "This chapter is observing (no good/bad criterion): observation started 2026-09-03, 1 series, latest confirmed 2026-12-17. Latest final value: EU27 day-ahead total load FORECAST 7,115,995 MWh (2026-12-17). (Source: ENTSO-E Transparency Platform (day-ahead total load forecast, article 6.1.B, CC BY 4.0) / updated 2026-12-17 20:08 JST)",
-  "cite_as": "AI Lifeline, Electricity (European Union edition), data confirmed 2026-12-17, https://ai-lifeline.org/eu/power/",
-  "can_say": [
-    "How much electricity the transmission system operators of the 27 member states forecast, one day ahead, for each CET/CEST day (sum of one area per member state, MWh), as published on the ENTSO-E Transparency Platform under CC BY 4.0.",
-    "Which days are final (all 27 areas present, fetched on a later day), which are provisional, and which were backfilled.",
-    "Which 27 areas make up the aggregate (areas_definition in the JSON)."
+  "summary": "This chapter is observing (no good/bad criterion): observation started 2026-09-03, 1 series, latest confirmed 2026-12-18. Latest final value: EU27 day-ahead total load FORECAST 7,974,374 MWh (2026-12-18). (Source: ENTSO-E Transparency Platform (day-ahead total load forecast, article 6.1.B, CC BY 4.0) / updated 2026-12-18 20:07 JST)",
+  "cite_as": "AI Lifeline, Electricity (European Union edition), data confirmed 2026-12-18, https://ai-lifeline.org/eu/power/",
+  "region": "eu",
+  "sources": [
+    {
+      "name": "ENTSO-E Transparency Platform (data published by the European TSOs under Regulation (EU) No 543/2013)",
+      "url": "https://transparency.entsoe.eu/",
+      "license": "ENTSO-E Transparency Platform — List of Data available for free re-use (2023-10-18), item 1 'Day-ahead Total Load Forecast (6.1.B)': CC BY 4.0 (attribution to the ENTSO-E Transparency Platform as source of publication). Terms and Conditions approved 2023-03-29, applicable from 2023-11-01."
+    }
+  ],
+  "connection_status": {
+    "source_enabled": true,
+    "observation_start": "2026-09-12",
+    "note": "2026-09-12 接続（代表指示・entsoe_token 設置後）。observation_start=2026-09-12。遡及は 2026-08-01 から（retrieved_retrospectively=true）。curveType A03（可変長ブロック）の展開を取得処理に実装（初回実測で必要と判明）。IE・MT は 6.1.B 未公表のため available=false",
+    "backfill_from": "2026-08-01"
+  },
+  "series_kind_note": "This series is the DAY-AHEAD TOTAL LOAD FORECAST published by the TSOs (ENTSO-E article 6.1.b), not measured actual load. Actual total load (6.1.a) is not published on this site until ENTSO-E confirms its re-use terms in writing.",
+  "areas_definition": [
+    {
+      "available": true,
+      "verified": true,
+      "area": "10YAT-APG------L",
+      "note": null,
+      "member_state": "AT"
+    },
+    {
+      "available": true,
+      "verified": true,
+      "area": "10YBE----------2",
+      "note": null,
+      "member_state": "BE"
+    },
+    {
+      "available": true,
+      "verified": true,
+      "area": "10YCA-BULGARIA-R",
+      "note": null,
+      "member_state": "BG"
+    },
+    {
+      "available": true,
+      "verified": true,
+      "area": "10YHR-HEP------M",
+      "note": null,
+      "member_state": "HR"
+    },
+    {
+      "available": true,
+      "verified": true,
+      "area": "10YCY-1001A0003J",
+      "note": null,
+      "member_state": "CY"
+    },
+    {
+      "available": true,
+      "verified": true,
+      "area": "10YCZ-CEPS-----N",
+      "note": null,
+      "member_state": "CZ"
+    },
+    {
+      "available": true,
+      "verified": true,
+      "area": "10Y1001A1001A65H",
+      "note": null,
+      "member_state": "DK"
+    },
+    {
+      "available": true,
+      "verified": true,
+      "area": "10Y1001A1001A39I",
+      "note": null,
+      "member_state": "EE"
+    },
+    {
+      "available": true,
+      "verified": true,
+      "area": "10YFI-1--------U",
+      "note": null,
+      "member_state": "FI"
+    },
+    {
+      "available": true,
+      "verified": true,
+      "area": "10YFR-RTE------C",
+      "note": null,
+      "member_state": "FR"
+    },
+    {
+      "available": true,
+      "verified": true,
+      "area": "10Y1001A1001A83F",
+      "note": null,
+      "member_state": "DE"
+    },
+    {
+      "available": true,
+      "verified": true,
+      "area": "10YGR-HTSO-----Y",
+      "note": null,
+      "member_state": "GR"
+    },
+    {
+      "available": true,
+      "verified": true,
+      "area": "10YHU-MAVIR----U",
+      "note": null,
+      "member_state": "HU"
+    },
+    {
+      "available": false,
+      "verified": false,
+      "area": "10YIE-1001A00010",
+      "note": "2026-09-12 first retrieval: API answered 'No matching data found for Data item DAY_AHEAD_TOTAL_LOAD_FORECAST_R3 [6.1.B]' for the Ireland control area. The SEM area (10Y1001A1001A59C) includes Northern Ireland (UK) and is not used. Not substituted.",
+      "member_state": "IE"
+    },
+    {
+      "available": true,
+      "verified": true,
+      "area": "10YIT-GRTN-----B",
+      "note": null,
+      "member_state": "IT"
+    },
+    {
+      "available": true,
+      "verified": true,
+      "area": "10YLV-1001A00074",
+      "note": null,
+      "member_state": "LV"
+    },
+    {
+      "available": true,
+      "verified": true,
+      "area": "10YLT-1001A0008Q",
+      "note": null,
+      "member_state": "LT"
+    },
+    {
+      "available": true,
+      "verified": true,
+      "area": "10YLU-CEGEDEL-NQ",
+      "note": null,
+      "member_state": "LU"
+    },
+    {
+      "available": false,
+      "verified": false,
+      "area": "10Y1001A1001A93C",
+      "note": "2026-09-12 first retrieval: API answered 'No matching data found for Data item DAY_AHEAD_TOTAL_LOAD_FORECAST_R3 [6.1.B]' for Malta. Not substituted.",
+      "member_state": "MT"
+    },
+    {
+      "available": true,
+      "verified": true,
+      "area": "10YNL----------L",
+      "note": null,
+      "member_state": "NL"
+    },
+    {
+      "available": true,
+      "verified": true,
+      "area": "10YPL-AREA-----S",
+      "note": null,
+      "member_state": "PL"
+    },
+    {
+      "available": true,
+      "verified": true,
+      "area": "10YPT-REN------W",
+      "note": null,
+      "member_state": "PT"
+    },
+    {
+      "available": true,
+      "verified": true,
+      "area": "10YRO-TEL------P",
+      "note": null,
+      "member_state": "RO"
+    },
+    {
+      "available": true,
+      "verified": true,
+      "area": "10YSK-SEPS-----K",
+      "note": null,
+      "member_state": "SK"
+    },
+    {
+      "available": true,
+      "verified": true,
+      "area": "10YSI-ELES-----O",
+      "note": null,
+      "member_state": "SI"
+    },
+    {
+      "available": true,
+      "verified": true,
+      "area": "10YES-REE------0",
+      "note": null,
+      "member_state": "ES"
+    },
+    {
+      "available": true,
+      "verified": true,
+      "area": "10YSE-1--------K",
+      "note": null,
+      "member_state": "SE"
+    }
   ],
   "area_forecast_latest": {
     "rows": [
       {
-        "load_forecast_mwh": 206564.0,
+        "value_status": "provisional",
         "area": "10YAT-APG------L",
-        "member_state": "AT",
-        "value_status": "provisional"
+        "load_forecast_mwh": 206605.0,
+        "member_state": "AT"
       },
       {
-        "load_forecast_mwh": 60860.0,
+        "value_status": "provisional",
+        "area": "10YBE----------2",
+        "load_forecast_mwh": 259659.0,
+        "member_state": "BE"
+      },
+      {
+        "value_status": "provisional",
+        "area": "10YCA-BULGARIA-R",
+        "load_forecast_mwh": 148263.0,
+        "member_state": "BG"
+      },
+      {
+        "value_status": "provisional",
         "area": "10YHR-HEP------M",
-        "member_state": "HR",
-        "value_status": "provisional"
+        "load_forecast_mwh": 58689.0,
+        "member_state": "HR"
       },
       {
-        "load_forecast_mwh": 17950.0,
+        "value_status": "provisional",
         "area": "10YCY-1001A0003J",
-        "member_state": "CY",
-        "value_status": "provisional"
+        "load_forecast_mwh": 17744.0,
+        "member_state": "CY"
       },
       {
-        "load_forecast_mwh": 207253.0,
+        "value_status": "provisional",
         "area": "10YCZ-CEPS-----N",
-        "member_state": "CZ",
-        "value_status": "provisional"
+        "load_forecast_mwh": 197788.0,
+        "member_state": "CZ"
       },
       {
-        "load_forecast_mwh": 125767.0,
+        "value_status": "provisional",
         "area": "10Y1001A1001A65H",
-        "member_state": "DK",
-        "value_status": "provisional"
+        "load_forecast_mwh": 127562.0,
+        "member_state": "DK"
       },
       {
-        "load_forecast_mwh": 29999.0,
+        "value_status": "provisional",
         "area": "10Y1001A1001A39I",
-        "member_state": "EE",
-        "value_status": "provisional"
+        "load_forecast_mwh": 28317.0,
+        "member_state": "EE"
       },
       {
-        "load_forecast_mwh": 273308.0,
+        "value_status": "provisional",
         "area": "10YFI-1--------U",
-        "member_state": "FI",
-        "value_status": "provisional"
+        "load_forecast_mwh": 273090.0,
+        "member_state": "FI"
       },
       {
-        "load_forecast_mwh": 1455575.0,
+        "value_status": "provisional",
         "area": "10YFR-RTE------C",
-        "member_state": "FR",
-        "value_status": "provisional"
+        "load_forecast_mwh": 1449200.0,
+        "member_state": "FR"
       },
       {
-        "load_forecast_mwh": 1414715.0,
+        "value_status": "provisional",
         "area": "10Y1001A1001A83F",
-        "member_state": "DE",
-        "value_status": "provisional"
+        "load_forecast_mwh": 1380261.0,
+        "member_state": "DE"
       },
       {
-        "load_forecast_mwh": 170338.0,
+        "value_status": "provisional",
         "area": "10YGR-HTSO-----Y",
-        "member_state": "GR",
-        "value_status": "provisional"
+        "load_forecast_mwh": 168432.0,
+        "member_state": "GR"
       },
       {
-        "load_forecast_mwh": 141945.0,
+        "value_status": "provisional",
         "area": "10YHU-MAVIR----U",
-        "member_state": "HU",
-        "value_status": "provisional"
+        "load_forecast_mwh": 136062.0,
+        "member_state": "HU"
       },
       {
-        "load_forecast_mwh": 904978.0,
+        "value_status": "provisional",
         "area": "10YIT-GRTN-----B",
-        "member_state": "IT",
-        "value_status": "provisional"
+        "load_forecast_mwh": 869112.0,
+        "member_state": "IT"
       },
       {
-        "load_forecast_mwh": 24785.0,
+        "value_status": "provisional",
         "area": "10YLV-1001A00074",
-        "member_state": "LV",
-        "value_status": "provisional"
+        "load_forecast_mwh": 24393.0,
+        "member_state": "LV"
       },
       {
-        "load_forecast_mwh": 42409.0,
+        "value_status": "provisional",
         "area": "10YLT-1001A0008Q",
-        "member_state": "LT",
-        "value_status": "provisional"
+        "load_forecast_mwh": 42432.0,
+        "member_state": "LT"
       },
       {
-        "load_forecast_mwh": 15701.0,
+        "value_status": "provisional",
         "area": "10YLU-CEGEDEL-NQ",
-        "member_state": "LU",
-        "value_status": "provisional"
+        "load_forecast_mwh": 15246.0,
+        "member_state": "LU"
       },
       {
-        "load_forecast_mwh": 341695.0,
+        "value_status": "provisional",
         "area": "10YNL----------L",
-        "member_state": "NL",
-        "value_status": "provisional"
+        "load_forecast_mwh": 338640.0,
+        "member_state": "NL"
       },
       {
-        "load_forecast_mwh": 184790.0,
+        "value_status": "provisional",
+        "area": "10YPL-AREA-----S",
+        "load_forecast_mwh": 522625.0,
+        "member_state": "PL"
+      },
+      {
+        "value_status": "provisional",
         "area": "10YPT-REN------W",
-        "member_state": "PT",
-        "value_status": "provisional"
+        "load_forecast_mwh": 179422.0,
+        "member_state": "PT"
       },
       {
-        "load_forecast_mwh": 183520.0,
+        "value_status": "provisional",
         "area": "10YRO-TEL------P",
-        "member_state": "RO",
-        "value_status": "provisional"
+        "load_forecast_mwh": 178720.0,
+        "member_state": "RO"
       },
       {
-        "load_forecast_mwh": 91114.0,
+        "value_status": "provisional",
         "area": "10YSK-SEPS-----K",
-        "member_state": "SK",
-        "value_status": "provisional"
+        "load_forecast_mwh": 86841.0,
+        "member_state": "SK"
       },
       {
-        "load_forecast_mwh": 790004.0,
+        "value_status": "provisional",
+        "area": "10YSI-ELES-----O",
+        "load_forecast_mwh": 42878.0,
+        "member_state": "SI"
+      },
+      {
+        "value_status": "provisional",
         "area": "10YES-REE------0",
-        "member_state": "ES",
-        "value_status": "provisional"
+        "load_forecast_mwh": 784349.0,
+        "member_state": "ES"
       },
       {
-        "load_forecast_mwh": 432726.0,
+        "value_status": "provisional",
         "area": "10YSE-1--------K",
-        "member_state": "SE",
-        "value_status": "provisional"
+        "load_forecast_mwh": 438046.0,
+        "member_state": "SE"
       }
     ],
-    "date": "2026-12-17"
+    "date": "2026-12-18"
   },
-  "connection_status": {
-    "note": "2026-09-12 接続（代表指示・entsoe_token 設置後）。observation_start=2026-09-12。遡及は 2026-08-01 から（retrieved_retrospectively=true）。curveType A03（可変長ブロック）の展開を取得処理に実装（初回実測で必要と判明）。IE・MT は 6.1.B 未公表のため available=false",
-    "observation_start": "2026-09-12",
-    "source_enabled": true,
-    "backfill_from": "2026-08-01"
-  },
-  "generated": "2026-12-17 20:08",
+  "data_status": "live",
+  "scope_note": "EU27 aggregate = simple sum of the day-ahead total load forecast over one area per member state (27 areas listed in areas_definition; CET/CEST calendar day; MWh = MW x resolution). First retrieval 2026-09-12: 25 areas publish this item; Ireland (10YIE-1001A00010) and Malta (10Y1001A1001A93C) answer \"no matching data\" and are listed with available=false, counted on every point as areas_not_published and never substituted (no estimate, no alternative area). Non-member areas (including the United Kingdom, Norway, Switzerland, the Western Balkans) are excluded. A day with any published area missing is never final: value_status stays provisional and areas_missing / missing_area_codes record the gap.",
+  "value_status_note": "value_status=final means fetched on a CET/CEST date later than the observation day with no published area missing; provisional otherwise (may still be revised or completed on a later refetch). retrieved_retrospectively=true marks backfilled history retrieved after the series went live, kept apart from day-by-day observation. Source series are curve type A03 (variable-length blocks; omitted points repeat the previous value) and are expanded before summing.",
+  "status_note": "Observing only: figures are collected and published, but no good/bad criterion has been defined for this edition (criteria are frozen as versioned definitions before use; none exists for the EU edition as of 2026-09-03). Do not infer thresholds.",
+  "generated": "2026-12-18 20:07",
   "load_forecast_daily": [
     {
-      "eu27_load_forecast_mwh": 6816573.0,
-      "areas_missing": 0,
       "areas_expected": 25,
-      "retrieved_retrospectively": false,
-      "areas_not_published": 2,
       "missing_area_codes": [],
-      "value_status": "final",
-      "date": "2026-10-19",
-      "fetched_at": "2026-10-26 20:00"
-    },
-    {
-      "eu27_load_forecast_mwh": 6975150.0,
-      "areas_missing": 0,
-      "areas_expected": 25,
-      "retrieved_retrospectively": false,
-      "areas_not_published": 2,
-      "missing_area_codes": [],
-      "value_status": "final",
       "date": "2026-10-20",
-      "fetched_at": "2026-10-27 20:00"
+      "fetched_at": "2026-10-27 20:00",
+      "value_status": "final",
+      "areas_missing": 0,
+      "eu27_load_forecast_mwh": 6975150.0,
+      "retrieved_retrospectively": false,
+      "areas_not_published": 2
     },
     {
-      "eu27_load_forecast_mwh": 6933821.0,
-      "areas_missing": 0,
       "areas_expected": 25,
-      "retrieved_retrospectively": false,
-      "areas_not_published": 2,
       "missing_area_codes": [],
-      "value_status": "final",
       "date": "2026-10-21",
-      "fetched_at": "2026-10-28 20:00"
+      "fetched_at": "2026-10-28 20:00",
+      "value_status": "final",
+      "areas_missing": 0,
+      "eu27_load_forecast_mwh": 6933821.0,
+      "retrieved_retrospectively": false,
+      "areas_not_published": 2
     },
     {
-      "eu27_load_forecast_mwh": 6967219.0,
-      "areas_missing": 0,
       "areas_expected": 25,
-      "retrieved_retrospectively": false,
-      "areas_not_published": 2,
       "missing_area_codes": [],
-      "value_status": "final",
       "date": "2026-10-22",
-      "fetched_at": "2026-10-29 20:00"
+      "fetched_at": "2026-10-29 20:00",
+      "value_status": "final",
+      "areas_missing": 0,
+      "eu27_load_forecast_mwh": 6967219.0,
+      "retrieved_retrospectively": false,
+      "areas_not_published": 2
     },
     {
-      "eu27_load_forecast_mwh": 6916352.0,
-      "areas_missing": 0,
       "areas_expected": 25,
-      "retrieved_retrospectively": false,
-      "areas_not_published": 2,
       "missing_area_codes": [],
-      "value_status": "final",
       "date": "2026-10-23",
-      "fetched_at": "2026-10-29 20:00"
-    },
-    {
-      "eu27_load_forecast_mwh": 6209857.0,
-      "areas_missing": 0,
-      "areas_expected": 25,
-      "retrieved_retrospectively": false,
-      "areas_not_published": 2,
-      "missing_area_codes": [],
+      "fetched_at": "2026-10-29 20:00",
       "value_status": "final",
-      "date": "2026-10-24",
-      "fetched_at": "2026-10-31 20:00"
+      "areas_missing": 0,
+      "eu27_load_forecast_mwh": 6916352.0,
+      "retrieved_retrospectively": false,
+      "areas_not_published": 2
     },
     {
-      "eu27_load_forecast_mwh": 6134601.0,
-      "areas_missing": 1,
       "areas_expected": 25,
+      "missing_area_codes": [],
+      "date": "2026-10-24",
+      "fetched_at": "2026-10-31 20:00",
+      "value_status": "final",
+      "areas_missing": 0,
+      "eu27_load_forecast_mwh": 6209857.0,
       "retrieved_retrospectively": false,
-      "areas_not_published": 2,
+      "areas_not_published": 2
+    },
+    {
+      "areas_expected": 25,
       "missing_area_codes": [
         "10YCY-1001A0003J"
       ],
-      "value_status": "provisional",
       "date": "2026-10-25",
-      "fetched_at": "2026-11-01 20:00"
-    },
-    {
-      "eu27_load_forecast_mwh": 6868297.0,
-      "areas_missing": 0,
-      "areas_expected": 25,
-      "retrieved_retrospectively": false,
-      "areas_not_published": 2,
-      "missing_area_codes": [],
-      "value_status": "final",
-      "date": "2026-10-26",
-      "fetched_at": "2026-11-03 00:39"
-    },
-    {
-      "eu27_load_forecast_mwh": 6951503.0,
-      "areas_missing": 0,
-      "areas_expected": 25,
-      "retrieved_retrospectively": false,
-      "areas_not_published": 2,
-      "missing_area_codes": [],
-      "value_status": "final",
-      "date": "2026-10-27",
-      "fetched_at": "2026-11-03 20:00"
-    },
-    {
-      "eu27_load_forecast_mwh": 6601058.0,
+      "fetched_at": "2026-11-01 20:00",
+      "value_status": "provisional",
       "areas_missing": 1,
-      "areas_expected": 25,
+      "eu27_load_forecast_mwh": 6134601.0,
       "retrieved_retrospectively": false,
-      "areas_not_published": 2,
+      "areas_not_published": 2
+    },
+    {
+      "areas_expected": 25,
+      "missing_area_codes": [],
+      "date": "2026-10-26",
+      "fetched_at": "2026-11-03 00:39",
+      "value_status": "final",
+      "areas_missing": 0,
+      "eu27_load_forecast_mwh": 6868297.0,
+      "retrieved_retrospectively": false,
+      "areas_not_published": 2
+    },
+    {
+      "areas_expected": 25,
+      "missing_area_codes": [],
+      "date": "2026-10-27",
+      "fetched_at": "2026-11-03 20:00",
+      "value_status": "final",
+      "areas_missing": 0,
+      "eu27_load_forecast_mwh": 6951503.0,
+      "retrieved_retrospectively": false,
+      "areas_not_published": 2
+    },
+    {
+      "areas_expected": 25,
       "missing_area_codes": [
         "10YSE-1--------K"
       ],
-      "value_status": "provisional",
       "date": "2026-10-28",
-      "fetched_at": "2026-11-04 20:00"
+      "fetched_at": "2026-11-04 20:00",
+      "value_status": "provisional",
+      "areas_missing": 1,
+      "eu27_load_forecast_mwh": 6601058.0,
+      "retrieved_retrospectively": false,
+      "areas_not_published": 2
     },
     {
-      "eu27_load_forecast_mwh": 6804852.0,
-      "areas_missing": 1,
       "areas_expected": 25,
-      "retrieved_retrospectively": false,
-      "areas_not_published": 2,
       "missing_area_codes": [
         "10YBE----------2"
       ],
-      "value_status": "provisional",
       "date": "2026-10-29",
-      "fetched_at": "2026-11-05 20:00"
-    },
-    {
-      "eu27_load_forecast_mwh": 7008085.0,
-      "areas_missing": 0,
-      "areas_expected": 25,
-      "retrieved_retrospectively": false,
-      "areas_not_published": 2,
-      "missing_area_codes": [],
-      "value_status": "final",
-      "date": "2026-10-30",
-      "fetched_at": "2026-11-06 20:00"
-    },
-    {
-      "eu27_load_forecast_mwh": 6296671.0,
-      "areas_missing": 0,
-      "areas_expected": 25,
-      "retrieved_retrospectively": false,
-      "areas_not_published": 2,
-      "missing_area_codes": [],
-      "value_status": "final",
-      "date": "2026-10-31",
-      "fetched_at": "2026-11-06 20:00"
-    },
-    {
-      "eu27_load_forecast_mwh": 6062203.0,
-      "areas_missing": 0,
-      "areas_expected": 25,
-      "retrieved_retrospectively": false,
-      "areas_not_published": 2,
-      "missing_area_codes": [],
-      "value_status": "final",
-      "date": "2026-11-01",
-      "fetched_at": "2026-11-08 21:23"
-    },
-    {
-      "eu27_load_forecast_mwh": 7054262.0,
-      "areas_missing": 0,
-      "areas_expected": 25,
-      "retrieved_retrospectively": false,
-      "areas_not_published": 2,
-      "missing_area_codes": [],
-      "value_status": "final",
-      "date": "2026-11-02",
-      "fetched_at": "2026-11-09 20:00"
-    },
-    {
-      "eu27_load_forecast_mwh": 7311448.0,
-      "areas_missing": 0,
-      "areas_expected": 25,
-      "retrieved_retrospectively": false,
-      "areas_not_published": 2,
-      "missing_area_codes": [],
-      "value_status": "final",
-      "date": "2026-11-03",
-      "fetched_at": "2026-11-10 20:00"
-    },
-    {
-      "eu27_load_forecast_mwh": 7415552.0,
-      "areas_missing": 0,
-      "areas_expected": 25,
-      "retrieved_retrospectively": false,
-      "areas_not_published": 2,
-      "missing_area_codes": [],
-      "value_status": "final",
-      "date": "2026-11-04",
-      "fetched_at": "2026-11-11 20:00"
-    },
-    {
-      "eu27_load_forecast_mwh": 7243869.0,
+      "fetched_at": "2026-11-05 20:00",
+      "value_status": "provisional",
       "areas_missing": 1,
-      "areas_expected": 25,
+      "eu27_load_forecast_mwh": 6804852.0,
       "retrieved_retrospectively": false,
-      "areas_not_published": 2,
+      "areas_not_published": 2
+    },
+    {
+      "areas_expected": 25,
+      "missing_area_codes": [],
+      "date": "2026-10-30",
+      "fetched_at": "2026-11-06 20:00",
+      "value_status": "final",
+      "areas_missing": 0,
+      "eu27_load_forecast_mwh": 7008085.0,
+      "retrieved_retrospectively": false,
+      "areas_not_published": 2
+    },
+    {
+      "areas_expected": 25,
+      "missing_area_codes": [],
+      "date": "2026-10-31",
+      "fetched_at": "2026-11-06 20:00",
+      "value_status": "final",
+      "areas_missing": 0,
+      "eu27_load_forecast_mwh": 6296671.0,
+      "retrieved_retrospectively": false,
+      "areas_not_published": 2
+    },
+    {
+      "areas_expected": 25,
+      "missing_area_codes": [],
+      "date": "2026-11-01",
+      "fetched_at": "2026-11-08 21:23",
+      "value_status": "final",
+      "areas_missing": 0,
+      "eu27_load_forecast_mwh": 6062203.0,
+      "retrieved_retrospectively": false,
+      "areas_not_published": 2
+    },
+    {
+      "areas_expected": 25,
+      "missing_area_codes": [],
+      "date": "2026-11-02",
+      "fetched_at": "2026-11-09 20:00",
+      "value_status": "final",
+      "areas_missing": 0,
+      "eu27_load_forecast_mwh": 7054262.0,
+      "retrieved_retrospectively": false,
+      "areas_not_published": 2
+    },
+    {
+      "areas_expected": 25,
+      "missing_area_codes": [],
+      "date": "2026-11-03",
+      "fetched_at": "2026-11-10 20:00",
+      "value_status": "final",
+      "areas_missing": 0,
+      "eu27_load_forecast_mwh": 7311448.0,
+      "retrieved_retrospectively": false,
+      "areas_not_published": 2
+    },
+    {
+      "areas_expected": 25,
+      "missing_area_codes": [],
+      "date": "2026-11-04",
+      "fetched_at": "2026-11-11 20:00",
+      "value_status": "final",
+      "areas_missing": 0,
+      "eu27_load_forecast_mwh": 7415552.0,
+      "retrieved_retrospectively": false,
+      "areas_not_published": 2
+    },
+    {
+      "areas_expected": 25,
       "missing_area_codes": [
         "10YBE----------2"
       ],
-      "value_status": "provisional",
       "date": "2026-11-05",
-      "fetched_at": "2026-11-12 20:00"
+      "fetched_at": "2026-11-12 20:00",
+      "value_status": "provisional",
+      "areas_missing": 1,
+      "eu27_load_forecast_mwh": 7243869.0,
+      "retrieved_retrospectively": false,
+      "areas_not_published": 2
     },
     {
-      "eu27_load_forecast_mwh": 7472578.0,
-      "areas_missing": 0,
       "areas_expected": 25,
-      "retrieved_retrospectively": false,
-      "areas_not_published": 2,
       "missing_area_codes": [],
-      "value_status": "final",
       "date": "2026-11-06",
-      "fetched_at": "2026-11-13 20:00"
+      "fetched_at": "2026-11-13 20:00",
+      "value_status": "final",
+      "areas_missing": 0,
+      "eu27_load_forecast_mwh": 7472578.0,
+      "retrieved_retrospectively": false,
+      "areas_not_published": 2
     },
     {
-      "eu27_load_forecast_mwh": 6622958.0,
-      "areas_missing": 2,
       "areas_expected": 25,
-      "retrieved_retrospectively": false,
-      "areas_not_published": 2,
       "missing_area_codes": [
         "10YLV-1001A00074",
         "10YSK-SEPS-----K"
       ],
-      "value_status": "provisional",
       "date": "2026-11-07",
-      "fetched_at": "2026-11-14 20:00"
+      "fetched_at": "2026-11-14 20:00",
+      "value_status": "provisional",
+      "areas_missing": 2,
+      "eu27_load_forecast_mwh": 6622958.0,
+      "retrieved_retrospectively": false,
+      "areas_not_published": 2
     },
     {
-      "eu27_load_forecast_mwh": 6426752.0,
-      "areas_missing": 0,
       "areas_expected": 25,
-      "retrieved_retrospectively": false,
-      "areas_not_published": 2,
       "missing_area_codes": [],
-      "value_status": "final",
       "date": "2026-11-08",
-      "fetched_at": "2026-11-15 20:00"
+      "fetched_at": "2026-11-15 20:00",
+      "value_status": "final",
+      "areas_missing": 0,
+      "eu27_load_forecast_mwh": 6426752.0,
+      "retrieved_retrospectively": false,
+      "areas_not_published": 2
     },
     {
-      "eu27_load_forecast_mwh": 7172519.0,
-      "areas_missing": 1,
       "areas_expected": 25,
-      "retrieved_retrospectively": false,
-      "areas_not_published": 2,
       "missing_area_codes": [
         "10YBE----------2"
       ],
-      "value_status": "provisional",
       "date": "2026-11-09",
-      "fetched_at": "2026-11-16 20:00"
+      "fetched_at": "2026-11-16 20:00",
+      "value_status": "provisional",
+      "areas_missing": 1,
+      "eu27_load_forecast_mwh": 7172519.0,
+      "retrieved_retrospectively": false,
+      "areas_not_published": 2
     },
     {
-      "eu27_load_forecast_mwh": 7522116.0,
-      "areas_missing": 0,
       "areas_expected": 25,
-      "retrieved_retrospectively": false,
-      "areas_not_published": 2,
       "missing_area_codes": [],
-      "value_status": "final",
       "date": "2026-11-10",
-      "fetched_at": "2026-11-17 20:00"
+      "fetched_at": "2026-11-17 20:00",
+      "value_status": "final",
+      "areas_missing": 0,
+      "eu27_load_forecast_mwh": 7522116.0,
+      "retrieved_retrospectively": false,
+      "areas_not_published": 2
     },
     {
-      "eu27_load_forecast_mwh": 7191883.0,
-      "areas_missing": 0,
       "areas_expected": 25,
-      "retrieved_retrospectively": false,
-      "areas_not_published": 2,
       "missing_area_codes": [],
-      "value_status": "final",
       "date": "2026-11-11",
-      "fetched_at": "2026-11-18 20:00"
+      "fetched_at": "2026-11-18 20:00",
+      "value_status": "final",
+      "areas_missing": 0,
+      "eu27_load_forecast_mwh": 7191883.0,
+      "retrieved_retrospectively": false,
+      "areas_not_published": 2
     },
     {
-      "eu27_load_forecast_mwh": 7399648.0,
-      "areas_missing": 0,
       "areas_expected": 25,
-      "retrieved_retrospectively": false,
-      "areas_not_published": 2,
       "missing_area_codes": [],
-      "value_status": "final",
       "date": "2026-11-12",
-      "fetched_at": "2026-11-19 20:00"
+      "fetched_at": "2026-11-19 20:00",
+      "value_status": "final",
+      "areas_missing": 0,
+      "eu27_load_forecast_mwh": 7399648.0,
+      "retrieved_retrospectively": false,
+      "areas_not_published": 2
     },
     {
-      "eu27_load_forecast_mwh": 7561391.0,
-      "areas_missing": 0,
       "areas_expected": 25,
-      "retrieved_retrospectively": false,
-      "areas_not_published": 2,
       "missing_area_codes": [],
-      "value_status": "final",
       "date": "2026-11-13",
-      "fetched_at": "2026-11-20 20:00"
+      "fetched_at": "2026-11-20 20:00",
+      "value_status": "final",
+      "areas_missing": 0,
+      "eu27_load_forecast_mwh": 7561391.0,
+      "retrieved_retrospectively": false,
+      "areas_not_published": 2
     },
     {
-      "eu27_load_forecast_mwh": 6810192.0,
-      "areas_missing": 0,
       "areas_expected": 25,
-      "retrieved_retrospectively": false,
-      "areas_not_published": 2,
       "missing_area_codes": [],
-      "value_status": "final",
       "date": "2026-11-14",
-      "fetched_at": "2026-11-21 20:00"
-    },
-    {
-      "eu27_load_forecast_mwh": 6548516.0,
-      "areas_missing": 0,
-      "areas_expected": 25,
-      "retrieved_retrospectively": false,
-      "areas_not_published": 2,
-      "missing_area_codes": [],
+      "fetched_at": "2026-11-21 20:00",
       "value_status": "final",
-      "date": "2026-11-15",
-      "fetched_at": "2026-11-22 20:00"
+      "areas_missing": 0,
+      "eu27_load_forecast_mwh": 6810192.0,
+      "retrieved_retrospectively": false,
+      "areas_not_published": 2
     },
     {
-      "eu27_load_forecast_mwh": 7117159.0,
-      "areas_missing": 2,
       "areas_expected": 25,
+      "missing_area_codes": [],
+      "date": "2026-11-15",
+      "fetched_at": "2026-11-22 20:00",
+      "value_status": "final",
+      "areas_missing": 0,
+      "eu27_load_forecast_mwh": 6548516.0,
       "retrieved_retrospectively": false,
-      "areas_not_published": 2,
+      "areas_not_published": 2
+    },
+    {
+      "areas_expected": 25,
       "missing_area_codes": [
         "10YBE----------2",
         "10YCA-BULGARIA-R"
       ],
-      "value_status": "provisional",
       "date": "2026-11-16",
-      "fetched_at": "2026-11-23 20:00"
+      "fetched_at": "2026-11-23 20:00",
+      "value_status": "provisional",
+      "areas_missing": 2,
+      "eu27_load_forecast_mwh": 7117159.0,
+      "retrieved_retrospectively": false,
+      "areas_not_published": 2
     },
     {
-      "eu27_load_forecast_mwh": 7564092.0,
-      "areas_missing": 0,
       "areas_expected": 25,
-      "retrieved_retrospectively": false,
-      "areas_not_published": 2,
       "missing_area_codes": [],
-      "value_status": "final",
       "date": "2026-11-17",
-      "fetched_at": "2026-11-24 20:00"
-    },
-    {
-      "eu27_load_forecast_mwh": 7537202.0,
-      "areas_missing": 0,
-      "areas_expected": 25,
-      "retrieved_retrospectively": false,
-      "areas_not_published": 2,
-      "missing_area_codes": [],
+      "fetched_at": "2026-11-24 20:00",
       "value_status": "final",
-      "date": "2026-11-18",
-      "fetched_at": "2026-11-25 20:00"
+      "areas_missing": 0,
+      "eu27_load_forecast_mwh": 7564092.0,
+      "retrieved_retrospectively": false,
+      "areas_not_published": 2
     },
     {
-      "eu27_load_forecast_mwh": 7366270.0,
-      "areas_missing": 1,
       "areas_expected": 25,
+      "missing_area_codes": [],
+      "date": "2026-11-18",
+      "fetched_at": "2026-11-25 20:00",
+      "value_status": "final",
+      "areas_missing": 0,
+      "eu27_load_forecast_mwh": 7537202.0,
       "retrieved_retrospectively": false,
-      "areas_not_published": 2,
+      "areas_not_published": 2
+    },
+    {
+      "areas_expected": 25,
       "missing_area_codes": [
         "10YBE----------2"
       ],
-      "value_status": "provisional",
       "date": "2026-11-19",
-      "fetched_at": "2026-11-26 20:00"
+      "fetched_at": "2026-11-26 20:00",
+      "value_status": "provisional",
+      "areas_missing": 1,
+      "eu27_load_forecast_mwh": 7366270.0,
+      "retrieved_retrospectively": false,
+      "areas_not_published": 2
     },
     {
-      "eu27_load_forecast_mwh": 7177200.0,
-      "areas_missing": 3,
       "areas_expected": 25,
-      "retrieved_retrospectively": false,
-      "areas_not_published": 2,
       "missing_area_codes": [
         "10YBE----------2",
         "10YCA-BULGARIA-R",
         "10YLV-1001A00074"
       ],
-      "value_status": "provisional",
       "date": "2026-11-20",
-      "fetched_at": "2026-11-27 20:00"
+      "fetched_at": "2026-11-27 20:00",
+      "value_status": "provisional",
+      "areas_missing": 3,
+      "eu27_load_forecast_mwh": 7177200.0,
+      "retrieved_retrospectively": false,
+      "areas_not_published": 2
     },
     {
-      "eu27_load_forecast_mwh": 5443583.0,
-      "areas_missing": 3,
       "areas_expected": 25,
-      "retrieved_retrospectively": false,
-      "areas_not_published": 2,
       "missing_area_codes": [
         "10YCY-1001A0003J",
         "10Y1001A1001A83F",
         "10YGR-HTSO-----Y"
       ],
-      "value_status": "provisional",
       "date": "2026-11-21",
-      "fetched_at": "2026-11-28 22:41"
+      "fetched_at": "2026-11-28 22:41",
+      "value_status": "provisional",
+      "areas_missing": 3,
+      "eu27_load_forecast_mwh": 5443583.0,
+      "retrieved_retrospectively": false,
+      "areas_not_published": 2
     },
     {
-      "eu27_load_forecast_mwh": 6632077.0,
-      "areas_missing": 0,
       "areas_expected": 25,
-      "retrieved_retrospectively": false,
-      "areas_not_published": 2,
       "missing_area_codes": [],
-      "value_status": "final",
       "date": "2026-11-22",
-      "fetched_at": "2026-11-29 20:00"
+      "fetched_at": "2026-11-29 20:00",
+      "value_status": "final",
+      "areas_missing": 0,
+      "eu27_load_forecast_mwh": 6632077.0,
+      "retrieved_retrospectively": false,
+      "areas_not_published": 2
     },
     {
-      "eu27_load_forecast_mwh": 5780731.0,
-      "areas_missing": 4,
       "areas_expected": 25,
-      "retrieved_retrospectively": false,
-      "areas_not_published": 2,
       "missing_area_codes": [
         "10YBE----------2",
         "10YCZ-CEPS-----N",
         "10Y1001A1001A39I",
         "10Y1001A1001A83F"
       ],
-      "value_status": "provisional",
       "date": "2026-11-23",
-      "fetched_at": "2026-11-30 20:00"
+      "fetched_at": "2026-11-30 20:00",
+      "value_status": "provisional",
+      "areas_missing": 4,
+      "eu27_load_forecast_mwh": 5780731.0,
+      "retrieved_retrospectively": false,
+      "areas_not_published": 2
     },
     {
-      "eu27_load_forecast_mwh": 8011023.0,
-      "areas_missing": 0,
       "areas_expected": 25,
-      "retrieved_retrospectively": false,
-      "areas_not_published": 2,
       "missing_area_codes": [],
-      "value_status": "final",
       "date": "2026-11-24",
-      "fetched_at": "2026-12-01 20:00"
-    },
-    {
-      "eu27_load_forecast_mwh": 8106708.0,
-      "areas_missing": 0,
-      "areas_expected": 25,
-      "retrieved_retrospectively": false,
-      "areas_not_published": 2,
-      "missing_area_codes": [],
+      "fetched_at": "2026-12-01 20:00",
       "value_status": "final",
-      "date": "2026-11-25",
-      "fetched_at": "2026-12-02 20:00"
+      "areas_missing": 0,
+      "eu27_load_forecast_mwh": 8011023.0,
+      "retrieved_retrospectively": false,
+      "areas_not_published": 2
     },
     {
-      "eu27_load_forecast_mwh": 8160335.0,
-      "areas_missing": 1,
       "areas_expected": 25,
+      "missing_area_codes": [],
+      "date": "2026-11-25",
+      "fetched_at": "2026-12-02 20:00",
+      "value_status": "final",
+      "areas_missing": 0,
+      "eu27_load_forecast_mwh": 8106708.0,
       "retrieved_retrospectively": false,
-      "areas_not_published": 2,
+      "areas_not_published": 2
+    },
+    {
+      "areas_expected": 25,
       "missing_area_codes": [
         "10YHR-HEP------M"
       ],
-      "value_status": "provisional",
       "date": "2026-11-26",
-      "fetched_at": "2026-12-03 20:00"
+      "fetched_at": "2026-12-03 20:00",
+      "value_status": "provisional",
+      "areas_missing": 1,
+      "eu27_load_forecast_mwh": 8160335.0,
+      "retrieved_retrospectively": false,
+      "areas_not_published": 2
     },
     {
-      "eu27_load_forecast_mwh": 7937351.0,
-      "areas_missing": 1,
       "areas_expected": 25,
-      "retrieved_retrospectively": false,
-      "areas_not_published": 2,
       "missing_area_codes": [
         "10YBE----------2"
       ],
-      "value_status": "provisional",
       "date": "2026-11-27",
-      "fetched_at": "2026-12-04 20:00"
+      "fetched_at": "2026-12-04 20:00",
+      "value_status": "provisional",
+      "areas_missing": 1,
+      "eu27_load_forecast_mwh": 7937351.0,
+      "retrieved_retrospectively": false,
+      "areas_not_published": 2
     },
     {
-      "eu27_load_forecast_mwh": 7388838.0,
-      "areas_missing": 0,
       "areas_expected": 25,
-      "retrieved_retrospectively": false,
-      "areas_not_published": 2,
       "missing_area_codes": [],
-      "value_status": "final",
       "date": "2026-11-28",
-      "fetched_at": "2026-12-05 20:00"
+      "fetched_at": "2026-12-05 20:00",
+      "value_status": "final",
+      "areas_missing": 0,
+      "eu27_load_forecast_mwh": 7388838.0,
+      "retrieved_retrospectively": false,
+      "areas_not_published": 2
     },
     {
-      "eu27_load_forecast_mwh": 6909280.0,
-      "areas_missing": 1,
       "areas_expected": 25,
-      "retrieved_retrospectively": false,
-      "areas_not_published": 2,
       "missing_area_codes": [
         "10YBE----------2"
       ],
-      "value_status": "provisional",
       "date": "2026-11-29",
-      "fetched_at": "2026-12-06 20:00"
-    },
-    {
-      "eu27_load_forecast_mwh": 8100647.0,
-      "areas_missing": 0,
-      "areas_expected": 25,
-      "retrieved_retrospectively": false,
-      "areas_not_published": 2,
-      "missing_area_codes": [],
-      "value_status": "final",
-      "date": "2026-11-30",
-      "fetched_at": "2026-12-07 20:00"
-    },
-    {
-      "eu27_load_forecast_mwh": 8261876.0,
-      "areas_missing": 0,
-      "areas_expected": 25,
-      "retrieved_retrospectively": false,
-      "areas_not_published": 2,
-      "missing_area_codes": [],
-      "value_status": "final",
-      "date": "2026-12-01",
-      "fetched_at": "2026-12-08 20:00"
-    },
-    {
-      "eu27_load_forecast_mwh": 8247659.0,
-      "areas_missing": 0,
-      "areas_expected": 25,
-      "retrieved_retrospectively": false,
-      "areas_not_published": 2,
-      "missing_area_codes": [],
-      "value_status": "final",
-      "date": "2026-12-02",
-      "fetched_at": "2026-12-08 20:00"
-    },
-    {
-      "eu27_load_forecast_mwh": 8061824.0,
+      "fetched_at": "2026-12-06 20:00",
+      "value_status": "provisional",
       "areas_missing": 1,
-      "areas_expected": 25,
+      "eu27_load_forecast_mwh": 6909280.0,
       "retrieved_retrospectively": false,
-      "areas_not_published": 2,
+      "areas_not_published": 2
+    },
+    {
+      "areas_expected": 25,
+      "missing_area_codes": [],
+      "date": "2026-11-30",
+      "fetched_at": "2026-12-07 20:00",
+      "value_status": "final",
+      "areas_missing": 0,
+      "eu27_load_forecast_mwh": 8100647.0,
+      "retrieved_retrospectively": false,
+      "areas_not_published": 2
+    },
+    {
+      "areas_expected": 25,
+      "missing_area_codes": [],
+      "date": "2026-12-01",
+      "fetched_at": "2026-12-08 20:00",
+      "value_status": "final",
+      "areas_missing": 0,
+      "eu27_load_forecast_mwh": 8261876.0,
+      "retrieved_retrospectively": false,
+      "areas_not_published": 2
+    },
+    {
+      "areas_expected": 25,
+      "missing_area_codes": [],
+      "date": "2026-12-02",
+      "fetched_at": "2026-12-08 20:00",
+      "value_status": "final",
+      "areas_missing": 0,
+      "eu27_load_forecast_mwh": 8247659.0,
+      "retrieved_retrospectively": false,
+      "areas_not_published": 2
+    },
+    {
+      "areas_expected": 25,
       "missing_area_codes": [
         "10YBE----------2"
       ],
-      "value_status": "provisional",
       "date": "2026-12-03",
-      "fetched_at": "2026-12-10 20:00"
+      "fetched_at": "2026-12-10 20:00",
+      "value_status": "provisional",
+      "areas_missing": 1,
+      "eu27_load_forecast_mwh": 8061824.0,
+      "retrieved_retrospectively": false,
+      "areas_not_published": 2
     },
     {
-      "eu27_load_forecast_mwh": 8242047.0,
-      "areas_missing": 1,
       "areas_expected": 25,
-      "retrieved_retrospectively": false,
-      "areas_not_published": 2,
       "missing_area_codes": [
         "10YLU-CEGEDEL-NQ"
       ],
-      "value_status": "provisional",
       "date": "2026-12-04",
-      "fetched_at": "2026-12-11 20:00"
+      "fetched_at": "2026-12-11 20:00",
+      "value_status": "provisional",
+      "areas_missing": 1,
+      "eu27_load_forecast_mwh": 8242047.0,
+      "retrieved_retrospectively": false,
+      "areas_not_published": 2
     },
     {
-      "eu27_load_forecast_mwh": 6926944.0,
-      "areas_missing": 4,
       "areas_expected": 25,
-      "retrieved_retrospectively": false,
-      "areas_not_published": 2,
       "missing_area_codes": [
         "10YBE----------2",
         "10Y1001A1001A65H",
         "10YLV-1001A00074",
         "10YPT-REN------W"
       ],
-      "value_status": "provisional",
       "date": "2026-12-05",
-      "fetched_at": "2026-12-12 20:00"
+      "fetched_at": "2026-12-12 20:00",
+      "value_status": "provisional",
+      "areas_missing": 4,
+      "eu27_load_forecast_mwh": 6926944.0,
+      "retrieved_retrospectively": false,
+      "areas_not_published": 2
     },
     {
-      "eu27_load_forecast_mwh": 7127951.0,
-      "areas_missing": 1,
       "areas_expected": 25,
-      "retrieved_retrospectively": false,
-      "areas_not_published": 2,
       "missing_area_codes": [
         "10YCA-BULGARIA-R"
       ],
-      "value_status": "provisional",
       "date": "2026-12-06",
-      "fetched_at": "2026-12-13 20:00"
+      "fetched_at": "2026-12-13 20:00",
+      "value_status": "provisional",
+      "areas_missing": 1,
+      "eu27_load_forecast_mwh": 7127951.0,
+      "retrieved_retrospectively": false,
+      "areas_not_published": 2
     },
     {
-      "eu27_load_forecast_mwh": 7242245.0,
-      "areas_missing": 4,
       "areas_expected": 25,
-      "retrieved_retrospectively": false,
-      "areas_not_published": 2,
       "missing_area_codes": [
         "10YBE----------2",
         "10YCA-BULGARIA-R",
         "10YCY-1001A0003J",
         "10YPL-AREA-----S"
       ],
-      "value_status": "provisional",
       "date": "2026-12-07",
-      "fetched_at": "2026-12-14 20:00"
+      "fetched_at": "2026-12-14 20:00",
+      "value_status": "provisional",
+      "areas_missing": 4,
+      "eu27_load_forecast_mwh": 7242245.0,
+      "retrieved_retrospectively": false,
+      "areas_not_published": 2
     },
     {
-      "eu27_load_forecast_mwh": 8060499.0,
-      "areas_missing": 1,
       "areas_expected": 25,
-      "retrieved_retrospectively": false,
-      "areas_not_published": 2,
       "missing_area_codes": [
         "10YAT-APG------L"
       ],
-      "value_status": "provisional",
       "date": "2026-12-08",
-      "fetched_at": "2026-12-15 20:00"
+      "fetched_at": "2026-12-15 20:00",
+      "value_status": "provisional",
+      "areas_missing": 1,
+      "eu27_load_forecast_mwh": 8060499.0,
+      "retrieved_retrospectively": false,
+      "areas_not_published": 2
     },
     {
-      "eu27_load_forecast_mwh": 6872645.0,
-      "areas_missing": 1,
       "areas_expected": 25,
-      "retrieved_retrospectively": false,
-      "areas_not_published": 2,
       "missing_area_codes": [
         "10YFR-RTE------C"
       ],
-      "value_status": "provisional",
       "date": "2026-12-09",
-      "fetched_at": "2026-12-16 20:00"
+      "fetched_at": "2026-12-16 20:00",
+      "value_status": "provisional",
+      "areas_missing": 1,
+      "eu27_load_forecast_mwh": 6872645.0,
+      "retrieved_retrospectively": false,
+      "areas_not_published": 2
     },
     {
-      "eu27_load_forecast_mwh": 7536470.0,
-      "areas_missing": 3,
       "areas_expected": 25,
-      "retrieved_retrospectively": false,
-      "areas_not_published": 2,
       "missing_area_codes": [
         "10YBE----------2",
         "10YCA-BULGARIA-R",
         "10YPL-AREA-----S"
       ],
-      "value_status": "provisional",
       "date": "2026-12-10",
-      "fetched_at": "2026-12-17 20:00"
+      "fetched_at": "2026-12-17 20:00",
+      "value_status": "provisional",
+      "areas_missing": 3,
+      "eu27_load_forecast_mwh": 7536470.0,
+      "retrieved_retrospectively": false,
+      "areas_not_published": 2
     },
     {
-      "eu27_load_forecast_mwh": 7372615.0,
-      "areas_missing": 3,
       "areas_expected": 25,
-      "retrieved_retrospectively": false,
-      "areas_not_published": 2,
-      "missing_area_codes": [
-        "10YBE----------2",
-        "10YCA-BULGARIA-R",
-        "10YPL-AREA-----S"
-      ],
-      "value_status": "provisional",
+      "missing_area_codes": [],
       "date": "2026-12-11",
-      "fetched_at": "2026-12-17 20:00"
+      "fetched_at": "2026-12-18 20:00",
+      "value_status": "final",
+      "areas_missing": 0,
+      "eu27_load_forecast_mwh": 8348717.0,
+      "retrieved_retrospectively": false,
+      "areas_not_published": 2
     },
     {
-      "eu27_load_forecast_mwh": 6692180.0,
-      "areas_missing": 3,
       "areas_expected": 25,
-      "retrieved_retrospectively": false,
-      "areas_not_published": 2,
-      "missing_area_codes": [
-        "10YBE----------2",
-        "10YCA-BULGARIA-R",
-        "10YPL-AREA-----S"
-      ],
-      "value_status": "provisional",
+      "missing_area_codes": [],
       "date": "2026-12-12",
-      "fetched_at": "2026-12-17 20:00"
+      "fetched_at": "2026-12-18 20:00",
+      "value_status": "final",
+      "areas_missing": 0,
+      "eu27_load_forecast_mwh": 7579153.0,
+      "retrieved_retrospectively": false,
+      "areas_not_published": 2
     },
     {
-      "eu27_load_forecast_mwh": 6517662.0,
-      "areas_missing": 3,
       "areas_expected": 25,
-      "retrieved_retrospectively": false,
-      "areas_not_published": 2,
-      "missing_area_codes": [
-        "10YBE----------2",
-        "10YCA-BULGARIA-R",
-        "10YPL-AREA-----S"
-      ],
-      "value_status": "provisional",
+      "missing_area_codes": [],
       "date": "2026-12-13",
-      "fetched_at": "2026-12-17 20:00"
+      "fetched_at": "2026-12-18 20:00",
+      "value_status": "final",
+      "areas_missing": 0,
+      "eu27_load_forecast_mwh": 7368148.0,
+      "retrieved_retrospectively": false,
+      "areas_not_published": 2
     },
     {
-      "eu27_load_forecast_mwh": 7305879.0,
-      "areas_missing": 3,
       "areas_expected": 25,
-      "retrieved_retrospectively": false,
-      "areas_not_published": 2,
-      "missing_area_codes": [
-        "10YBE----------2",
-        "10YCA-BULGARIA-R",
-        "10YPL-AREA-----S"
-      ],
-      "value_status": "provisional",
+      "missing_area_codes": [],
       "date": "2026-12-14",
-      "fetched_at": "2026-12-17 20:00"
+      "fetched_at": "2026-12-18 20:00",
+      "value_status": "final",
+      "areas_missing": 0,
+      "eu27_load_forecast_mwh": 8276161.0,
+      "retrieved_retrospectively": false,
+      "areas_not_published": 2
     },
     {
-      "eu27_load_forecast_mwh": 7329387.0,
-      "areas_missing": 3,
       "areas_expected": 25,
-      "retrieved_retrospectively": false,
-      "areas_not_published": 2,
-      "missing_area_codes": [
-        "10YBE----------2",
-        "10YCA-BULGARIA-R",
-        "10YPL-AREA-----S"
-      ],
-      "value_status": "provisional",
+      "missing_area_codes": [],
       "date": "2026-12-15",
-      "fetched_at": "2026-12-17 20:00"
+      "fetched_at": "2026-12-18 20:00",
+      "value_status": "final",
+      "areas_missing": 0,
+      "eu27_load_forecast_mwh": 8311708.0,
+      "retrieved_retrospectively": false,
+      "areas_not_published": 2
     },
     {
-      "eu27_load_forecast_mwh": 7256263.0,
-      "areas_missing": 3,
       "areas_expected": 25,
-      "retrieved_retrospectively": false,
-      "areas_not_published": 2,
-      "missing_area_codes": [
-        "10YBE----------2",
-        "10YCA-BULGARIA-R",
-        "10YPL-AREA-----S"
-      ],
-      "value_status": "provisional",
+      "missing_area_codes": [],
       "date": "2026-12-16",
-      "fetched_at": "2026-12-17 20:00"
+      "fetched_at": "2026-12-18 20:00",
+      "value_status": "final",
+      "areas_missing": 0,
+      "eu27_load_forecast_mwh": 8213170.0,
+      "retrieved_retrospectively": false,
+      "areas_not_published": 2
     },
     {
-      "eu27_load_forecast_mwh": 7115995.0,
-      "areas_missing": 4,
       "areas_expected": 25,
-      "retrieved_retrospectively": false,
-      "areas_not_published": 2,
       "missing_area_codes": [
-        "10YBE----------2",
-        "10YCA-BULGARIA-R",
-        "10YPL-AREA-----S",
         "10YSI-ELES-----O"
       ],
-      "value_status": "provisional",
       "date": "2026-12-17",
-      "fetched_at": "2026-12-17 20:00"
-    }
-  ],
-  "data_status": "live",
-  "value_status_note": "value_status=final means fetched on a CET/CEST date later than the observation day with no published area missing; provisional otherwise (may still be revised or completed on a later refetch). retrieved_retrospectively=true marks backfilled history retrieved after the series went live, kept apart from day-by-day observation. Source series are curve type A03 (variable-length blocks; omitted points repeat the previous value) and are expanded before summing.",
-  "scope_note": "EU27 aggregate = simple sum of the day-ahead total load forecast over one area per member state (27 areas listed in areas_definition; CET/CEST calendar day; MWh = MW x resolution). First retrieval 2026-09-12: 25 areas publish this item; Ireland (10YIE-1001A00010) and Malta (10Y1001A1001A93C) answer \"no matching data\" and are listed with available=false, counted on every point as areas_not_published and never substituted (no estimate, no alternative area). Non-member areas (including the United Kingdom, Norway, Switzerland, the Western Balkans) are excluded. A day with any published area missing is never final: value_status stays provisional and areas_missing / missing_area_codes record the gap.",
-  "status": "observing",
-  "series_kind": "forecast",
-  "breakdown": {
-    "note": "Per-area daily series are split by year into the files listed in files (machine-readable only; page shows the EU27 aggregate). Empty until the source is connected.",
-    "files": {
-      "2026": "/eu/api/power_eu_breakdown_2026.json"
-    }
-  },
-  "sources": [
+      "fetched_at": "2026-12-18 20:00",
+      "value_status": "provisional",
+      "areas_missing": 1,
+      "eu27_load_forecast_mwh": 8064668.0,
+      "retrieved_retrospectively": false,
+      "areas_not_published": 2
+    },
     {
-      "license": "ENTSO-E Transparency Platform — List of Data available for free re-use (2023-10-18), item 1 'Day-ahead Total Load Forecast (6.1.B)': CC BY 4.0 (attribution to the ENTSO-E Transparency Platform as source of publication). Terms and Conditions approved 2023-03-29, applicable from 2023-11-01.",
-      "url": "https://transparency.entsoe.eu/",
-      "name": "ENTSO-E Transparency Platform (data published by the European TSOs under Regulation (EU) No 543/2013)"
+      "areas_expected": 25,
+      "missing_area_codes": [],
+      "date": "2026-12-18",
+      "fetched_at": "2026-12-18 20:00",
+      "value_status": "provisional",
+      "areas_missing": 0,
+      "eu27_load_forecast_mwh": 7974374.0,
+      "retrieved_retrospectively": false,
+      "areas_not_published": 2
     }
   ],
   "cannot_say": [
@@ -919,215 +1097,34 @@
     "Whether the EU grid is tight or has spare capacity (a load forecast is not a reserve margin; no criterion is frozen).",
     "Conditions in the United Kingdom, Norway, Switzerland or the Western Balkans (non-member areas are excluded), or what any single member state's grid did (the member-state breakdown is machine-readable only)."
   ],
-  "region": "eu",
-  "series_kind_note": "This series is the DAY-AHEAD TOTAL LOAD FORECAST published by the TSOs (ENTSO-E article 6.1.b), not measured actual load. Actual total load (6.1.a) is not published on this site until ENTSO-E confirms its re-use terms in writing.",
-  "areas_definition": [
-    {
-      "area": "10YAT-APG------L",
-      "member_state": "AT",
-      "available": true,
-      "verified": true,
-      "note": null
-    },
-    {
-      "area": "10YBE----------2",
-      "member_state": "BE",
-      "available": true,
-      "verified": true,
-      "note": null
-    },
-    {
-      "area": "10YCA-BULGARIA-R",
-      "member_state": "BG",
-      "available": true,
-      "verified": true,
-      "note": null
-    },
-    {
-      "area": "10YHR-HEP------M",
-      "member_state": "HR",
-      "available": true,
-      "verified": true,
-      "note": null
-    },
-    {
-      "area": "10YCY-1001A0003J",
-      "member_state": "CY",
-      "available": true,
-      "verified": true,
-      "note": null
-    },
-    {
-      "area": "10YCZ-CEPS-----N",
-      "member_state": "CZ",
-      "available": true,
-      "verified": true,
-      "note": null
-    },
-    {
-      "area": "10Y1001A1001A65H",
-      "member_state": "DK",
-      "available": true,
-      "verified": true,
-      "note": null
-    },
-    {
-      "area": "10Y1001A1001A39I",
-      "member_state": "EE",
-      "available": true,
-      "verified": true,
-      "note": null
-    },
-    {
-      "area": "10YFI-1--------U",
-      "member_state": "FI",
-      "available": true,
-      "verified": true,
-      "note": null
-    },
-    {
-      "area": "10YFR-RTE------C",
-      "member_state": "FR",
-      "available": true,
-      "verified": true,
-      "note": null
-    },
-    {
-      "area": "10Y1001A1001A83F",
-      "member_state": "DE",
-      "available": true,
-      "verified": true,
-      "note": null
-    },
-    {
-      "area": "10YGR-HTSO-----Y",
-      "member_state": "GR",
-      "available": true,
-      "verified": true,
-      "note": null
-    },
-    {
-      "area": "10YHU-MAVIR----U",
-      "member_state": "HU",
-      "available": true,
-      "verified": true,
-      "note": null
-    },
-    {
-      "area": "10YIE-1001A00010",
-      "member_state": "IE",
-      "available": false,
-      "verified": false,
-      "note": "2026-09-12 first retrieval: API answered 'No matching data found for Data item DAY_AHEAD_TOTAL_LOAD_FORECAST_R3 [6.1.B]' for the Ireland control area. The SEM area (10Y1001A1001A59C) includes Northern Ireland (UK) and is not used. Not substituted."
-    },
-    {
-      "area": "10YIT-GRTN-----B",
-      "member_state": "IT",
-      "available": true,
-      "verified": true,
-      "note": null
-    },
-    {
-      "area": "10YLV-1001A00074",
-      "member_state": "LV",
-      "available": true,
-      "verified": true,
-      "note": null
-    },
-    {
-      "area": "10YLT-1001A0008Q",
-      "member_state": "LT",
-      "available": true,
-      "verified": true,
-      "note": null
-    },
-    {
-      "area": "10YLU-CEGEDEL-NQ",
-      "member_state": "LU",
-      "available": true,
-      "verified": true,
-      "note": null
-    },
-    {
-      "area": "10Y1001A1001A93C",
-      "member_state": "MT",
-      "available": false,
-      "verified": false,
-      "note": "2026-09-12 first retrieval: API answered 'No matching data found for Data item DAY_AHEAD_TOTAL_LOAD_FORECAST_R3 [6.1.B]' for Malta. Not substituted."
-    },
-    {
-      "area": "10YNL----------L",
-      "member_state": "NL",
-      "available": true,
-      "verified": true,
-      "note": null
-    },
-    {
-      "area": "10YPL-AREA-----S",
-      "member_state": "PL",
-      "available": true,
-      "verified": true,
-      "note": null
-    },
-    {
-      "area": "10YPT-REN------W",
-      "member_state": "PT",
-      "available": true,
-      "verified": true,
-      "note": null
-    },
-    {
-      "area": "10YRO-TEL------P",
-      "member_state": "RO",
-      "available": true,
-      "verified": true,
-      "note": null
-    },
-    {
-      "area": "10YSK-SEPS-----K",
-      "member_state": "SK",
-      "available": true,
-      "verified": true,
-      "note": null
-    },
-    {
-      "area": "10YSI-ELES-----O",
-      "member_state": "SI",
-      "available": true,
-      "verified": true,
-      "note": null
-    },
-    {
-      "area": "10YES-REE------0",
-      "member_state": "ES",
-      "available": true,
-      "verified": true,
-      "note": null
-    },
-    {
-      "area": "10YSE-1--------K",
-      "member_state": "SE",
-      "available": true,
-      "verified": true,
-      "note": null
+  "breakdown": {
+    "note": "Per-area daily series are split by year into the files listed in files (machine-readable only; page shows the EU27 aggregate). Empty until the source is connected.",
+    "files": {
+      "2026": "/eu/api/power_eu_breakdown_2026.json"
     }
+  },
+  "can_say": [
+    "How much electricity the transmission system operators of the 27 member states forecast, one day ahead, for each CET/CEST day (sum of one area per member state, MWh), as published on the ENTSO-E Transparency Platform under CC BY 4.0.",
+    "Which days are final (all 27 areas present, fetched on a later day), which are provisional, and which were backfilled.",
+    "Which 27 areas make up the aggregate (areas_definition in the JSON)."
   ],
-  "status_note": "Observing only: figures are collected and published, but no good/bad criterion has been defined for this edition (criteria are frozen as versioned definitions before use; none exists for the EU edition as of 2026-09-03). Do not infer thresholds.",
-  "answer_line": "This chapter is observing (no good/bad criterion): observation started 2026-09-03, 1 series, latest confirmed 2026-12-17. Latest final value: EU27 day-ahead total load FORECAST 7,115,995 MWh (2026-12-17). (Source: ENTSO-E Transparency Platform (day-ahead total load forecast, article 6.1.B, CC BY 4.0) / updated 2026-12-17 20:08 JST)",
-  "answer_line_date": "2026-12-17",
+  "series_kind": "forecast",
+  "status": "observing",
+  "answer_line": "This chapter is observing (no good/bad criterion): observation started 2026-09-03, 1 series, latest confirmed 2026-12-18. Latest final value: EU27 day-ahead total load FORECAST 7,974,374 MWh (2026-12-18). (Source: ENTSO-E Transparency Platform (day-ahead total load forecast, article 6.1.B, CC BY 4.0) / updated 2026-12-18 20:07 JST)",
+  "answer_line_date": "2026-12-18",
   "answer_kind": "observing",
   "headline_answer": {
     "series": "eu27_load_forecast_mwh",
     "label": "EU27 day-ahead total load FORECAST",
-    "value": 7115995.0,
+    "value": 7974374.0,
     "unit": "MWh",
-    "date": "2026-12-17",
+    "date": "2026-12-18",
     "threshold": null
   },
   "faq": [
     {
       "q": "What is the latest EU27 day-ahead load forecast?",
-      "a": "For 2026-12-17 (CET/CEST calendar day) the day-ahead total load FORECAST summed over the 25 published member-state areas was 7,115,995 MWh (value status, retrieval time and any published area missing from the sum are recorded on that day's row in https://ai-lifeline.org/eu/api/power_eu.json; Ireland and Malta do not publish this item under their country-code area and are counted as areas_not_published, never substituted). A forecast, not measured load. Source: ENTSO-E Transparency Platform, article 6.1.B (CC BY 4.0)."
+      "a": "For 2026-12-18 (CET/CEST calendar day) the day-ahead total load FORECAST summed over the 25 published member-state areas was 7,974,374 MWh (value status, retrieval time and any published area missing from the sum are recorded on that day's row in https://ai-lifeline.org/eu/api/power_eu.json; Ireland and Malta do not publish this item under their country-code area and are counted as areas_not_published, never substituted). A forecast, not measured load. Source: ENTSO-E Transparency Platform, article 6.1.B (CC BY 4.0)."
     },
     {
       "q": "Is this actual electricity load?",
@@ -1135,7 +1132,7 @@
     },
     {
       "q": "What is the source and how often is it updated?",
-      "a": "ENTSO-E Transparency Platform, retrieved daily (CET/CEST day) since 2026-09-12; history from 2026-08-01 retrieved retrospectively and labeled retrieved_retrospectively; page skeleton published 2026-09-03. Last updated 2026-12-17 20:08 JST. Machine-readable: https://ai-lifeline.org/eu/api/power_eu.json"
+      "a": "ENTSO-E Transparency Platform, retrieved daily (CET/CEST day) since 2026-09-12; history from 2026-08-01 retrieved retrospectively and labeled retrieved_retrospectively; page skeleton published 2026-09-03. Last updated 2026-12-18 20:07 JST. Machine-readable: https://ai-lifeline.org/eu/api/power_eu.json"
     },
     {
       "q": "What can this data not tell you?",
@@ -1145,13 +1142,13 @@
   "citation": {
     "page": "https://ai-lifeline.org/eu/power/",
     "api": "https://ai-lifeline.org/eu/api/power_eu.json",
-    "last_confirmed": "2026-12-17",
-    "next_expected": "2026-12-18",
-    "generated": "2026-12-17 20:08",
+    "last_confirmed": "2026-12-18",
+    "next_expected": "2026-12-19",
+    "generated": "2026-12-18 20:07",
     "observation_start": "2026-09-03",
     "series_count": 1,
     "series_not_yet_measured": 0,
-    "title_short": "EU27 load forecast 7,115,995 MWh (final 12/17)",
+    "title_short": "EU27 load forecast 7,974,374 MWh (final 12/18)",
     "generated_by": "citation layer (post-processing after each daily batch)",
     "ledger_version": "v1.1-2026-09-06",
     "keys_written": [
