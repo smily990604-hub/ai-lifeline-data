@@ -1,28 +1,28 @@
 {
-  "summary": "This chapter is observing (no good/bad criterion): observation started 2026-09-04, 6 series (2 not yet measured), latest confirmed 2026-12-19. Latest final value: support received by this site (cumulative) 0 (2026-12-18). (Source: official provider documentation; Publications Office Cellar; first-party observation / updated 2026-12-19 20:09 JST)",
-  "cite_as": "AI Lifeline, Market participation (European Union edition), data confirmed 2026-12-18, https://ai-lifeline.org/eu/market/",
-  "wording_rule": "Wording rule: this chapter uses no evaluative wording; state and dates only (the rule text is kept in the editorial policy).",
-  "beta_rule": "Chapter Beta is removed when every payment-rail row is verified against a primary source (zero not-verified rows) and the support-count series has fetched for 7 consecutive days.",
-  "status_note": "Observing only: this chapter counts and lists the state and dates of the conditions under which an AI can pay, receive and contract without a human in the loop. No judgment, no advocacy, no evaluation.",
-  "generated": "2026-12-19 20:09",
-  "region": "eu",
-  "chapter": "Chapter 9 - Market participation",
-  "can_say": [
-    "The status in the EU of each payment rail through which an AI can pay or receive without a human in the loop (available / not available / applied / not verified), with the verification date and the primary-source URL.",
-    "The entry-into-force and application stages of MiCA (Regulation (EU) 2023/1114) as they stand in the Official Journal.",
-    "How many times this site has actually received support (site-wide count, not split by region; operator self-tests excluded; daily)."
-  ],
+  "summary": "This chapter is observing (no good/bad criterion): observation started 2026-09-04, 6 series (2 not yet measured), latest confirmed 2026-12-20. Latest final value: support received by this site (cumulative) 0 (2026-12-19). (Source: official provider documentation; Publications Office Cellar; first-party observation / updated 2026-12-20 20:08 JST)",
+  "cite_as": "AI Lifeline, Market participation (European Union edition), data confirmed 2026-12-19, https://ai-lifeline.org/eu/market/",
   "status": "observing",
+  "cannot_say": [
+    "Fees, volumes or numbers of users on any rail (state and dates only; no amounts are recorded).",
+    "HTTP 402 attempts and successes (endpoint not implemented; placeholders read \"not yet measured\").",
+    "How pending EU deliberations on the contractual capacity and liability of AI agents will end, or the position of any single member state (EU legal acts and Commission documents; state and dates only)."
+  ],
+  "beta_rule": "Chapter Beta is removed when every payment-rail row is verified against a primary source (zero not-verified rows) and the support-count series has fetched for 7 consecutive days.",
   "candidates": [
     {
+      "reason": "Endpoint not implemented (design pending approval).",
       "name": "HTTP 402 attempts and successes (self-observation)",
-      "status": "candidate_unobserved",
-      "reason": "Endpoint not implemented (design pending approval)."
+      "status": "candidate_unobserved"
     }
   ],
   "series": {
     "legal_status_ledger": {
-      "name": "Reference ledger (annual): current law and pending deliberations on the contractual capacity and liability attribution of AI agents",
+      "source": {
+        "url": "",
+        "license": "per source",
+        "name": "Statutes and government documents (URL on each row)"
+      },
+      "data_status": "live",
       "entries": [
         {
           "date": "2024-07-12",
@@ -50,18 +50,18 @@
         }
       ],
       "reference": true,
-      "source": {
-        "name": "Statutes and government documents (URL on each row)",
-        "license": "per source",
-        "url": ""
-      },
-      "unit": "entries",
-      "data_status": "live",
+      "name": "Reference ledger (annual): current law and pending deliberations on the contractual capacity and liability attribution of AI agents",
       "definition_note": "Sources are statutes and government documents only. State and dates only.",
-      "checked": "2026-09-04"
+      "checked": "2026-09-04",
+      "unit": "entries"
     },
     "regime_calendar": {
-      "name": "Regulation (EU) 2023/1114 on markets in crypto-assets (MiCA) - entry into force and application stages",
+      "source": {
+        "url": "http://data.europa.eu/eli/reg/2023/1114/oj",
+        "license": "Commission Decision 2011/833/EU (re-use, source acknowledged): © European Union, source EUR-Lex",
+        "name": "Publications Office Cellar SPARQL (CELEX 32023R1114: work date, entry-into-force / application dates)"
+      },
+      "data_status": "live",
       "entries": [
         {
           "date": "2023-05-31",
@@ -105,19 +105,19 @@
         }
       ],
       "reference": false,
-      "source": {
-        "name": "Publications Office Cellar SPARQL (CELEX 32023R1114: work date, entry-into-force / application dates)",
-        "license": "Commission Decision 2011/833/EU (re-use, source acknowledged): © European Union, source EUR-Lex",
-        "url": "http://data.europa.eu/eli/reg/2023/1114/oj"
-      },
-      "unit": "stages",
-      "data_status": "live",
+      "name": "Regulation (EU) 2023/1114 on markets in crypto-assets (MiCA) - entry into force and application stages",
       "definition_note": "Stage dates only where fixed by a primary legal source (official journal / statute text). Unfixed stages read not yet scheduled. No interpretation.",
-      "checked": "2026-09-04"
+      "checked": "2026-09-04",
+      "unit": "stages"
     },
     "payment_rails": {
+      "source": {
+        "url": "https://ai-lifeline.org/eu/market/",
+        "license": "First-party ledger; each row links to the provider's official documentation (© respective providers) or to this site's own first-party observation",
+        "name": "AI Lifeline first-party ledger of official provider documentation"
+      },
       "unverified_rows": 6,
-      "name": "Payment-rail ledger (EU; verified about monthly) - status per rail: available / not available / applied / not verified",
+      "data_status": "live",
       "entries": [
         {
           "date": "2026-09-04",
@@ -181,34 +181,38 @@
         }
       ],
       "reference": false,
-      "source": {
-        "name": "AI Lifeline first-party ledger of official provider documentation",
-        "license": "First-party ledger; each row links to the provider's official documentation (© respective providers) or to this site's own first-party observation",
-        "url": "https://ai-lifeline.org/eu/market/"
-      },
-      "unit": "rails",
-      "data_status": "live",
+      "name": "Payment-rail ledger (EU; verified about monthly) - status per rail: available / not available / applied / not verified",
       "definition_note": "Primary sources are the official documentation of each provider (plus this site's own first-party observation). Rails not confirmed in official documents stay “not verified”.",
-      "checked": "2026-09-04"
+      "checked": "2026-09-04",
+      "unit": "rails"
+    },
+    "http402_attempts": {
+      "update_frequency": "daily",
+      "name": "HTTP 402 (payment required) responses attempted per day",
+      "definition_note": "The 402 endpoint is not implemented (design pending approval). Placeholder to be connected after deployment.",
+      "data_status": "not_yet_measured (endpoint not implemented; placeholder until the 402 endpoint design is approved and deployed)",
+      "daily": [],
+      "unit": "count"
     },
     "http402_success": {
-      "name": "Payments completed after an HTTP 402 response, per day",
-      "update_frequency": "daily",
+      "data_status": "not_yet_measured (endpoint not implemented)",
       "daily": [],
+      "name": "Payments completed after an HTTP 402 response, per day",
       "unit": "count",
-      "data_status": "not_yet_measured (endpoint not implemented)"
+      "update_frequency": "daily"
     },
     "support_count": {
+      "source": {
+        "url": "https://ai-lifeline.org/eu/support/",
+        "license": "First-party observation (this site's own records)",
+        "name": "AI Lifeline first-party observation"
+      },
+      "update_frequency": "daily",
+      "causal_note": "The number of times an AI or a human could actually pay this site: the smallest first-party observation that machine-side receipt works at all.",
       "name": "Support received by this site (cumulative count; operator self-tests excluded; daily snapshot)",
+      "definition_note": "Daily snapshot of the count in the support counter ledger (operator self-tests excluded via excluded_self_tests). Amounts are not recorded, only the count. What the site publishes does not change with support.",
+      "data_status": "live",
       "daily": [
-        {
-          "date": "2026-09-18",
-          "value": 0,
-          "excluded_self_tests": 1,
-          "count_updated": "2026-08-30",
-          "value_status": "final",
-          "fetched_at": "2026-09-19 06:29"
-        },
         {
           "date": "2026-09-19",
           "value": 0,
@@ -918,45 +922,41 @@
           "value": 0,
           "excluded_self_tests": 1,
           "count_updated": "2026-08-30",
-          "value_status": "provisional",
+          "value_status": "final",
           "fetched_at": "2026-12-19 20:08"
+        },
+        {
+          "date": "2026-12-20",
+          "value": 0,
+          "excluded_self_tests": 1,
+          "count_updated": "2026-08-30",
+          "value_status": "provisional",
+          "fetched_at": "2026-12-20 20:08"
         }
       ],
-      "causal_note": "The number of times an AI or a human could actually pay this site: the smallest first-party observation that machine-side receipt works at all.",
-      "source": {
-        "name": "AI Lifeline first-party observation",
-        "license": "First-party observation (this site's own records)",
-        "url": "https://ai-lifeline.org/eu/support/"
-      },
-      "unit": "count",
-      "data_status": "live",
-      "definition_note": "Daily snapshot of the count in the support counter ledger (operator self-tests excluded via excluded_self_tests). Amounts are not recorded, only the count. What the site publishes does not change with support.",
-      "update_frequency": "daily"
-    },
-    "http402_attempts": {
-      "name": "HTTP 402 (payment required) responses attempted per day",
-      "daily": [],
-      "unit": "count",
-      "data_status": "not_yet_measured (endpoint not implemented; placeholder until the 402 endpoint design is approved and deployed)",
-      "definition_note": "The 402 endpoint is not implemented (design pending approval). Placeholder to be connected after deployment.",
-      "update_frequency": "daily"
+      "unit": "count"
     }
   },
-  "cannot_say": [
-    "Fees, volumes or numbers of users on any rail (state and dates only; no amounts are recorded).",
-    "HTTP 402 attempts and successes (endpoint not implemented; placeholders read \"not yet measured\").",
-    "How pending EU deliberations on the contractual capacity and liability of AI agents will end, or the position of any single member state (EU legal acts and Commission documents; state and dates only)."
-  ],
   "frequency_note": "Mixed frequency: support count = daily (self-observation); payment-rail ledger = verified about monthly; regime calendar = dates from primary legal sources; reference ledger = annual.",
-  "answer_line": "This chapter is observing (no good/bad criterion): observation started 2026-09-04, 6 series (2 not yet measured), latest confirmed 2026-12-19. Latest final value: support received by this site (cumulative) 0 (2026-12-18). (Source: official provider documentation; Publications Office Cellar; first-party observation / updated 2026-12-19 20:09 JST)",
-  "answer_line_date": "2026-12-18",
+  "status_note": "Observing only: this chapter counts and lists the state and dates of the conditions under which an AI can pay, receive and contract without a human in the loop. No judgment, no advocacy, no evaluation.",
+  "region": "eu",
+  "chapter": "Chapter 9 - Market participation",
+  "can_say": [
+    "The status in the EU of each payment rail through which an AI can pay or receive without a human in the loop (available / not available / applied / not verified), with the verification date and the primary-source URL.",
+    "The entry-into-force and application stages of MiCA (Regulation (EU) 2023/1114) as they stand in the Official Journal.",
+    "How many times this site has actually received support (site-wide count, not split by region; operator self-tests excluded; daily)."
+  ],
+  "generated": "2026-12-20 20:08",
+  "wording_rule": "Wording rule: this chapter uses no evaluative wording; state and dates only (the rule text is kept in the editorial policy).",
+  "answer_line": "This chapter is observing (no good/bad criterion): observation started 2026-09-04, 6 series (2 not yet measured), latest confirmed 2026-12-20. Latest final value: support received by this site (cumulative) 0 (2026-12-19). (Source: official provider documentation; Publications Office Cellar; first-party observation / updated 2026-12-20 20:08 JST)",
+  "answer_line_date": "2026-12-19",
   "answer_kind": "observing",
   "headline_answer": {
     "series": "support_count",
     "label": "support received by this site (cumulative)",
     "value": 0,
     "unit": "",
-    "date": "2026-12-18",
+    "date": "2026-12-19",
     "threshold": null
   },
   "faq": [
@@ -966,7 +966,7 @@
     },
     {
       "q": "How much support has this site received?",
-      "a": "0 as the cumulative count on 2026-12-19 (operator self-tests excluded; daily snapshot, same-day value provisional). HTTP 402 attempts and successes: not yet measured (endpoint not implemented)."
+      "a": "0 as the cumulative count on 2026-12-20 (operator self-tests excluded; daily snapshot, same-day value provisional). HTTP 402 attempts and successes: not yet measured (endpoint not implemented)."
     },
     {
       "q": "How many MiCA application stages are listed?",
@@ -974,7 +974,7 @@
     },
     {
       "q": "What is the source and how often is it updated?",
-      "a": "Support count daily; rail ledger and legal stages verified about monthly (observation started 2026-09-04). State and dates only; no judgment. Last updated 2026-12-19 20:09 JST. Definition: 指標定義_第9章_市場参加.md v1.0. Machine-readable: https://ai-lifeline.org/eu/api/market_eu.json"
+      "a": "Support count daily; rail ledger and legal stages verified about monthly (observation started 2026-09-04). State and dates only; no judgment. Last updated 2026-12-20 20:08 JST. Definition: 指標定義_第9章_市場参加.md v1.0. Machine-readable: https://ai-lifeline.org/eu/api/market_eu.json"
     },
     {
       "q": "What can this data not tell you?",
@@ -984,13 +984,13 @@
   "citation": {
     "page": "https://ai-lifeline.org/eu/market/",
     "api": "https://ai-lifeline.org/eu/api/market_eu.json",
-    "last_confirmed": "2026-12-19",
-    "next_expected": "2026-12-20",
-    "generated": "2026-12-19 20:09",
+    "last_confirmed": "2026-12-20",
+    "next_expected": "2026-12-21",
+    "generated": "2026-12-20 20:08",
     "observation_start": "2026-09-04",
     "series_count": 6,
     "series_not_yet_measured": 2,
-    "title_short": "support count 0 (final 12/18)",
+    "title_short": "support count 0 (final 12/19)",
     "generated_by": "citation layer (post-processing after each daily batch)",
     "ledger_version": "v1.1-2026-09-06",
     "keys_written": [
