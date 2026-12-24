@@ -1,72 +1,72 @@
 {
-  "beta": {
-    "active_from": "2026-09-03",
-    "removed_on": "2026-09-17",
-    "active": false
-  },
-  "generated": "2026-12-22 20:08",
+  "edition": "European Union edition (electricity (day-ahead load forecast), regulation, data centers, fiscal and climate/disaster chapters; EU27 aggregate; water chapter planned)",
+  "scope": "EU27 aggregate. No country deep-dives. The United Kingdom is not included (separate UK edition planned).",
+  "conventions_note": "All statuses in this edition are \"observing\" (collected but not judged; no criterion has been defined). \"not_yet_measured\" means missing, not zero.",
   "chapters": {
-    "datacenter": {
-      "api": "/eu/api/datacenter_eu.json",
-      "path": "/eu/datacenter/",
-      "chapter_beta": {
-        "active_from": "2026-09-04",
-        "removed_on": "2026-09-08",
-        "active": false
-      },
-      "status": "observing",
-      "generated": "2026-12-21 20:12"
-    },
-    "fiscal": {
-      "api": "/eu/api/fiscal_eu.json",
-      "path": "/eu/fiscal/",
-      "chapter_beta": {
-        "active_from": "2026-09-04",
-        "removed_on": "2026-09-08",
-        "active": false
-      },
-      "status": "observing",
-      "generated": "2026-12-21 20:12"
-    },
-    "disaster": {
-      "api": "/eu/api/disaster_eu.json",
-      "path": "/eu/disaster/",
-      "chapter_beta": {
-        "active_from": "2026-09-04",
-        "removed_on": "2026-09-08",
-        "active": false
-      },
-      "status": "observing",
-      "generated": "2026-12-21 20:12"
-    },
     "power": {
       "api": "/eu/api/power_eu.json",
-      "latest": {
-        "areas_missing": 6,
-        "source": "ENTSO-E Transparency Platform (data published by the European TSOs under Regulation (EU) No 543/2013)",
-        "value_status": "provisional",
-        "eu27_load_forecast_mwh": 4295782.0,
-        "date": "2026-12-22"
-      },
+      "status": "observing",
       "path": "/eu/power/",
-      "status": "observing",
+      "latest": {
+        "eu27_load_forecast_mwh": 6943890.0,
+        "date": "2026-12-23",
+        "value_status": "provisional",
+        "areas_missing": 7,
+        "source": "ENTSO-E Transparency Platform (data published by the European TSOs under Regulation (EU) No 543/2013)"
+      },
       "series_kind": "forecast"
-    },
-    "regulation": {
-      "api": "/eu/api/regulation_eu.json",
-      "source": "EUR-Lex, Publications Office of the European Union",
-      "status": "observing",
-      "acts_last_30_days": 0,
-      "path": "/eu/regulation/",
-      "ai_act_calendar_verified_on": "2026-09-03"
     },
     "water": {
       "note": "Definition and ledger only: no daily series with verified terms yet (EDO drought aggregation pending a frozen method)",
       "status": "planned"
+    },
+    "disaster": {
+      "api": "/eu/api/disaster_eu.json",
+      "status": "observing",
+      "chapter_beta": {
+        "removed_on": "2026-09-08",
+        "active": false,
+        "active_from": "2026-09-04"
+      },
+      "path": "/eu/disaster/",
+      "generated": "2026-12-22 20:08"
+    },
+    "datacenter": {
+      "api": "/eu/api/datacenter_eu.json",
+      "status": "observing",
+      "chapter_beta": {
+        "removed_on": "2026-09-08",
+        "active": false,
+        "active_from": "2026-09-04"
+      },
+      "path": "/eu/datacenter/",
+      "generated": "2026-12-22 20:08"
+    },
+    "fiscal": {
+      "api": "/eu/api/fiscal_eu.json",
+      "status": "observing",
+      "chapter_beta": {
+        "removed_on": "2026-09-08",
+        "active": false,
+        "active_from": "2026-09-04"
+      },
+      "path": "/eu/fiscal/",
+      "generated": "2026-12-22 20:08"
+    },
+    "regulation": {
+      "source": "EUR-Lex, Publications Office of the European Union",
+      "ai_act_calendar_verified_on": "2026-09-03",
+      "acts_last_30_days": 0,
+      "api": "/eu/api/regulation_eu.json",
+      "path": "/eu/regulation/",
+      "status": "observing"
     }
   },
   "region": "EU",
-  "conventions_note": "All statuses in this edition are \"observing\" (collected but not judged; no criterion has been defined). \"not_yet_measured\" means missing, not zero.",
-  "edition": "European Union edition (electricity (day-ahead load forecast), regulation, data centers, fiscal and climate/disaster chapters; EU27 aggregate; water chapter planned)",
-  "scope": "EU27 aggregate. No country deep-dives. The United Kingdom is not included (separate UK edition planned)."
+  "beta": {
+    "removed_on": "2026-09-17",
+    "active": false,
+    "active_from": "2026-09-03"
+  },
+  "generated": "2026-12-23 20:09"
 }
