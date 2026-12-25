@@ -1,6 +1,6 @@
 {
   "country": "JP",
-  "generated": "2026-12-23 10:35",
+  "generated": "2026-12-25 10:35",
   "indicator": {
     "id": "ai_readers_01",
     "name": "AI読者数（週次）— 本サイトを読みに来たAIリクエスト数",
@@ -617,34 +617,34 @@
       "week": 18,
       "from": "2026-12-20",
       "to": "2026-12-26",
-      "observed_through": "2026-12-22",
-      "days_observed": 3,
+      "observed_through": "2026-12-24",
+      "days_observed": 5,
       "provisional": true,
-      "verified_total": 1220,
-      "verified_days": 3,
-      "unverified_total": 33,
-      "human_triggered_verified_total": 9,
-      "named_total_reference": 1253,
-      "self_excluded_total": 10529,
+      "verified_total": 1959,
+      "verified_days": 5,
+      "unverified_total": 58,
+      "human_triggered_verified_total": 40,
+      "named_total_reference": 2017,
+      "self_excluded_total": 16882,
       "breakdown_verified": {
-        "Claude-User": 0,
+        "Claude-User": 20,
         "ClaudeBot": 0,
-        "GPTBot": 17,
+        "GPTBot": 19,
         "CCBot": 0,
-        "その他": 1203
+        "その他": 1920
       },
       "breakdown_verified_other_detail": {
-        "ShapBot": 933,
-        "OAI-SearchBot": 208,
-        "Amazonbot": 28,
-        "GoogleOther": 12,
-        "meta-externalagent": 11,
-        "ChatGPT-User": 9,
-        "(Cloudflare検証:AI Assistant)": 2
+        "ShapBot": 1427,
+        "OAI-SearchBot": 334,
+        "Amazonbot": 56,
+        "(Cloudflare検証:AI Assistant)": 40,
+        "meta-externalagent": 23,
+        "ChatGPT-User": 20,
+        "GoogleOther": 20
       },
       "top_verified": {
         "name": "ShapBot",
-        "requests": 933
+        "requests": 1427
       }
     }
   ],
@@ -1874,18 +1874,38 @@
       "verified_available": true,
       "human_triggered_verified": 4,
       "human_triggered_named_reference": 8
+    },
+    {
+      "date": "2026-12-23",
+      "ai_verified": 449,
+      "ai_unverified": 11,
+      "ai_named_reference": 460,
+      "self_excluded": 3560,
+      "verified_available": true,
+      "human_triggered_verified": 6,
+      "human_triggered_named_reference": 6
+    },
+    {
+      "date": "2026-12-24",
+      "ai_verified": 290,
+      "ai_unverified": 14,
+      "ai_named_reference": 304,
+      "self_excluded": 2793,
+      "verified_available": true,
+      "human_triggered_verified": 25,
+      "human_triggered_named_reference": 25
     }
   ],
   "autonomous_access": {
     "definition_version": "1.0",
     "definition_fixed_on": "2026-09-05",
     "definition_doc": "指標定義_自律アクセス.md",
-    "computed": "2026-12-23 10:36",
+    "computed": "2026-12-25 10:36",
     "cadence": "月次（日次明細から毎日再集計。月が閉じるまで provisional）",
     "judgment_date": "2027-03-05",
     "observation_start": "2026-08-23",
     "verified_series_start": "2026-08-27",
-    "observed_through": "2026-12-21",
+    "observed_through": "2026-12-22",
     "source": "運営者の内部保管（日別 CSV・Cloudflare GraphQL Analytics API httpRequestsAdaptiveGroups の UA×パス別日次明細・恒久退避）",
     "build": "運営者の日次集計",
     "indicators": {
@@ -2609,27 +2629,27 @@
       },
       {
         "month": "2026-12",
-        "days_observed": 21,
+        "days_observed": 22,
         "observed_from": "2026-12-01",
-        "observed_through": "2026-12-21",
+        "observed_through": "2026-12-22",
         "closed": false,
         "provisional": true,
         "a_autonomous_requests": {
-          "autonomous_verified": 7984,
-          "human_triggered_verified": 63,
-          "autonomous_named_reference": 8224,
-          "human_triggered_named_reference": 103,
-          "verified_days": 21,
+          "autonomous_verified": 8416,
+          "human_triggered_verified": 67,
+          "autonomous_named_reference": 8663,
+          "human_triggered_named_reference": 111,
+          "verified_days": 22,
           "status": "measured",
           "autonomous_verified_by_name": {
-            "ShapBot": 6107,
-            "OAI-SearchBot": 1262,
-            "Amazonbot": 249,
+            "ShapBot": 6444,
+            "OAI-SearchBot": 1334,
+            "Amazonbot": 260,
             "(Cloudflare検証:AI Crawler)": 131,
-            "GPTBot": 96,
-            "GoogleOther": 59,
-            "meta-externalagent": 47,
-            "(Cloudflare検証:AI Assistant)": 14,
+            "GPTBot": 99,
+            "GoogleOther": 61,
+            "meta-externalagent": 52,
+            "(Cloudflare検証:AI Assistant)": 16,
             "ClaudeBot": 14,
             "DuckAssistBot": 4,
             "Bytespider": 1
@@ -2637,11 +2657,11 @@
         },
         "b_api_direct_ratio": {
           "ratio_verified": 0.018,
-          "machine_readable_verified": 133,
-          "content_requests_verified": 7553,
+          "machine_readable_verified": 143,
+          "content_requests_verified": 7961,
           "ratio_named_reference": 0.025,
-          "machine_readable_named_reference": 195,
-          "content_requests_named_reference": 7746,
+          "machine_readable_named_reference": 205,
+          "content_requests_named_reference": 8159,
           "status": "measured"
         },
         "c_revisit_within_7d_rate": {
@@ -2655,7 +2675,7 @@
           "bots": {
             "(Cloudflare検証:AI Assistant)": {
               "first_visit": "2026-12-14",
-              "visit_days": 2,
+              "visit_days": 3,
               "status": "revisited"
             },
             "(Cloudflare検証:AI Crawler)": {
@@ -2665,7 +2685,7 @@
             },
             "Amazonbot": {
               "first_visit": "2026-12-01",
-              "visit_days": 21,
+              "visit_days": 22,
               "status": "revisited"
             },
             "Bytespider": {
@@ -2685,41 +2705,41 @@
             },
             "GoogleOther": {
               "first_visit": "2026-12-01",
-              "visit_days": 18,
+              "visit_days": 19,
               "status": "revisited"
             },
             "GPTBot": {
               "first_visit": "2026-12-01",
-              "visit_days": 21,
+              "visit_days": 22,
               "status": "revisited"
             },
             "meta-externalagent": {
               "first_visit": "2026-12-03",
-              "visit_days": 8,
+              "visit_days": 9,
               "status": "revisited"
             },
             "OAI-SearchBot": {
               "first_visit": "2026-12-01",
-              "visit_days": 21,
+              "visit_days": 22,
               "status": "revisited"
             },
             "ShapBot": {
               "first_visit": "2026-12-01",
-              "visit_days": 19,
+              "visit_days": 20,
               "status": "revisited"
             }
           },
           "named_reference": {
-            "rate": 0.917,
+            "rate": 0.846,
             "revisited": 11,
-            "determined": 12,
-            "pending": 2,
+            "determined": 13,
+            "pending": 1,
             "bots_observed": 14,
             "note": "名乗りベース（偽装を含む上限側・2026-08-26 の偽装スキャンで初出した名乗りを含む）",
             "bots": {
               "(Cloudflare検証:AI Assistant)": {
                 "first_visit": "2026-12-14",
-                "visit_days": 2,
+                "visit_days": 3,
                 "status": "revisited"
               },
               "(Cloudflare検証:AI Crawler)": {
@@ -2729,13 +2749,13 @@
               },
               "Amazonbot": {
                 "first_visit": "2026-12-01",
-                "visit_days": 21,
+                "visit_days": 22,
                 "status": "revisited"
               },
               "Anthropic-other": {
                 "first_visit": "2026-12-15",
                 "visit_days": 1,
-                "status": "pending"
+                "status": "not_revisited"
               },
               "Bytespider": {
                 "first_visit": "2026-12-16",
@@ -2759,32 +2779,32 @@
               },
               "GoogleOther": {
                 "first_visit": "2026-12-01",
-                "visit_days": 18,
+                "visit_days": 19,
                 "status": "revisited"
               },
               "GPTBot": {
                 "first_visit": "2026-12-01",
-                "visit_days": 21,
+                "visit_days": 22,
                 "status": "revisited"
               },
               "meta-externalagent": {
                 "first_visit": "2026-12-03",
-                "visit_days": 8,
+                "visit_days": 9,
                 "status": "revisited"
               },
               "OAI-SearchBot": {
                 "first_visit": "2026-12-01",
-                "visit_days": 21,
+                "visit_days": 22,
                 "status": "revisited"
               },
               "PerplexityBot": {
                 "first_visit": "2026-12-01",
-                "visit_days": 21,
+                "visit_days": 22,
                 "status": "revisited"
               },
               "ShapBot": {
                 "first_visit": "2026-12-01",
-                "visit_days": 19,
+                "visit_days": 20,
                 "status": "revisited"
               }
             }
