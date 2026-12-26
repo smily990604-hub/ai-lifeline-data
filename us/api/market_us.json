@@ -1,27 +1,20 @@
 {
-  "summary": "This chapter is observing (no good/bad criterion): observation started 2026-09-04, 6 series (2 not yet measured), latest confirmed 2026-12-25. Latest final value: support received by this site (cumulative) 0 (2026-12-24). (Source: official provider documentation; govinfo / Federal Register; first-party observation / updated 2026-12-25 18:01 JST)",
-  "cite_as": "AI Lifeline, Market participation (United States edition), data confirmed 2026-12-24, https://ai-lifeline.org/us/market/",
-  "generated": "2026-12-25 18:01",
-  "status_note": "Observing only: this chapter counts and lists the state and dates of the conditions under which an AI can pay, receive and contract without a human in the loop. No judgment, no advocacy, no evaluation.",
+  "summary": "This chapter is observing (no good/bad criterion): observation started 2026-09-04, 6 series (2 not yet measured), latest confirmed 2026-12-26. Latest final value: support received by this site (cumulative) 0 (2026-12-25). (Source: official provider documentation; govinfo / Federal Register; first-party observation / updated 2026-12-26 18:01 JST)",
+  "cite_as": "AI Lifeline, Market participation (United States edition), data confirmed 2026-12-25, https://ai-lifeline.org/us/market/",
   "beta_rule": "Chapter Beta is removed when every payment-rail row is verified against a primary source (zero not-verified rows) and the support-count series has fetched for 7 consecutive days.",
-  "can_say": [
-    "The status in the United States of each payment rail through which an AI can pay or receive without a human in the loop (available / not available / applied / not verified), with the verification date and the primary-source URL.",
-    "The enactment, rulemaking and effective dates of the GENIUS Act (Public Law 119-27) as fixed in the statute text and the Federal Register.",
-    "How many times this site has actually received support (operator self-tests excluded; daily count)."
-  ],
+  "wording_rule": "Wording rule: this chapter uses no evaluative wording; state and dates only (the rule text is kept in the editorial policy).",
+  "status": "observing",
   "series": {
     "regime_calendar": {
       "reference": false,
-      "definition_note": "Stage dates only where fixed by a primary legal source (official journal / statute text). Unfixed stages read not yet scheduled. No interpretation.",
       "name": "GENIUS Act (Public Law 119-27) - enactment, rulemaking and effective date",
+      "data_status": "live",
+      "unit": "stages",
       "source": {
-        "name": "U.S. Government Publishing Office (govinfo, statute text) and Federal Register API (rulemaking)",
         "url": "https://www.govinfo.gov/content/pkg/PLAW-119publ27/html/PLAW-119publ27.htm",
+        "name": "U.S. Government Publishing Office (govinfo, statute text) and Federal Register API (rulemaking)",
         "license": "Public domain (U.S. federal government work)"
       },
-      "checked": "2026-09-04",
-      "unit": "stages",
-      "data_status": "live",
       "entries": [
         {
           "date": "2025-07-18",
@@ -87,21 +80,30 @@
           "source_url": "https://www.govinfo.gov/content/pkg/PLAW-119publ27/html/PLAW-119publ27.htm",
           "verified_on": "2026-09-04"
         }
-      ]
+      ],
+      "definition_note": "Stage dates only where fixed by a primary legal source (official journal / statute text). Unfixed stages read not yet scheduled. No interpretation.",
+      "checked": "2026-09-04"
+    },
+    "http402_attempts": {
+      "name": "HTTP 402 (payment required) responses attempted per day",
+      "data_status": "not_yet_measured (endpoint not implemented; placeholder until the 402 endpoint design is approved and deployed)",
+      "update_frequency": "daily",
+      "unit": "count",
+      "daily": [],
+      "definition_note": "The 402 endpoint is not implemented (design pending approval). Placeholder to be connected after deployment."
     },
     "support_count": {
-      "definition_note": "Daily snapshot of the count in the support counter ledger (operator self-tests excluded via excluded_self_tests). Amounts are not recorded, only the count. What the site publishes does not change with support.",
-      "causal_note": "The number of times an AI or a human could actually pay this site: the smallest first-party observation that machine-side receipt works at all.",
       "name": "Support received by this site (cumulative count; operator self-tests excluded; daily snapshot)",
+      "causal_note": "The number of times an AI or a human could actually pay this site: the smallest first-party observation that machine-side receipt works at all.",
+      "update_frequency": "daily",
+      "unit": "count",
+      "source": {
+        "url": "https://ai-lifeline.org/us/support/",
+        "name": "AI Lifeline first-party observation",
+        "license": "First-party observation (this site's own records)"
+      },
+      "data_status": "live",
       "daily": [
-        {
-          "date": "2026-09-24",
-          "value": 0,
-          "excluded_self_tests": 1,
-          "count_updated": "2026-08-30",
-          "value_status": "final",
-          "fetched_at": "2026-09-24 18:01"
-        },
         {
           "date": "2026-09-25",
           "value": 0,
@@ -811,62 +813,37 @@
           "value": 0,
           "excluded_self_tests": 1,
           "count_updated": "2026-08-30",
-          "value_status": "provisional",
+          "value_status": "final",
           "fetched_at": "2026-12-25 18:00"
-        }
-      ],
-      "source": {
-        "name": "AI Lifeline first-party observation",
-        "url": "https://ai-lifeline.org/us/support/",
-        "license": "First-party observation (this site's own records)"
-      },
-      "unit": "count",
-      "data_status": "live",
-      "update_frequency": "daily"
-    },
-    "legal_status_ledger": {
-      "reference": true,
-      "definition_note": "Sources are statutes and government documents only. State and dates only.",
-      "name": "Reference ledger (annual): current law and pending deliberations on the contractual capacity and liability attribution of AI agents",
-      "source": {
-        "name": "Statutes and government documents (URL on each row)",
-        "url": "",
-        "license": "per source"
-      },
-      "checked": "2026-09-04",
-      "unit": "entries",
-      "data_status": "live",
-      "entries": [
-        {
-          "date": "2026-09-04",
-          "kind": "current_law",
-          "label": "No federal statute confers legal personality or independent contractual capacity on an AI system; contracts formed through electronic agents are attributed to the person on whose behalf the agent acts under the Uniform Electronic Transactions Act (state law, section 14) and the federal E-SIGN Act (15 U.S.C. 7001 et seq.)",
-          "note": "State as of the statute texts; E-SIGN via govinfo (U.S. Code). UETA adoption varies by state (uniform act text via the Uniform Law Commission).",
-          "source_url": "https://www.govinfo.gov/app/collection/uscode",
-          "verified_on": "2026-09-04"
         },
         {
-          "date": "2025-07-18",
-          "kind": "current_law",
-          "label": "GENIUS Act (Public Law 119-27): regulates payment stablecoin issuers; it does not address AI agents as contracting parties",
-          "note": "govinfo statute text retrieved 2026-09-04.",
-          "source_url": "https://www.govinfo.gov/content/pkg/PLAW-119publ27/html/PLAW-119publ27.htm",
-          "verified_on": "2026-09-04"
+          "date": "2026-12-26",
+          "value": 0,
+          "excluded_self_tests": 1,
+          "count_updated": "2026-08-30",
+          "value_status": "provisional",
+          "fetched_at": "2026-12-26 18:00"
         }
-      ]
+      ],
+      "definition_note": "Daily snapshot of the count in the support counter ledger (operator self-tests excluded via excluded_self_tests). Amounts are not recorded, only the count. What the site publishes does not change with support."
+    },
+    "http402_success": {
+      "daily": [],
+      "name": "Payments completed after an HTTP 402 response, per day",
+      "data_status": "not_yet_measured (endpoint not implemented)",
+      "unit": "count",
+      "update_frequency": "daily"
     },
     "payment_rails": {
-      "unverified_rows": 6,
       "reference": false,
-      "definition_note": "Primary sources are the official documentation of each provider (plus this site's own first-party observation). Rails not confirmed in official documents stay “not verified”.",
       "name": "Payment-rail ledger (US; verified about monthly) - status per rail: available / not available / applied / not verified",
       "source": {
-        "name": "AI Lifeline first-party ledger of official provider documentation",
         "url": "https://ai-lifeline.org/us/market/",
+        "name": "AI Lifeline first-party ledger of official provider documentation",
         "license": "First-party ledger; each row links to the provider's official documentation (© respective providers) or to this site's own first-party observation"
       },
-      "checked": "2026-09-04",
       "unit": "rails",
+      "unverified_rows": 6,
       "data_status": "live",
       "entries": [
         {
@@ -929,50 +906,73 @@
           "verified_on": "2026-09-04",
           "observation_type": "official_docs"
         }
-      ]
+      ],
+      "definition_note": "Primary sources are the official documentation of each provider (plus this site's own first-party observation). Rails not confirmed in official documents stay “not verified”.",
+      "checked": "2026-09-04"
     },
-    "http402_attempts": {
-      "definition_note": "The 402 endpoint is not implemented (design pending approval). Placeholder to be connected after deployment.",
-      "name": "HTTP 402 (payment required) responses attempted per day",
-      "daily": [],
-      "unit": "count",
-      "data_status": "not_yet_measured (endpoint not implemented; placeholder until the 402 endpoint design is approved and deployed)",
-      "update_frequency": "daily"
-    },
-    "http402_success": {
-      "daily": [],
-      "update_frequency": "daily",
-      "name": "Payments completed after an HTTP 402 response, per day",
-      "unit": "count",
-      "data_status": "not_yet_measured (endpoint not implemented)"
+    "legal_status_ledger": {
+      "reference": true,
+      "name": "Reference ledger (annual): current law and pending deliberations on the contractual capacity and liability attribution of AI agents",
+      "data_status": "live",
+      "unit": "entries",
+      "source": {
+        "url": "",
+        "name": "Statutes and government documents (URL on each row)",
+        "license": "per source"
+      },
+      "entries": [
+        {
+          "date": "2026-09-04",
+          "kind": "current_law",
+          "label": "No federal statute confers legal personality or independent contractual capacity on an AI system; contracts formed through electronic agents are attributed to the person on whose behalf the agent acts under the Uniform Electronic Transactions Act (state law, section 14) and the federal E-SIGN Act (15 U.S.C. 7001 et seq.)",
+          "note": "State as of the statute texts; E-SIGN via govinfo (U.S. Code). UETA adoption varies by state (uniform act text via the Uniform Law Commission).",
+          "source_url": "https://www.govinfo.gov/app/collection/uscode",
+          "verified_on": "2026-09-04"
+        },
+        {
+          "date": "2025-07-18",
+          "kind": "current_law",
+          "label": "GENIUS Act (Public Law 119-27): regulates payment stablecoin issuers; it does not address AI agents as contracting parties",
+          "note": "govinfo statute text retrieved 2026-09-04.",
+          "source_url": "https://www.govinfo.gov/content/pkg/PLAW-119publ27/html/PLAW-119publ27.htm",
+          "verified_on": "2026-09-04"
+        }
+      ],
+      "definition_note": "Sources are statutes and government documents only. State and dates only.",
+      "checked": "2026-09-04"
     }
   },
-  "candidates": [
-    {
-      "name": "HTTP 402 attempts and successes (self-observation)",
-      "status": "candidate_unobserved",
-      "reason": "Endpoint not implemented (design pending approval)."
-    }
-  ],
   "frequency_note": "Mixed frequency: support count = daily (self-observation); payment-rail ledger = verified about monthly; regime calendar = dates from primary legal sources; reference ledger = annual.",
+  "chapter": "Chapter 9 - Market participation",
   "region": "us",
   "cannot_say": [
     "Fees, volumes or numbers of users on any rail (state and dates only; no amounts are recorded).",
     "HTTP 402 attempts and successes (endpoint not implemented; placeholders read \"not yet measured\").",
     "How pending deliberations on the contractual capacity and liability of AI agents will end (statutes and government documents; state and dates only)."
   ],
-  "wording_rule": "Wording rule: this chapter uses no evaluative wording; state and dates only (the rule text is kept in the editorial policy).",
-  "status": "observing",
-  "chapter": "Chapter 9 - Market participation",
-  "answer_line": "This chapter is observing (no good/bad criterion): observation started 2026-09-04, 6 series (2 not yet measured), latest confirmed 2026-12-25. Latest final value: support received by this site (cumulative) 0 (2026-12-24). (Source: official provider documentation; govinfo / Federal Register; first-party observation / updated 2026-12-25 18:01 JST)",
-  "answer_line_date": "2026-12-24",
+  "candidates": [
+    {
+      "name": "HTTP 402 attempts and successes (self-observation)",
+      "reason": "Endpoint not implemented (design pending approval).",
+      "status": "candidate_unobserved"
+    }
+  ],
+  "generated": "2026-12-26 18:01",
+  "can_say": [
+    "The status in the United States of each payment rail through which an AI can pay or receive without a human in the loop (available / not available / applied / not verified), with the verification date and the primary-source URL.",
+    "The enactment, rulemaking and effective dates of the GENIUS Act (Public Law 119-27) as fixed in the statute text and the Federal Register.",
+    "How many times this site has actually received support (operator self-tests excluded; daily count)."
+  ],
+  "status_note": "Observing only: this chapter counts and lists the state and dates of the conditions under which an AI can pay, receive and contract without a human in the loop. No judgment, no advocacy, no evaluation.",
+  "answer_line": "This chapter is observing (no good/bad criterion): observation started 2026-09-04, 6 series (2 not yet measured), latest confirmed 2026-12-26. Latest final value: support received by this site (cumulative) 0 (2026-12-25). (Source: official provider documentation; govinfo / Federal Register; first-party observation / updated 2026-12-26 18:01 JST)",
+  "answer_line_date": "2026-12-25",
   "answer_kind": "observing",
   "headline_answer": {
     "series": "support_count",
     "label": "support received by this site (cumulative)",
     "value": 0,
     "unit": "",
-    "date": "2026-12-24",
+    "date": "2026-12-25",
     "threshold": null
   },
   "faq": [
@@ -982,7 +982,7 @@
     },
     {
       "q": "How much support has this site received?",
-      "a": "0 as the cumulative count on 2026-12-25 (operator self-tests excluded; daily snapshot, same-day value provisional). HTTP 402 attempts and successes: not yet measured (endpoint not implemented)."
+      "a": "0 as the cumulative count on 2026-12-26 (operator self-tests excluded; daily snapshot, same-day value provisional). HTTP 402 attempts and successes: not yet measured (endpoint not implemented)."
     },
     {
       "q": "How many GENIUS Act stages are listed?",
@@ -990,7 +990,7 @@
     },
     {
       "q": "What is the source and how often is it updated?",
-      "a": "Support count daily; rail ledger and legal stages verified about monthly (observation started 2026-09-04). State and dates only; no judgment. Last updated 2026-12-25 18:01 JST. Definition: 指標定義_第9章_市場参加.md v1.0. Machine-readable: https://ai-lifeline.org/us/api/market_us.json"
+      "a": "Support count daily; rail ledger and legal stages verified about monthly (observation started 2026-09-04). State and dates only; no judgment. Last updated 2026-12-26 18:01 JST. Definition: 指標定義_第9章_市場参加.md v1.0. Machine-readable: https://ai-lifeline.org/us/api/market_us.json"
     },
     {
       "q": "What can this data not tell you?",
@@ -1000,13 +1000,13 @@
   "citation": {
     "page": "https://ai-lifeline.org/us/market/",
     "api": "https://ai-lifeline.org/us/api/market_us.json",
-    "last_confirmed": "2026-12-25",
-    "next_expected": "2026-12-26",
-    "generated": "2026-12-25 18:01",
+    "last_confirmed": "2026-12-26",
+    "next_expected": "2026-12-27",
+    "generated": "2026-12-26 18:01",
     "observation_start": "2026-09-04",
     "series_count": 6,
     "series_not_yet_measured": 2,
-    "title_short": "support count 0 (final 12/24)",
+    "title_short": "support count 0 (final 12/25)",
     "generated_by": "citation layer (post-processing after each daily batch)",
     "ledger_version": "v1.1-2026-09-06",
     "keys_written": [
