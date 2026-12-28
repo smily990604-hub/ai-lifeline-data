@@ -1,50 +1,17 @@
 {
-  "summary": "This chapter is observing (no good/bad criterion): observation started 2026-09-03, 4 series, latest confirmed 2026-12-22. Latest final value: CONUS area in drought (D1 or worse) 32.44% (2026-12-22). (Source: U.S. Drought Monitor; first-party disclosure ledger / updated 2026-12-27 18:01 JST)",
+  "summary": "This chapter is observing (no good/bad criterion): observation started 2026-09-03, 4 series, latest confirmed 2026-12-22. Latest final value: CONUS area in drought (D1 or worse) 32.44% (2026-12-22). (Source: U.S. Drought Monitor; first-party disclosure ledger / updated 2026-12-28 18:01 JST)",
   "cite_as": "AI Lifeline, Water (United States edition), data confirmed 2026-12-22, https://ai-lifeline.org/us/water/",
+  "cannot_say": [
+    "How much water U.S. data centers withdraw or consume, by state or by facility (no public periodic statistic exists; checked 2026-09-03).",
+    "Whether drought has constrained cooling at any specific facility or region (regional drought extent only).",
+    "Whether any drought level or disclosure count is good or bad (no threshold is inferred from the drought categories)."
+  ],
+  "status_note": "Observing only: no good/bad criterion is defined for this chapter (no threshold is inferred from the drought categories). Regional aggregates only; no facility-level data. Water-disclosure levels record whether a disclosure exists, never the figures themselves.",
   "region": "us",
+  "status": "observing",
+  "generated": "2026-12-28 18:01",
   "series": {
     "water_disclosure": {
-      "figures_policy": "2026-09-04 指示 7：WUE を開示している社のうち、一次資料（サステナビリティ報告書の該当ページ）を直接確認して転記できた数値のみ figures に載せる（出所ページ番号つき）。転記していない社は「figure not transcribed」と表示する。数値の解釈・順位付けはしない。",
-      "monthly": [
-        {
-          "period": "2026-09",
-          "value": 7,
-          "wue": 7,
-          "volume": 4,
-          "policy_only": 3,
-          "none": 0,
-          "unconfirmed": 0,
-          "total": 14,
-          "fetched_at": "2026-09-03"
-        }
-      ],
-      "levels": {
-        "wue": "WUE figure disclosed",
-        "volume": "Total water withdrawal / consumption disclosed",
-        "policy": "Policy or targets only (no figure on the checked page)",
-        "none": "No disclosure found on the checked page",
-        "unconfirmed": "Could not be confirmed (page not retrievable or blocked)"
-      },
-      "checked": "2026-09-03",
-      "unit": "companies",
-      "policy": "Observing only whether a disclosure exists. No operator figure (WUE, withdrawal, consumption) is reproduced (2026-08-21 rule, Japan edition). We link to the disclosure page and record the level and the date checked.",
-      "panel_summary": {
-        "policy_only": 3,
-        "wue_figures_transcribed": 3,
-        "unconfirmed": 0,
-        "checked": "2026-09-03",
-        "volume": 4,
-        "none": 0,
-        "total": 14,
-        "wue": 7
-      },
-      "source": {
-        "name": "AI Lifeline first-party observation of official sustainability pages",
-        "license": "First-party observation of the existence of disclosure; no third-party figures are reproduced (2026-08-21 rule, Japan edition)",
-        "url": "https://ai-lifeline.org/us/water/"
-      },
-      "name": "Water-disclosure status of major cloud / data-center operators (14 in the panel; WUE figure / volume / policy only / none)",
-      "data_status": "live",
       "companies": [
         {
           "name": "Microsoft",
@@ -191,9 +158,51 @@
             "transcribed_on": "2026-09-03"
           }
         }
+      ],
+      "policy": "Observing only whether a disclosure exists. No operator figure (WUE, withdrawal, consumption) is reproduced (2026-08-21 rule, Japan edition). We link to the disclosure page and record the level and the date checked.",
+      "figures_policy": "2026-09-04 指示 7：WUE を開示している社のうち、一次資料（サステナビリティ報告書の該当ページ）を直接確認して転記できた数値のみ figures に載せる（出所ページ番号つき）。転記していない社は「figure not transcribed」と表示する。数値の解釈・順位付けはしない。",
+      "name": "Water-disclosure status of major cloud / data-center operators (14 in the panel; WUE figure / volume / policy only / none)",
+      "data_status": "live",
+      "source": {
+        "name": "AI Lifeline first-party observation of official sustainability pages",
+        "license": "First-party observation of the existence of disclosure; no third-party figures are reproduced (2026-08-21 rule, Japan edition)",
+        "url": "https://ai-lifeline.org/us/water/"
+      },
+      "levels": {
+        "wue": "WUE figure disclosed",
+        "volume": "Total water withdrawal / consumption disclosed",
+        "policy": "Policy or targets only (no figure on the checked page)",
+        "none": "No disclosure found on the checked page",
+        "unconfirmed": "Could not be confirmed (page not retrievable or blocked)"
+      },
+      "checked": "2026-09-03",
+      "panel_summary": {
+        "wue": 7,
+        "none": 0,
+        "total": 14,
+        "policy_only": 3,
+        "unconfirmed": 0,
+        "checked": "2026-09-03",
+        "volume": 4,
+        "wue_figures_transcribed": 3
+      },
+      "unit": "companies",
+      "monthly": [
+        {
+          "period": "2026-09",
+          "value": 7,
+          "wue": 7,
+          "volume": 4,
+          "policy_only": 3,
+          "none": 0,
+          "unconfirmed": 0,
+          "total": 14,
+          "fetched_at": "2026-09-03"
+        }
       ]
     },
     "drought_area_d1_plus": {
+      "definition_note": "Cumulative statisticsType=1 as published: value = percent of the contiguous U.S. in categories D1-D4. Columns d0_plus..d4 are the other cumulative columns as published; none = percent not in D0-D4. Categories: D0 Abnormally Dry, D1 Moderate, D2 Severe, D3 Extreme, D4 Exceptional Drought (NDMC definitions).",
       "weekly": [
         {
           "date": "2025-12-30",
@@ -872,18 +881,57 @@
           "fetched_at": "2026-12-25 18:00"
         }
       ],
-      "causal_note": "Water is the cooling medium of AI: evaporative cooling and thermal power generation draw on the same regional water; a drying region tightens both at once. Drought extent is the public, weekly, nationwide signal of that pressure.",
-      "unit": "%",
+      "name": "CONUS area in drought, D1 (moderate) or worse - percent of area (U.S. Drought Monitor, weekly)",
+      "data_status": "live",
       "source": {
         "name": "U.S. Drought Monitor (National Drought Mitigation Center at the University of Nebraska-Lincoln, USDA, NOAA and NASA)",
         "license": "Free re-use with proper attribution (NDMC Web Policy, drought.unl.edu/WebPolicy.aspx; verified 2026-08-29 and 2026-09-03). Not an endorsement by NDMC.",
         "url": "https://droughtmonitor.unl.edu/"
       },
-      "name": "CONUS area in drought, D1 (moderate) or worse - percent of area (U.S. Drought Monitor, weekly)",
-      "definition_note": "Cumulative statisticsType=1 as published: value = percent of the contiguous U.S. in categories D1-D4. Columns d0_plus..d4 are the other cumulative columns as published; none = percent not in D0-D4. Categories: D0 Abnormally Dry, D1 Moderate, D2 Severe, D3 Extreme, D4 Exceptional Drought (NDMC definitions).",
-      "data_status": "live"
+      "causal_note": "Water is the cooling medium of AI: evaporative cooling and thermal power generation draw on the same regional water; a drying region tightens both at once. Drought extent is the public, weekly, nationwide signal of that pressure.",
+      "unit": "%"
+    },
+    "usgs_water_use_ledger": {
+      "reference": true,
+      "data_status": "live",
+      "name": "USGS - Estimated use of water in the United States (5-year compilation) - national figures as published (ledger)",
+      "checked": "2026-09-04",
+      "source": {
+        "name": "U.S. Geological Survey, Estimated use of water in the United States in 2015 (Circular 1441)",
+        "license": "Public domain (U.S. federal government work)",
+        "url": "https://pubs.usgs.gov/publication/cir1441"
+      },
+      "unit": "entries",
+      "entries": [
+        {
+          "date": "2018-06-19",
+          "kind": "publication",
+          "label": "USGS Circular 1441 (2015 estimates): total withdrawals about 322 billion gallons per day (Bgal/d), 9 percent less than in 2010 - the lowest level since before 1970",
+          "source_url": "https://pubs.usgs.gov/publication/cir1441",
+          "verified_on": "2026-09-04",
+          "note": "Abstract as published (retrieved 2026-09-04). Publication date as listed by USGS Publications Warehouse for Circular 1441."
+        },
+        {
+          "date": "2018-06-19",
+          "kind": "publication",
+          "label": "2015: freshwater withdrawals 281 Bgal/d (87 percent of total); thermoelectric power 133 Bgal/d (41 percent of total; 18 percent less than in 2010); public supply 7 percent less than in 2010",
+          "source_url": "https://pubs.usgs.gov/publication/cir1441",
+          "verified_on": "2026-09-04",
+          "note": "Thermoelectric power, irrigation and public supply accounted for 90 percent of total withdrawals in 2015 (abstract). Cooling of thermal power plants and public supply are the categories that data centers draw on indirectly and directly."
+        },
+        {
+          "date": null,
+          "kind": "not_yet_scheduled",
+          "label": "2020 compilation: USGS has not published a national 2020 water-use circular in the same form as of 2026-09-04 (the NWIS water-use retrieval now redirects to a USGS information page)",
+          "source_url": "https://www.usgs.gov/mission-areas/water-resources/science/accessing-water-use-data/",
+          "verified_on": "2026-09-04",
+          "note": "Frequency: 5-year compilation - does not meet the monthly-or-better rule; kept as an annual/irregular ledger (candidate_ledger in the chapter since 2026-09-03)."
+        }
+      ]
     },
     "drought_area_d1_plus_us_total": {
+      "reference_note": "Reference series: the Total area of interest as published by the USDM (includes Alaska, Hawaii and Puerto Rico). The headline series is CONUS.",
+      "reference": true,
       "weekly": [
         {
           "date": "2025-12-30",
@@ -1562,83 +1610,35 @@
           "fetched_at": "2026-12-25 18:00"
         }
       ],
-      "reference_note": "Reference series: the Total area of interest as published by the USDM (includes Alaska, Hawaii and Puerto Rico). The headline series is CONUS.",
-      "reference": true,
+      "name": "U.S. total (50 states + Puerto Rico) area in drought, D1 or worse - percent of area (weekly)",
+      "data_status": "live",
       "source": {
         "name": "U.S. Drought Monitor (National Drought Mitigation Center at the University of Nebraska-Lincoln, USDA, NOAA and NASA)",
         "license": "Free re-use with proper attribution (NDMC Web Policy, drought.unl.edu/WebPolicy.aspx; verified 2026-08-29 and 2026-09-03). Not an endorsement by NDMC.",
         "url": "https://droughtmonitor.unl.edu/"
       },
-      "name": "U.S. total (50 states + Puerto Rico) area in drought, D1 or worse - percent of area (weekly)",
-      "unit": "%",
-      "data_status": "live"
-    },
-    "usgs_water_use_ledger": {
-      "entries": [
-        {
-          "date": "2018-06-19",
-          "kind": "publication",
-          "label": "USGS Circular 1441 (2015 estimates): total withdrawals about 322 billion gallons per day (Bgal/d), 9 percent less than in 2010 - the lowest level since before 1970",
-          "source_url": "https://pubs.usgs.gov/publication/cir1441",
-          "verified_on": "2026-09-04",
-          "note": "Abstract as published (retrieved 2026-09-04). Publication date as listed by USGS Publications Warehouse for Circular 1441."
-        },
-        {
-          "date": "2018-06-19",
-          "kind": "publication",
-          "label": "2015: freshwater withdrawals 281 Bgal/d (87 percent of total); thermoelectric power 133 Bgal/d (41 percent of total; 18 percent less than in 2010); public supply 7 percent less than in 2010",
-          "source_url": "https://pubs.usgs.gov/publication/cir1441",
-          "verified_on": "2026-09-04",
-          "note": "Thermoelectric power, irrigation and public supply accounted for 90 percent of total withdrawals in 2015 (abstract). Cooling of thermal power plants and public supply are the categories that data centers draw on indirectly and directly."
-        },
-        {
-          "date": null,
-          "kind": "not_yet_scheduled",
-          "label": "2020 compilation: USGS has not published a national 2020 water-use circular in the same form as of 2026-09-04 (the NWIS water-use retrieval now redirects to a USGS information page)",
-          "source_url": "https://www.usgs.gov/mission-areas/water-resources/science/accessing-water-use-data/",
-          "verified_on": "2026-09-04",
-          "note": "Frequency: 5-year compilation - does not meet the monthly-or-better rule; kept as an annual/irregular ledger (candidate_ledger in the chapter since 2026-09-03)."
-        }
-      ],
-      "unit": "entries",
-      "checked": "2026-09-04",
-      "source": {
-        "name": "U.S. Geological Survey, Estimated use of water in the United States in 2015 (Circular 1441)",
-        "license": "Public domain (U.S. federal government work)",
-        "url": "https://pubs.usgs.gov/publication/cir1441"
-      },
-      "name": "USGS - Estimated use of water in the United States (5-year compilation) - national figures as published (ledger)",
-      "reference": true,
-      "data_status": "live"
+      "unit": "%"
     }
   },
+  "frequency_note": "Mixed-frequency chapter: the Drought Monitor is weekly (map released Thursdays, valid the preceding Tuesday; refetched daily so revisions are picked up); the disclosure ledger is re-verified by hand about monthly.",
+  "candidates": [
+    {
+      "name": "USGS water use - machine-readable re-retrieval (NWIS water-use service)",
+      "status": "candidate_unobserved",
+      "reason": "The national figures are published as a ledger above (Circular 1441); the NWIS retrieval endpoint now redirects to an information page (2026-09-04), so no machine-readable series exists yet."
+    },
+    {
+      "name": "Data-center water withdrawal by state",
+      "status": "candidate_unobserved",
+      "reason": "No public periodic statistic exists (checked 2026-09-03); operator disclosures are tracked in the ledger above instead."
+    }
+  ],
   "can_say": [
     "What percent of the contiguous U.S. (and of the U.S. total area) was in drought category D1 or worse each week, as the U.S. Drought Monitor publishes it.",
     "Whether each of the 14 cloud / data-center operators in the panel publishes a water disclosure, at which level (WUE figure / volume / policy only / none), with the page link and the date checked; and, for WUE disclosers, the figure only where it was transcribed directly from the primary-source report with its page number.",
     "The national water-use figures USGS published in its five-year compilation (ledger, as published)."
   ],
-  "cannot_say": [
-    "How much water U.S. data centers withdraw or consume, by state or by facility (no public periodic statistic exists; checked 2026-09-03).",
-    "Whether drought has constrained cooling at any specific facility or region (regional drought extent only).",
-    "Whether any drought level or disclosure count is good or bad (no threshold is inferred from the drought categories)."
-  ],
-  "generated": "2026-12-27 18:01",
-  "candidates": [
-    {
-      "reason": "The national figures are published as a ledger above (Circular 1441); the NWIS retrieval endpoint now redirects to an information page (2026-09-04), so no machine-readable series exists yet.",
-      "name": "USGS water use - machine-readable re-retrieval (NWIS water-use service)",
-      "status": "candidate_unobserved"
-    },
-    {
-      "reason": "No public periodic statistic exists (checked 2026-09-03); operator disclosures are tracked in the ledger above instead.",
-      "name": "Data-center water withdrawal by state",
-      "status": "candidate_unobserved"
-    }
-  ],
-  "frequency_note": "Mixed-frequency chapter: the Drought Monitor is weekly (map released Thursdays, valid the preceding Tuesday; refetched daily so revisions are picked up); the disclosure ledger is re-verified by hand about monthly.",
-  "status": "observing",
-  "status_note": "Observing only: no good/bad criterion is defined for this chapter (no threshold is inferred from the drought categories). Regional aggregates only; no facility-level data. Water-disclosure levels record whether a disclosure exists, never the figures themselves.",
-  "answer_line": "This chapter is observing (no good/bad criterion): observation started 2026-09-03, 4 series, latest confirmed 2026-12-22. Latest final value: CONUS area in drought (D1 or worse) 32.44% (2026-12-22). (Source: U.S. Drought Monitor; first-party disclosure ledger / updated 2026-12-27 18:01 JST)",
+  "answer_line": "This chapter is observing (no good/bad criterion): observation started 2026-09-03, 4 series, latest confirmed 2026-12-22. Latest final value: CONUS area in drought (D1 or worse) 32.44% (2026-12-22). (Source: U.S. Drought Monitor; first-party disclosure ledger / updated 2026-12-28 18:01 JST)",
   "answer_line_date": "2026-12-22",
   "answer_kind": "observing",
   "headline_answer": {
@@ -1660,7 +1660,7 @@
     },
     {
       "q": "What is the source and how often is it updated?",
-      "a": "Drought Monitor: weekly map (released Thursdays, valid the preceding Tuesday), refetched daily so revisions are picked up. Disclosure ledger: re-verified by hand about monthly. Observation started 2026-09-03. Last updated 2026-12-27 18:01 JST. Definition: 指標定義_US_水章.md v1.0. Machine-readable: https://ai-lifeline.org/us/api/water_us.json"
+      "a": "Drought Monitor: weekly map (released Thursdays, valid the preceding Tuesday), refetched daily so revisions are picked up. Disclosure ledger: re-verified by hand about monthly. Observation started 2026-09-03. Last updated 2026-12-28 18:01 JST. Definition: 指標定義_US_水章.md v1.0. Machine-readable: https://ai-lifeline.org/us/api/water_us.json"
     },
     {
       "q": "What can this data not tell you?",
@@ -1672,7 +1672,7 @@
     "api": "https://ai-lifeline.org/us/api/water_us.json",
     "last_confirmed": "2026-12-22",
     "next_expected": "2026-12-29",
-    "generated": "2026-12-27 18:01",
+    "generated": "2026-12-28 18:01",
     "observation_start": "2026-09-03",
     "series_count": 4,
     "series_not_yet_measured": 0,
