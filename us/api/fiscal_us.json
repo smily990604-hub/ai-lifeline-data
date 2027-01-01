@@ -1,7 +1,8 @@
 {
-  "summary": "This chapter is observing (no good/bad criterion): observation started 2026-08-30, 3 series, latest confirmed 2026-12-30. Latest final value: 10-year Treasury par yield 5.06% (2026-12-30). (Source: U.S. Department of the Treasury; Grants.gov / updated 2026-12-31 18:25 JST)",
+  "summary": "This chapter is observing (no good/bad criterion): observation started 2026-08-30, 3 series, latest confirmed 2026-12-30. Latest final value: 10-year Treasury par yield 5.06% (2026-12-30). (Source: U.S. Department of the Treasury; Grants.gov / updated 2027-01-01 18:19 JST)",
   "cite_as": "AI Lifeline, Fiscal & capital (United States edition), data confirmed 2026-12-30, https://ai-lifeline.org/us/fiscal/",
-  "region": "us",
+  "confirmed_note": "The daily array holds confirmed (completed) days only; the current day, if collected, sits in today_provisional.",
+  "status": "observing",
   "cannot_say": [
     "Whether a yield or a cash balance is good or bad for AI, or where rates are heading (no criterion; nothing here is financial advice).",
     "How much the federal government budgets or spends on AI (annual budget figures do not meet the monthly-or-better rule; kept as a candidate ledger).",
@@ -9,56 +10,19 @@
   ],
   "candidates": [
     {
-      "name": "AI-related federal budget (annual; irregular ledger)",
+      "reason": "Annual frequency does not meet the monthly-or-better rule; will be kept as a manual sourced ledger.",
       "status": "candidate_ledger",
-      "reason": "Annual frequency does not meet the monthly-or-better rule; will be kept as a manual sourced ledger."
+      "name": "AI-related federal budget (annual; irregular ledger)"
     }
   ],
-  "frequency_note": "Yields and TGA are daily (business days); the grants count is a daily snapshot aggregated monthly.",
-  "status": "observing",
-  "confirmed_note": "The daily array holds confirmed (completed) days only; the current day, if collected, sits in today_provisional.",
+  "can_say": [
+    "The daily par yield of U.S. Treasuries (headline 10-year), the opening balance of the Treasury General Account each business day, and how many funding opportunities matching \"artificial intelligence\" were posted on Grants.gov (monthly = last snapshot of the month).",
+    "Which days are confirmed and which is the provisional current day, and when each value was retrieved.",
+    "The exact Grants.gov query that defines the count, so it can be reproduced."
+  ],
   "series": {
     "ai_grants_open": {
-      "data_status": "live",
-      "source": {
-        "name": "Grants.gov search API",
-        "url": "https://grants.gov/api/api-guide",
-        "license": "U.S. federal government service. No key (search2 is unauthenticated)."
-      },
-      "today_provisional": {
-        "date": "2026-12-31",
-        "value": 142,
-        "as_of": "2026-12-31 18:24",
-        "note": "provisional (partial day, as of retrieval time)"
-      },
-      "name": "Posted funding opportunities matching the AI query (count; monthly = last snapshot of the month)",
-      "monthly": [
-        {
-          "period": "2026-08",
-          "value": 169,
-          "as_of": "2026-08-31"
-        },
-        {
-          "period": "2026-09",
-          "value": 160,
-          "as_of": "2026-09-30"
-        },
-        {
-          "period": "2026-10",
-          "value": 149,
-          "as_of": "2026-10-31"
-        },
-        {
-          "period": "2026-11",
-          "value": 125,
-          "as_of": "2026-11-30"
-        },
-        {
-          "period": "2026-12",
-          "value": 143,
-          "as_of": "2026-12-30"
-        }
-      ],
+      "causal_note": "Grant postings are the monthly pulse of the state actually opening its funding tap for AI — not a promise (budget), but a posted call.",
       "daily_snapshots": [
         {
           "date": "2026-08-29",
@@ -664,13 +628,519 @@
           "date": "2026-12-30",
           "value": 143,
           "fetched_at": "2026-12-30 18:03"
+        },
+        {
+          "date": "2026-12-31",
+          "value": 142,
+          "fetched_at": "2026-12-31 18:24"
+        }
+      ],
+      "monthly": [
+        {
+          "period": "2026-08",
+          "value": 169,
+          "as_of": "2026-08-31"
+        },
+        {
+          "period": "2026-09",
+          "value": 160,
+          "as_of": "2026-09-30"
+        },
+        {
+          "period": "2026-10",
+          "value": 149,
+          "as_of": "2026-10-31"
+        },
+        {
+          "period": "2026-11",
+          "value": 125,
+          "as_of": "2026-11-30"
+        },
+        {
+          "period": "2026-12",
+          "value": 142,
+          "as_of": "2026-12-31"
         }
       ],
       "query_definition": "Grants.gov search2 full-text keyword: \"artificial intelligence\", status: posted. Counts are defined entirely by this query.",
-      "causal_note": "Grant postings are the monthly pulse of the state actually opening its funding tap for AI — not a promise (budget), but a posted call."
+      "today_provisional": {
+        "date": "2027-01-01",
+        "value": 139,
+        "as_of": "2027-01-01 18:18",
+        "note": "provisional (partial day, as of retrieval time)"
+      },
+      "source": {
+        "name": "Grants.gov search API",
+        "url": "https://grants.gov/api/api-guide",
+        "license": "U.S. federal government service. No key (search2 is unauthenticated)."
+      },
+      "name": "Posted funding opportunities matching the AI query (count; monthly = last snapshot of the month)",
+      "data_status": "live"
+    },
+    "tga_balance": {
+      "causal_note": "The federal cash position is the upstream water level of public AI investment: when it tightens, AI programs are squeezed before private demand.",
+      "daily": [
+        {
+          "date": "2026-08-20",
+          "value": 936406.0,
+          "fetched_at": "2026-09-04 18:00"
+        },
+        {
+          "date": "2026-08-21",
+          "value": 935077.0,
+          "fetched_at": "2026-09-08 18:33"
+        },
+        {
+          "date": "2026-08-24",
+          "value": 933218.0,
+          "fetched_at": "2026-09-09 18:01"
+        },
+        {
+          "date": "2026-08-25",
+          "value": 966849.0,
+          "fetched_at": "2026-09-10 18:00"
+        },
+        {
+          "date": "2026-08-26",
+          "value": 994137.0,
+          "fetched_at": "2026-09-11 18:00"
+        },
+        {
+          "date": "2026-08-27",
+          "value": 959435.0,
+          "fetched_at": "2026-09-14 18:00"
+        },
+        {
+          "date": "2026-08-28",
+          "value": 950804.0,
+          "fetched_at": "2026-09-15 18:01"
+        },
+        {
+          "date": "2026-08-31",
+          "value": 971343.0,
+          "fetched_at": "2026-09-16 18:00"
+        },
+        {
+          "date": "2026-09-01",
+          "value": 1023554.0,
+          "fetched_at": "2026-09-17 18:00"
+        },
+        {
+          "date": "2026-09-02",
+          "value": 942793.0,
+          "fetched_at": "2026-09-18 18:00"
+        },
+        {
+          "date": "2026-09-03",
+          "value": 944364.0,
+          "fetched_at": "2026-09-21 18:01"
+        },
+        {
+          "date": "2026-09-04",
+          "value": 903928.0,
+          "fetched_at": "2026-09-22 18:00"
+        },
+        {
+          "date": "2026-09-08",
+          "value": 888923.0,
+          "fetched_at": "2026-09-23 18:00"
+        },
+        {
+          "date": "2026-09-09",
+          "value": 880019.0,
+          "fetched_at": "2026-09-24 18:01"
+        },
+        {
+          "date": "2026-09-10",
+          "value": 843705.0,
+          "fetched_at": "2026-09-25 18:00"
+        },
+        {
+          "date": "2026-09-11",
+          "value": 818110.0,
+          "fetched_at": "2026-09-28 18:00"
+        },
+        {
+          "date": "2026-09-14",
+          "value": 822200.0,
+          "fetched_at": "2026-09-29 18:01"
+        },
+        {
+          "date": "2026-09-15",
+          "value": 871224.0,
+          "fetched_at": "2026-09-30 18:00"
+        },
+        {
+          "date": "2026-09-16",
+          "value": 991557.0,
+          "fetched_at": "2026-10-01 18:01"
+        },
+        {
+          "date": "2026-09-17",
+          "value": 991708.0,
+          "fetched_at": "2026-10-02 18:02"
+        },
+        {
+          "date": "2026-09-18",
+          "value": 972675.0,
+          "fetched_at": "2026-10-05 18:01"
+        },
+        {
+          "date": "2026-09-21",
+          "value": 985932.0,
+          "fetched_at": "2026-10-06 18:01"
+        },
+        {
+          "date": "2026-09-22",
+          "value": 1004391.0,
+          "fetched_at": "2026-10-07 18:00"
+        },
+        {
+          "date": "2026-09-23",
+          "value": 957409.0,
+          "fetched_at": "2026-10-08 18:00"
+        },
+        {
+          "date": "2026-09-24",
+          "value": 947317.0,
+          "fetched_at": "2026-10-09 18:01"
+        },
+        {
+          "date": "2026-09-25",
+          "value": 924627.0,
+          "fetched_at": "2026-10-13 18:01"
+        },
+        {
+          "date": "2026-09-28",
+          "value": 945290.0,
+          "fetched_at": "2026-10-14 18:01"
+        },
+        {
+          "date": "2026-09-29",
+          "value": 959572.0,
+          "fetched_at": "2026-10-15 18:00"
+        },
+        {
+          "date": "2026-09-30",
+          "value": 936600.0,
+          "fetched_at": "2026-10-16 18:01"
+        },
+        {
+          "date": "2026-10-01",
+          "value": 984046.0,
+          "fetched_at": "2026-10-19 18:01"
+        },
+        {
+          "date": "2026-10-02",
+          "value": 893699.0,
+          "fetched_at": "2026-10-20 18:01"
+        },
+        {
+          "date": "2026-10-05",
+          "value": 871181.0,
+          "fetched_at": "2026-10-21 18:01"
+        },
+        {
+          "date": "2026-10-06",
+          "value": 883335.0,
+          "fetched_at": "2026-10-22 18:01"
+        },
+        {
+          "date": "2026-10-07",
+          "value": 885414.0,
+          "fetched_at": "2026-10-23 18:01"
+        },
+        {
+          "date": "2026-10-08",
+          "value": 885783.0,
+          "fetched_at": "2026-10-26 18:00"
+        },
+        {
+          "date": "2026-10-09",
+          "value": 887469.0,
+          "fetched_at": "2026-10-27 18:00"
+        },
+        {
+          "date": "2026-10-13",
+          "value": 872526.0,
+          "fetched_at": "2026-10-28 18:01"
+        },
+        {
+          "date": "2026-10-14",
+          "value": 920214.0,
+          "fetched_at": "2026-10-29 18:01"
+        },
+        {
+          "date": "2026-10-15",
+          "value": 885823.0,
+          "fetched_at": "2026-10-29 18:01"
+        },
+        {
+          "date": "2026-10-16",
+          "value": 934690.0,
+          "fetched_at": "2026-11-03 00:41"
+        },
+        {
+          "date": "2026-10-19",
+          "value": 948492.0,
+          "fetched_at": "2026-11-03 18:00"
+        },
+        {
+          "date": "2026-10-20",
+          "value": 965045.0,
+          "fetched_at": "2026-11-04 18:00"
+        },
+        {
+          "date": "2026-10-21",
+          "value": 973653.0,
+          "fetched_at": "2026-11-05 18:01"
+        },
+        {
+          "date": "2026-10-22",
+          "value": 945153.0,
+          "fetched_at": "2026-11-06 18:00"
+        },
+        {
+          "date": "2026-10-23",
+          "value": 961759.0,
+          "fetched_at": "2026-11-09 18:01"
+        },
+        {
+          "date": "2026-10-26",
+          "value": 982489.0,
+          "fetched_at": "2026-11-10 18:01"
+        },
+        {
+          "date": "2026-10-27",
+          "value": 1020700.0,
+          "fetched_at": "2026-11-12 18:01"
+        },
+        {
+          "date": "2026-10-28",
+          "value": 1052530.0,
+          "fetched_at": "2026-11-13 18:01"
+        },
+        {
+          "date": "2026-10-29",
+          "value": 1015632.0,
+          "fetched_at": "2026-11-16 18:01"
+        },
+        {
+          "date": "2026-10-30",
+          "value": 1040236.0,
+          "fetched_at": "2026-11-17 18:01"
+        },
+        {
+          "date": "2026-11-02",
+          "value": 951593.0,
+          "fetched_at": "2026-11-18 18:00"
+        },
+        {
+          "date": "2026-11-03",
+          "value": 930757.0,
+          "fetched_at": "2026-11-19 18:01"
+        },
+        {
+          "date": "2026-11-04",
+          "value": 938208.0,
+          "fetched_at": "2026-11-20 18:01"
+        },
+        {
+          "date": "2026-11-05",
+          "value": 936248.0,
+          "fetched_at": "2026-11-23 18:01"
+        },
+        {
+          "date": "2026-11-06",
+          "value": 922752.0,
+          "fetched_at": "2026-11-24 18:01"
+        },
+        {
+          "date": "2026-11-09",
+          "value": 910313.0,
+          "fetched_at": "2026-11-25 18:02"
+        },
+        {
+          "date": "2026-11-10",
+          "value": 922633.0,
+          "fetched_at": "2026-11-27 18:24"
+        },
+        {
+          "date": "2026-11-12",
+          "value": 912134.0,
+          "fetched_at": "2026-11-30 18:01"
+        },
+        {
+          "date": "2026-11-13",
+          "value": 933127.0,
+          "fetched_at": "2026-12-01 18:03"
+        },
+        {
+          "date": "2026-11-16",
+          "value": 924618.0,
+          "fetched_at": "2026-12-02 18:07"
+        },
+        {
+          "date": "2026-11-17",
+          "value": 895774.0,
+          "fetched_at": "2026-12-03 18:18"
+        },
+        {
+          "date": "2026-11-18",
+          "value": 921222.0,
+          "fetched_at": "2026-12-04 18:00"
+        },
+        {
+          "date": "2026-11-19",
+          "value": 892310.0,
+          "fetched_at": "2026-12-07 18:00"
+        },
+        {
+          "date": "2026-11-20",
+          "value": 891223.0,
+          "fetched_at": "2026-12-08 18:00"
+        },
+        {
+          "date": "2026-11-23",
+          "value": 880764.0,
+          "fetched_at": "2026-12-08 18:00"
+        },
+        {
+          "date": "2026-11-24",
+          "value": 898796.0,
+          "fetched_at": "2026-12-10 18:00"
+        },
+        {
+          "date": "2026-11-25",
+          "value": 958390.0,
+          "fetched_at": "2026-12-10 18:00"
+        },
+        {
+          "date": "2026-11-27",
+          "value": 923563.0,
+          "fetched_at": "2026-12-14 18:01"
+        },
+        {
+          "date": "2026-11-30",
+          "value": 965602.0,
+          "fetched_at": "2026-12-15 18:01"
+        },
+        {
+          "date": "2026-12-01",
+          "value": 1031763.0,
+          "fetched_at": "2026-12-16 18:01"
+        },
+        {
+          "date": "2026-12-02",
+          "value": 942107.0,
+          "fetched_at": "2026-12-17 18:01"
+        },
+        {
+          "date": "2026-12-03",
+          "value": 944665.0,
+          "fetched_at": "2026-12-18 18:00"
+        },
+        {
+          "date": "2026-12-04",
+          "value": 888126.0,
+          "fetched_at": "2026-12-21 18:00"
+        },
+        {
+          "date": "2026-12-07",
+          "value": 871712.0,
+          "fetched_at": "2026-12-22 18:00"
+        },
+        {
+          "date": "2026-12-08",
+          "value": 885747.0,
+          "fetched_at": "2026-12-23 18:00"
+        },
+        {
+          "date": "2026-12-09",
+          "value": 860601.0,
+          "fetched_at": "2026-12-24 18:00"
+        },
+        {
+          "date": "2026-12-10",
+          "value": 823025.0,
+          "fetched_at": "2026-12-28 18:00"
+        },
+        {
+          "date": "2026-12-11",
+          "value": 805541.0,
+          "fetched_at": "2026-12-29 18:01"
+        },
+        {
+          "date": "2026-12-14",
+          "value": 811439.0,
+          "fetched_at": "2026-12-30 18:03"
+        },
+        {
+          "date": "2026-12-15",
+          "value": 847773.0,
+          "fetched_at": "2026-12-31 18:24"
+        },
+        {
+          "date": "2026-12-16",
+          "value": 935705.0,
+          "fetched_at": "2027-01-01 18:18"
+        },
+        {
+          "date": "2026-12-17",
+          "value": 924399.0,
+          "fetched_at": "2027-01-01 18:18"
+        },
+        {
+          "date": "2026-12-18",
+          "value": 902930.0,
+          "fetched_at": "2027-01-01 18:18"
+        },
+        {
+          "date": "2026-12-21",
+          "value": 901730.0,
+          "fetched_at": "2027-01-01 18:18"
+        },
+        {
+          "date": "2026-12-22",
+          "value": 916207.0,
+          "fetched_at": "2027-01-01 18:18"
+        },
+        {
+          "date": "2026-12-23",
+          "value": 905768.0,
+          "fetched_at": "2027-01-01 18:18"
+        },
+        {
+          "date": "2026-12-24",
+          "value": 872525.0,
+          "fetched_at": "2027-01-01 18:18"
+        },
+        {
+          "date": "2026-12-28",
+          "value": 877329.0,
+          "fetched_at": "2027-01-01 18:18"
+        },
+        {
+          "date": "2026-12-29",
+          "value": 947561.0,
+          "fetched_at": "2027-01-01 18:18"
+        },
+        {
+          "date": "2026-12-30",
+          "value": 913945.0,
+          "fetched_at": "2027-01-01 18:18"
+        }
+      ],
+      "name": "Treasury General Account opening balance (millions of USD, daily)",
+      "source": {
+        "name": "U.S. Department of the Treasury, Daily Treasury Statement (Fiscal Data)",
+        "url": "https://fiscaldata.treasury.gov/datasets/daily-treasury-statement/",
+        "license": "Public domain (U.S. federal government work). No key."
+      },
+      "data_status": "live"
     },
     "treasury_yield": {
-      "name": "Daily Treasury Par Yield Curve (%, headline 10Y)",
+      "causal_note": "Data centers and GPUs are financed with debt; the long rate sets the funding cost and the discount rate of future AI revenue.",
       "daily": [
         {
           "date": "2026-08-20",
@@ -1303,485 +1773,20 @@
           "fetched_at": "2026-12-31 18:24"
         }
       ],
+      "name": "Daily Treasury Par Yield Curve (%, headline 10Y)",
       "source": {
         "name": "U.S. Department of the Treasury, Daily Treasury Par Yield Curve Rates",
         "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/",
         "license": "Public domain (U.S. federal government work). No key."
       },
-      "data_status": "live",
-      "causal_note": "Data centers and GPUs are financed with debt; the long rate sets the funding cost and the discount rate of future AI revenue."
-    },
-    "tga_balance": {
-      "name": "Treasury General Account opening balance (millions of USD, daily)",
-      "daily": [
-        {
-          "date": "2026-08-19",
-          "value": 961952.0,
-          "fetched_at": "2026-09-03 21:53"
-        },
-        {
-          "date": "2026-08-20",
-          "value": 936406.0,
-          "fetched_at": "2026-09-04 18:00"
-        },
-        {
-          "date": "2026-08-21",
-          "value": 935077.0,
-          "fetched_at": "2026-09-08 18:33"
-        },
-        {
-          "date": "2026-08-24",
-          "value": 933218.0,
-          "fetched_at": "2026-09-09 18:01"
-        },
-        {
-          "date": "2026-08-25",
-          "value": 966849.0,
-          "fetched_at": "2026-09-10 18:00"
-        },
-        {
-          "date": "2026-08-26",
-          "value": 994137.0,
-          "fetched_at": "2026-09-11 18:00"
-        },
-        {
-          "date": "2026-08-27",
-          "value": 959435.0,
-          "fetched_at": "2026-09-14 18:00"
-        },
-        {
-          "date": "2026-08-28",
-          "value": 950804.0,
-          "fetched_at": "2026-09-15 18:01"
-        },
-        {
-          "date": "2026-08-31",
-          "value": 971343.0,
-          "fetched_at": "2026-09-16 18:00"
-        },
-        {
-          "date": "2026-09-01",
-          "value": 1023554.0,
-          "fetched_at": "2026-09-17 18:00"
-        },
-        {
-          "date": "2026-09-02",
-          "value": 942793.0,
-          "fetched_at": "2026-09-18 18:00"
-        },
-        {
-          "date": "2026-09-03",
-          "value": 944364.0,
-          "fetched_at": "2026-09-21 18:01"
-        },
-        {
-          "date": "2026-09-04",
-          "value": 903928.0,
-          "fetched_at": "2026-09-22 18:00"
-        },
-        {
-          "date": "2026-09-08",
-          "value": 888923.0,
-          "fetched_at": "2026-09-23 18:00"
-        },
-        {
-          "date": "2026-09-09",
-          "value": 880019.0,
-          "fetched_at": "2026-09-24 18:01"
-        },
-        {
-          "date": "2026-09-10",
-          "value": 843705.0,
-          "fetched_at": "2026-09-25 18:00"
-        },
-        {
-          "date": "2026-09-11",
-          "value": 818110.0,
-          "fetched_at": "2026-09-28 18:00"
-        },
-        {
-          "date": "2026-09-14",
-          "value": 822200.0,
-          "fetched_at": "2026-09-29 18:01"
-        },
-        {
-          "date": "2026-09-15",
-          "value": 871224.0,
-          "fetched_at": "2026-09-30 18:00"
-        },
-        {
-          "date": "2026-09-16",
-          "value": 991557.0,
-          "fetched_at": "2026-10-01 18:01"
-        },
-        {
-          "date": "2026-09-17",
-          "value": 991708.0,
-          "fetched_at": "2026-10-02 18:02"
-        },
-        {
-          "date": "2026-09-18",
-          "value": 972675.0,
-          "fetched_at": "2026-10-05 18:01"
-        },
-        {
-          "date": "2026-09-21",
-          "value": 985932.0,
-          "fetched_at": "2026-10-06 18:01"
-        },
-        {
-          "date": "2026-09-22",
-          "value": 1004391.0,
-          "fetched_at": "2026-10-07 18:00"
-        },
-        {
-          "date": "2026-09-23",
-          "value": 957409.0,
-          "fetched_at": "2026-10-08 18:00"
-        },
-        {
-          "date": "2026-09-24",
-          "value": 947317.0,
-          "fetched_at": "2026-10-09 18:01"
-        },
-        {
-          "date": "2026-09-25",
-          "value": 924627.0,
-          "fetched_at": "2026-10-13 18:01"
-        },
-        {
-          "date": "2026-09-28",
-          "value": 945290.0,
-          "fetched_at": "2026-10-14 18:01"
-        },
-        {
-          "date": "2026-09-29",
-          "value": 959572.0,
-          "fetched_at": "2026-10-15 18:00"
-        },
-        {
-          "date": "2026-09-30",
-          "value": 936600.0,
-          "fetched_at": "2026-10-16 18:01"
-        },
-        {
-          "date": "2026-10-01",
-          "value": 984046.0,
-          "fetched_at": "2026-10-19 18:01"
-        },
-        {
-          "date": "2026-10-02",
-          "value": 893699.0,
-          "fetched_at": "2026-10-20 18:01"
-        },
-        {
-          "date": "2026-10-05",
-          "value": 871181.0,
-          "fetched_at": "2026-10-21 18:01"
-        },
-        {
-          "date": "2026-10-06",
-          "value": 883335.0,
-          "fetched_at": "2026-10-22 18:01"
-        },
-        {
-          "date": "2026-10-07",
-          "value": 885414.0,
-          "fetched_at": "2026-10-23 18:01"
-        },
-        {
-          "date": "2026-10-08",
-          "value": 885783.0,
-          "fetched_at": "2026-10-26 18:00"
-        },
-        {
-          "date": "2026-10-09",
-          "value": 887469.0,
-          "fetched_at": "2026-10-27 18:00"
-        },
-        {
-          "date": "2026-10-13",
-          "value": 872526.0,
-          "fetched_at": "2026-10-28 18:01"
-        },
-        {
-          "date": "2026-10-14",
-          "value": 920214.0,
-          "fetched_at": "2026-10-29 18:01"
-        },
-        {
-          "date": "2026-10-15",
-          "value": 885823.0,
-          "fetched_at": "2026-10-29 18:01"
-        },
-        {
-          "date": "2026-10-16",
-          "value": 934690.0,
-          "fetched_at": "2026-11-03 00:41"
-        },
-        {
-          "date": "2026-10-19",
-          "value": 948492.0,
-          "fetched_at": "2026-11-03 18:00"
-        },
-        {
-          "date": "2026-10-20",
-          "value": 965045.0,
-          "fetched_at": "2026-11-04 18:00"
-        },
-        {
-          "date": "2026-10-21",
-          "value": 973653.0,
-          "fetched_at": "2026-11-05 18:01"
-        },
-        {
-          "date": "2026-10-22",
-          "value": 945153.0,
-          "fetched_at": "2026-11-06 18:00"
-        },
-        {
-          "date": "2026-10-23",
-          "value": 961759.0,
-          "fetched_at": "2026-11-09 18:01"
-        },
-        {
-          "date": "2026-10-26",
-          "value": 982489.0,
-          "fetched_at": "2026-11-10 18:01"
-        },
-        {
-          "date": "2026-10-27",
-          "value": 1020700.0,
-          "fetched_at": "2026-11-12 18:01"
-        },
-        {
-          "date": "2026-10-28",
-          "value": 1052530.0,
-          "fetched_at": "2026-11-13 18:01"
-        },
-        {
-          "date": "2026-10-29",
-          "value": 1015632.0,
-          "fetched_at": "2026-11-16 18:01"
-        },
-        {
-          "date": "2026-10-30",
-          "value": 1040236.0,
-          "fetched_at": "2026-11-17 18:01"
-        },
-        {
-          "date": "2026-11-02",
-          "value": 951593.0,
-          "fetched_at": "2026-11-18 18:00"
-        },
-        {
-          "date": "2026-11-03",
-          "value": 930757.0,
-          "fetched_at": "2026-11-19 18:01"
-        },
-        {
-          "date": "2026-11-04",
-          "value": 938208.0,
-          "fetched_at": "2026-11-20 18:01"
-        },
-        {
-          "date": "2026-11-05",
-          "value": 936248.0,
-          "fetched_at": "2026-11-23 18:01"
-        },
-        {
-          "date": "2026-11-06",
-          "value": 922752.0,
-          "fetched_at": "2026-11-24 18:01"
-        },
-        {
-          "date": "2026-11-09",
-          "value": 910313.0,
-          "fetched_at": "2026-11-25 18:02"
-        },
-        {
-          "date": "2026-11-10",
-          "value": 922633.0,
-          "fetched_at": "2026-11-27 18:24"
-        },
-        {
-          "date": "2026-11-12",
-          "value": 912134.0,
-          "fetched_at": "2026-11-30 18:01"
-        },
-        {
-          "date": "2026-11-13",
-          "value": 933127.0,
-          "fetched_at": "2026-12-01 18:03"
-        },
-        {
-          "date": "2026-11-16",
-          "value": 924618.0,
-          "fetched_at": "2026-12-02 18:07"
-        },
-        {
-          "date": "2026-11-17",
-          "value": 895774.0,
-          "fetched_at": "2026-12-03 18:18"
-        },
-        {
-          "date": "2026-11-18",
-          "value": 921222.0,
-          "fetched_at": "2026-12-04 18:00"
-        },
-        {
-          "date": "2026-11-19",
-          "value": 892310.0,
-          "fetched_at": "2026-12-07 18:00"
-        },
-        {
-          "date": "2026-11-20",
-          "value": 891223.0,
-          "fetched_at": "2026-12-08 18:00"
-        },
-        {
-          "date": "2026-11-23",
-          "value": 880764.0,
-          "fetched_at": "2026-12-08 18:00"
-        },
-        {
-          "date": "2026-11-24",
-          "value": 898796.0,
-          "fetched_at": "2026-12-10 18:00"
-        },
-        {
-          "date": "2026-11-25",
-          "value": 958390.0,
-          "fetched_at": "2026-12-10 18:00"
-        },
-        {
-          "date": "2026-11-27",
-          "value": 923563.0,
-          "fetched_at": "2026-12-14 18:01"
-        },
-        {
-          "date": "2026-11-30",
-          "value": 965602.0,
-          "fetched_at": "2026-12-15 18:01"
-        },
-        {
-          "date": "2026-12-01",
-          "value": 1031763.0,
-          "fetched_at": "2026-12-16 18:01"
-        },
-        {
-          "date": "2026-12-02",
-          "value": 942107.0,
-          "fetched_at": "2026-12-17 18:01"
-        },
-        {
-          "date": "2026-12-03",
-          "value": 944665.0,
-          "fetched_at": "2026-12-18 18:00"
-        },
-        {
-          "date": "2026-12-04",
-          "value": 888126.0,
-          "fetched_at": "2026-12-21 18:00"
-        },
-        {
-          "date": "2026-12-07",
-          "value": 871712.0,
-          "fetched_at": "2026-12-22 18:00"
-        },
-        {
-          "date": "2026-12-08",
-          "value": 885747.0,
-          "fetched_at": "2026-12-23 18:00"
-        },
-        {
-          "date": "2026-12-09",
-          "value": 860601.0,
-          "fetched_at": "2026-12-24 18:00"
-        },
-        {
-          "date": "2026-12-10",
-          "value": 823025.0,
-          "fetched_at": "2026-12-28 18:00"
-        },
-        {
-          "date": "2026-12-11",
-          "value": 805541.0,
-          "fetched_at": "2026-12-29 18:01"
-        },
-        {
-          "date": "2026-12-14",
-          "value": 811439.0,
-          "fetched_at": "2026-12-30 18:03"
-        },
-        {
-          "date": "2026-12-15",
-          "value": 847773.0,
-          "fetched_at": "2026-12-31 18:24"
-        },
-        {
-          "date": "2026-12-16",
-          "value": 935705.0,
-          "fetched_at": "2026-12-31 18:24"
-        },
-        {
-          "date": "2026-12-17",
-          "value": 924399.0,
-          "fetched_at": "2026-12-31 18:24"
-        },
-        {
-          "date": "2026-12-18",
-          "value": 902930.0,
-          "fetched_at": "2026-12-31 18:24"
-        },
-        {
-          "date": "2026-12-21",
-          "value": 901730.0,
-          "fetched_at": "2026-12-31 18:24"
-        },
-        {
-          "date": "2026-12-22",
-          "value": 916207.0,
-          "fetched_at": "2026-12-31 18:24"
-        },
-        {
-          "date": "2026-12-23",
-          "value": 905768.0,
-          "fetched_at": "2026-12-31 18:24"
-        },
-        {
-          "date": "2026-12-24",
-          "value": 872525.0,
-          "fetched_at": "2026-12-31 18:24"
-        },
-        {
-          "date": "2026-12-28",
-          "value": 877329.0,
-          "fetched_at": "2026-12-31 18:24"
-        },
-        {
-          "date": "2026-12-29",
-          "value": 947561.0,
-          "fetched_at": "2026-12-31 18:24"
-        }
-      ],
-      "source": {
-        "name": "U.S. Department of the Treasury, Daily Treasury Statement (Fiscal Data)",
-        "url": "https://fiscaldata.treasury.gov/datasets/daily-treasury-statement/",
-        "license": "Public domain (U.S. federal government work). No key."
-      },
-      "data_status": "live",
-      "causal_note": "The federal cash position is the upstream water level of public AI investment: when it tightens, AI programs are squeezed before private demand."
+      "data_status": "live"
     }
   },
-  "can_say": [
-    "The daily par yield of U.S. Treasuries (headline 10-year), the opening balance of the Treasury General Account each business day, and how many funding opportunities matching \"artificial intelligence\" were posted on Grants.gov (monthly = last snapshot of the month).",
-    "Which days are confirmed and which is the provisional current day, and when each value was retrieved.",
-    "The exact Grants.gov query that defines the count, so it can be reproduced."
-  ],
-  "generated": "2026-12-31 18:25",
   "status_note": "Observing only: no good/bad criterion is defined. Not a macro-economics dashboard — series are limited to those with a stated causal link to AI infrastructure.",
-  "answer_line": "This chapter is observing (no good/bad criterion): observation started 2026-08-30, 3 series, latest confirmed 2026-12-30. Latest final value: 10-year Treasury par yield 5.06% (2026-12-30). (Source: U.S. Department of the Treasury; Grants.gov / updated 2026-12-31 18:25 JST)",
+  "region": "us",
+  "generated": "2027-01-01 18:19",
+  "frequency_note": "Yields and TGA are daily (business days); the grants count is a daily snapshot aggregated monthly.",
+  "answer_line": "This chapter is observing (no good/bad criterion): observation started 2026-08-30, 3 series, latest confirmed 2026-12-30. Latest final value: 10-year Treasury par yield 5.06% (2026-12-30). (Source: U.S. Department of the Treasury; Grants.gov / updated 2027-01-01 18:19 JST)",
   "answer_line_date": "2026-12-30",
   "answer_kind": "observing",
   "headline_answer": {
@@ -1799,11 +1804,11 @@
     },
     {
       "q": "What is the Treasury General Account balance, and how many AI grant opportunities are posted?",
-      "a": "TGA opening balance 947,561 million USD on 2026-12-29 (Daily Treasury Statement); 143 posted Grants.gov opportunities matching the fixed AI query as the last snapshot of 2026-12. Counts are defined entirely by that query."
+      "a": "TGA opening balance 913,945 million USD on 2026-12-30 (Daily Treasury Statement); 142 posted Grants.gov opportunities matching the fixed AI query as the last snapshot of 2026-12. Counts are defined entirely by that query."
     },
     {
       "q": "What is the source and how often is it updated?",
-      "a": "Treasury yields and the TGA are business-daily; the grants count is a daily snapshot aggregated monthly. Not a macro dashboard: each series carries a stated causal link to AI infrastructure. Observation started 2026-08-30. Last updated 2026-12-31 18:25 JST. Machine-readable: https://ai-lifeline.org/us/api/fiscal_us.json"
+      "a": "Treasury yields and the TGA are business-daily; the grants count is a daily snapshot aggregated monthly. Not a macro dashboard: each series carries a stated causal link to AI infrastructure. Observation started 2026-08-30. Last updated 2027-01-01 18:19 JST. Machine-readable: https://ai-lifeline.org/us/api/fiscal_us.json"
     },
     {
       "q": "What can this data not tell you?",
@@ -1814,8 +1819,8 @@
     "page": "https://ai-lifeline.org/us/fiscal/",
     "api": "https://ai-lifeline.org/us/api/fiscal_us.json",
     "last_confirmed": "2026-12-30",
-    "next_expected": "2026-12-30",
-    "generated": "2026-12-31 18:25",
+    "next_expected": "2026-12-31",
+    "generated": "2027-01-01 18:19",
     "observation_start": "2026-08-30",
     "series_count": 3,
     "series_not_yet_measured": 0,
