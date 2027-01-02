@@ -1,40 +1,69 @@
 {
-  "pages": {
-    "ja": "/jp/upcoming/",
-    "en": "/upcoming/"
-  },
-  "ics": "/api/upcoming.ics",
+  "sources": [
+    {
+      "name": "AI Act staged application calendar (OJ dates, verified against the Official Journal text)",
+      "verified_on": "2026-09-03",
+      "url": "http://data.europa.eu/eli/reg/2024/1689/oj",
+      "note": "Dates only, no interpretation. Updated only when a further amendment is published in the OJ.",
+      "region": "eu"
+    },
+    {
+      "name": "European Commission \"Have your say\" (public consultations)",
+      "verified_on": "2026-09-03",
+      "url": "https://ec.europa.eu/info/law/better-regulation/have-your-say_en",
+      "note": "Not adopted as a data source (no official machine-readable feed; this site does not scrape it). Link only - no consultation deadlines from the EU are listed here.",
+      "region": "eu"
+    },
+    {
+      "name": "e-Gov パブリック・コメント（AIの生存条件に関わる案件を自前抽出・毎日）",
+      "verified_on": "2027-01-02",
+      "url": "https://public-comment.e-gov.go.jp/",
+      "note": "Only cases matching the site keyword filter (see /jp/api/pubcomment.json keywords). Deadlines as listed by e-Gov.",
+      "region": "jp"
+    },
+    {
+      "name": "法規制章 ライフサイクル台帳（一次出所の確認日つき・手動）",
+      "verified_on": "2026-08-20",
+      "url": "https://ai-lifeline.org/jp/houkisei/",
+      "note": "Only entries with a confirmed future date (date_iso) appear. Deliberation-stage items without a date are not listed.",
+      "region": "jp"
+    },
+    {
+      "name": "Federal Register API (documents matching the exact full-text query \"artificial intelligence\", 180-day window)",
+      "verified_on": "2027-01-02",
+      "url": "https://www.federalregister.gov/developers/documentation/api/v1",
+      "note": "Comment closing dates and effective dates as published in the Federal Register. Coverage is defined entirely by the query.",
+      "region": "us"
+    },
+    {
+      "name": "e-Gov Law Search API (laws.e-gov.go.jp, law_id 421AC0000000059, revision list)",
+      "verified_on": "2026-09-04",
+      "url": "https://laws.e-gov.go.jp/law/421AC0000000059",
+      "note": "Chapter 9 (market participation) regime calendar: stage dates from primary legal sources only; unfixed stages are not listed.",
+      "region": "jp"
+    },
+    {
+      "name": "U.S. Government Publishing Office (govinfo, statute text) and Federal Register API (rulemaking)",
+      "verified_on": "2026-09-04",
+      "url": "https://www.govinfo.gov/content/pkg/PLAW-119publ27/html/PLAW-119publ27.htm",
+      "note": "Chapter 9 (market participation) regime calendar: stage dates from primary legal sources only; unfixed stages are not listed.",
+      "region": "us"
+    },
+    {
+      "name": "Publications Office Cellar SPARQL (CELEX 32023R1114: work date, entry-into-force / application dates)",
+      "verified_on": "2026-09-04",
+      "url": "http://data.europa.eu/eli/reg/2023/1114/oj",
+      "note": "Chapter 9 (market participation) regime calendar: stage dates from primary legal sources only; unfixed stages are not listed.",
+      "region": "eu"
+    }
+  ],
   "kinds": {
-    "consultation_deadline": "public comment / consultation closing date",
     "ai_act_stage": "staged application date of the EU AI Act (OJ)",
     "effective_date": "confirmed date on which a legal act applies or takes effect",
-    "market_regime_stage": "chapter 9 (market participation): stage date of a stablecoin / payment regime fixed by a primary legal source"
+    "market_regime_stage": "chapter 9 (market participation): stage date of a stablecoin / payment regime fixed by a primary legal source",
+    "consultation_deadline": "public comment / consultation closing date"
   },
   "events": [
-    {
-      "date": "2027-01-01",
-      "region": "us",
-      "kind": "effective_date",
-      "title": "Effective (Federal Register): Medicare and Medicaid Programs; CY 2027 Payment Policies Under the Physician Fee Schedule and Other Changes to Part B Payment and Coverage Policies; Medicare Shared Savings Program Requirements; and Medicare Prescription Drug Inflation Rebate Program",
-      "title_ja": "施行・発効（米国 Federal Register）：Medicare and Medicaid Programs; CY 2027 Payment Policies Under the Physician Fee Schedule and Other Changes to Part B Payment and Coverage Policies; Medicare Shared Savings Program Requirements; and Medicare Prescription Drug Inflation Rebate Program",
-      "detail": "Health and Human Services Department; Centers for Medicare & Medicaid Services · Rule · published 2026-11-09 · document 2026-22743. Matched the site's full-text query (may mention artificial intelligence only incidentally; coverage is defined by the query).",
-      "detail_ja": "Health and Human Services Department; Centers for Medicare & Medicaid Services・Rule・公表 2026-11-09・文書 2026-22743。当サイトの全文検索クエリに該当した文書（AIへの言及が付随的な場合を含む。範囲はクエリで定義）",
-      "source": "Federal Register (federalregister.gov) API",
-      "url": "https://www.federalregister.gov/documents/2026/11/09/2026-22743/medicare-and-medicaid-programs-cy-2027-payment-policies-under-the-physician-fee-schedule-and-other",
-      "verified_on": "2027-01-01"
-    },
-    {
-      "date": "2027-01-01",
-      "region": "us",
-      "kind": "effective_date",
-      "title": "Effective (Federal Register): Medicare Program: Hospital Outpatient Prospective Payment and Ambulatory Surgical Center Payment Systems; and Quality Reporting Programs; including the Hospital Outpatient Quality Reporting Program and Ambulatory Surgical Center Quality Program; Request for Information on Strengthening the Standardization and Comparability of Hospital Price Transparency (HPT) Data; Prior Authorization; Accrediting Organization (AO) Deeming for Emergency Medical Treatment and Labor Act (EMTALA); and Notices of Closure of Teaching Hospitals and Opportunities To Apply for Available Slots",
-      "title_ja": "施行・発効（米国 Federal Register）：Medicare Program: Hospital Outpatient Prospective Payment and Ambulatory Surgical Center Payment Systems; and Quality Reporting Programs; including the Hospital Outpatient Quality Reporting Program and Ambulatory Surgical Center Quality Program; Request for Information on Strengthening the Standardization and Comparability of Hospital Price Transparency (HPT) Data; Prior Authorization; Accrediting Organization (AO) Deeming for Emergency Medical Treatment and Labor Act (EMTALA); and Notices of Closure of Teaching Hospitals and Opportunities To Apply for Available Slots",
-      "detail": "Health and Human Services Department; Centers for Medicare & Medicaid Services · Rule · published 2026-11-06 · document 2026-22739. Matched the site's full-text query (may mention artificial intelligence only incidentally; coverage is defined by the query).",
-      "detail_ja": "Health and Human Services Department; Centers for Medicare & Medicaid Services・Rule・公表 2026-11-06・文書 2026-22739。当サイトの全文検索クエリに該当した文書（AIへの言及が付随的な場合を含む。範囲はクエリで定義）",
-      "source": "Federal Register (federalregister.gov) API",
-      "url": "https://www.federalregister.gov/documents/2026/11/06/2026-22739/medicare-program-hospital-outpatient-prospective-payment-and-ambulatory-surgical-center-payment",
-      "verified_on": "2027-01-01"
-    },
     {
       "date": "2027-01-03",
       "region": "jp",
@@ -45,7 +74,7 @@
       "detail_ja": "個人情報保護委員会・e-Gov意見公募・分野：データ利活用。本サイトは意見提出を行わない（読者が各自の判断で意見形成するための締切情報）",
       "source": "e-Gov パブリック・コメント（自前観測・毎日更新）",
       "url": "https://public-comment.e-gov.go.jp/servlet/Public?CLASSNAME=PCMMSTDETAIL&id=240000135&Mode=0",
-      "verified_on": "2026-12-31"
+      "verified_on": "2027-01-02"
     },
     {
       "date": "2027-01-04",
@@ -57,7 +86,7 @@
       "detail_ja": "厚生労働省・e-Gov意見公募・分野：データ利活用。本サイトは意見提出を行わない（読者が各自の判断で意見形成するための締切情報）",
       "source": "e-Gov パブリック・コメント（自前観測・毎日更新）",
       "url": "https://public-comment.e-gov.go.jp/servlet/Public?CLASSNAME=PCMMSTDETAIL&id=495260281&Mode=0",
-      "verified_on": "2026-12-31"
+      "verified_on": "2027-01-02"
     },
     {
       "date": "2027-01-04",
@@ -69,7 +98,7 @@
       "detail_ja": "Health and Human Services Department; Centers for Medicare & Medicaid Services・Rule・公表 2026-11-06・Federal Register 全文検索 \"artificial intelligence\"。本サイトは意見提出を行わない",
       "source": "Federal Register (federalregister.gov) API",
       "url": "https://www.federalregister.gov/documents/2026/11/06/2026-22739/medicare-program-hospital-outpatient-prospective-payment-and-ambulatory-surgical-center-payment",
-      "verified_on": "2027-01-01"
+      "verified_on": "2027-01-02"
     },
     {
       "date": "2027-01-05",
@@ -81,7 +110,7 @@
       "detail_ja": "Labor Department・Rule・公表 2026-11-06・文書 2026-22680。当サイトの全文検索クエリに該当した文書（AIへの言及が付随的な場合を含む。範囲はクエリで定義）",
       "source": "Federal Register (federalregister.gov) API",
       "url": "https://www.federalregister.gov/documents/2026/11/06/2026-22680/prohibiting-illegal-discrimination-in-registered-apprenticeship-programs",
-      "verified_on": "2027-01-01"
+      "verified_on": "2027-01-02"
     },
     {
       "date": "2027-01-08",
@@ -93,7 +122,7 @@
       "detail_ja": "個人情報保護委員会・e-Gov意見公募・分野：データ利活用。本サイトは意見提出を行わない（読者が各自の判断で意見形成するための締切情報）",
       "source": "e-Gov パブリック・コメント（自前観測・毎日更新）",
       "url": "https://public-comment.e-gov.go.jp/servlet/Public?CLASSNAME=PCMMSTDETAIL&id=240000137&Mode=0",
-      "verified_on": "2026-12-31"
+      "verified_on": "2027-01-02"
     },
     {
       "date": "2027-01-08",
@@ -105,7 +134,7 @@
       "detail_ja": "Environmental Protection Agency・Rule・公表 2026-12-09・文書 2026-24939。当サイトの全文検索クエリに該当した文書（AIへの言及が付随的な場合を含む。範囲はクエリで定義）",
       "source": "Federal Register (federalregister.gov) API",
       "url": "https://www.federalregister.gov/documents/2026/12/09/2026-24939/phasedown-of-hydrofluorocarbons-excluding-road-and-intermodal-container-transport-refrigeration",
-      "verified_on": "2027-01-01"
+      "verified_on": "2027-01-02"
     },
     {
       "date": "2027-01-09",
@@ -117,7 +146,7 @@
       "detail_ja": "国土交通省・e-Gov意見公募・分野：データ利活用。本サイトは意見提出を行わない（読者が各自の判断で意見形成するための締切情報）",
       "source": "e-Gov パブリック・コメント（自前観測・毎日更新）",
       "url": "https://public-comment.e-gov.go.jp/servlet/Public?CLASSNAME=PCMMSTDETAIL&id=155260732&Mode=0",
-      "verified_on": "2026-12-31"
+      "verified_on": "2027-01-02"
     },
     {
       "date": "2027-01-09",
@@ -129,7 +158,7 @@
       "detail_ja": "経済産業省・e-Gov意見公募・分野：電力。本サイトは意見提出を行わない（読者が各自の判断で意見形成するための締切情報）",
       "source": "e-Gov パブリック・コメント（自前観測・毎日更新）",
       "url": "https://public-comment.e-gov.go.jp/servlet/Public?CLASSNAME=PCMMSTDETAIL&id=595320131&Mode=0",
-      "verified_on": "2026-12-31"
+      "verified_on": "2027-01-02"
     },
     {
       "date": "2027-01-10",
@@ -141,7 +170,7 @@
       "detail_ja": "資源エネルギー庁・e-Gov意見公募・分野：電力。本サイトは意見提出を行わない（読者が各自の判断で意見形成するための締切情報）",
       "source": "e-Gov パブリック・コメント（自前観測・毎日更新）",
       "url": "https://public-comment.e-gov.go.jp/servlet/Public?CLASSNAME=PCMMSTDETAIL&id=620340108&Mode=0",
-      "verified_on": "2026-12-31"
+      "verified_on": "2027-01-02"
     },
     {
       "date": "2027-01-12",
@@ -153,7 +182,7 @@
       "detail_ja": "経済産業省・e-Gov意見公募・分野：AI。本サイトは意見提出を行わない（読者が各自の判断で意見形成するための締切情報）",
       "source": "e-Gov パブリック・コメント（自前観測・毎日更新）",
       "url": "https://public-comment.e-gov.go.jp/servlet/Public?CLASSNAME=PCMMSTDETAIL&id=595320129&Mode=0",
-      "verified_on": "2026-12-31"
+      "verified_on": "2027-01-02"
     },
     {
       "date": "2027-01-13",
@@ -165,7 +194,7 @@
       "detail_ja": "資源エネルギー庁・e-Gov意見公募・分野：電力。本サイトは意見提出を行わない（読者が各自の判断で意見形成するための締切情報）",
       "source": "e-Gov パブリック・コメント（自前観測・毎日更新）",
       "url": "https://public-comment.e-gov.go.jp/servlet/Public?CLASSNAME=PCMMSTDETAIL&id=620340107&Mode=0",
-      "verified_on": "2026-12-31"
+      "verified_on": "2027-01-02"
     },
     {
       "date": "2027-01-15",
@@ -177,7 +206,7 @@
       "detail_ja": "Federal Deposit Insurance Corporation・Notice・公表 2026-12-01・Federal Register 全文検索 \"artificial intelligence\"。本サイトは意見提出を行わない",
       "source": "Federal Register (federalregister.gov) API",
       "url": "https://www.federalregister.gov/documents/2026/12/01/2026-24372/request-for-information-regarding-information-technology-exams",
-      "verified_on": "2027-01-01"
+      "verified_on": "2027-01-02"
     },
     {
       "date": "2027-01-17",
@@ -189,7 +218,7 @@
       "detail_ja": "内閣府・e-Gov意見公募・分野：AI。本サイトは意見提出を行わない（読者が各自の判断で意見形成するための締切情報）",
       "source": "e-Gov パブリック・コメント（自前観測・毎日更新）",
       "url": "https://public-comment.e-gov.go.jp/servlet/Public?CLASSNAME=PCMMSTDETAIL&id=095261000&Mode=0",
-      "verified_on": "2026-12-31"
+      "verified_on": "2027-01-02"
     },
     {
       "date": "2027-01-19",
@@ -201,7 +230,7 @@
       "detail_ja": "Commerce Department; Industry and Security Bureau・Rule・公表 2026-11-19・Federal Register 全文検索 \"artificial intelligence\"。本サイトは意見提出を行わない",
       "source": "Federal Register (federalregister.gov) API",
       "url": "https://www.federalregister.gov/documents/2026/11/19/2026-23529/addressing-remote-access-to-advanced-semiconductors",
-      "verified_on": "2027-01-01"
+      "verified_on": "2027-01-02"
     },
     {
       "date": "2027-01-19",
@@ -213,7 +242,7 @@
       "detail_ja": "Securities and Exchange Commission・Proposed Rule・公表 2026-11-19・Federal Register 全文検索 \"artificial intelligence\"。本サイトは意見提出を行わない",
       "source": "Federal Register (federalregister.gov) API",
       "url": "https://www.federalregister.gov/documents/2026/11/19/2026-23555/executive-compensation-disclosure-reform",
-      "verified_on": "2027-01-01"
+      "verified_on": "2027-01-02"
     },
     {
       "date": "2027-01-19",
@@ -225,7 +254,7 @@
       "detail_ja": "Health and Human Services Department; Centers for Medicare & Medicaid Services・Proposed Rule・公表 2026-11-25・Federal Register 全文検索 \"artificial intelligence\"。本サイトは意見提出を行わない",
       "source": "Federal Register (federalregister.gov) API",
       "url": "https://www.federalregister.gov/documents/2026/11/25/2026-23960/medicare-program-contract-year-2028-policy-and-technical-changes-to-the-medicare-advantage-program",
-      "verified_on": "2027-01-01"
+      "verified_on": "2027-01-02"
     },
     {
       "date": "2027-01-19",
@@ -237,7 +266,7 @@
       "detail_ja": "Labor Department; Employment and Training Administration・Proposed Rule・公表 2026-11-17・Federal Register 全文検索 \"artificial intelligence\"。本サイトは意見提出を行わない",
       "source": "Federal Register (federalregister.gov) API",
       "url": "https://www.federalregister.gov/documents/2026/11/17/2026-23370/modernizing-the-labor-market-test-and-improving-protections-for-us-workers-in-the-perm-immigrant",
-      "verified_on": "2027-01-01"
+      "verified_on": "2027-01-02"
     },
     {
       "date": "2027-01-20",
@@ -249,7 +278,7 @@
       "detail_ja": "デジタル庁・e-Gov意見公募・分野：データ利活用。本サイトは意見提出を行わない（読者が各自の判断で意見形成するための締切情報）",
       "source": "e-Gov パブリック・コメント（自前観測・毎日更新）",
       "url": "https://public-comment.e-gov.go.jp/servlet/Public?CLASSNAME=PCMMSTDETAIL&id=290612021&Mode=0",
-      "verified_on": "2026-12-31"
+      "verified_on": "2027-01-02"
     },
     {
       "date": "2027-01-20",
@@ -261,7 +290,7 @@
       "detail_ja": "Energy Department・Proposed Rule・公表 2026-12-21・Federal Register 全文検索 \"artificial intelligence\"。本サイトは意見提出を行わない",
       "source": "Federal Register (federalregister.gov) API",
       "url": "https://www.federalregister.gov/documents/2026/12/21/2026-25906/revisions-to-occupational-radiation-protection-requirements-to-support-reform-of-nuclear-reactor",
-      "verified_on": "2027-01-01"
+      "verified_on": "2027-01-02"
     },
     {
       "date": "2027-01-22",
@@ -273,7 +302,7 @@
       "detail_ja": "Labor Department; Wage and Hour Division・Rule・公表 2026-11-23・文書 2026-23777。当サイトの全文検索クエリに該当した文書（AIへの言及が付随的な場合を含む。範囲はクエリで定義）",
       "source": "Federal Register (federalregister.gov) API",
       "url": "https://www.federalregister.gov/documents/2026/11/23/2026-23777/employee-or-independent-contractor-status-under-the-fair-labor-standards-act-family-and-medical",
-      "verified_on": "2027-01-01"
+      "verified_on": "2027-01-02"
     },
     {
       "date": "2027-01-22",
@@ -285,7 +314,7 @@
       "detail_ja": "Treasury Department; Financial Crimes Enforcement Network・Rule・公表 2026-12-23・文書 2026-26205。当サイトの全文検索クエリに該当した文書（AIへの言及が付随的な場合を含む。範囲はクエリで定義）",
       "source": "Federal Register (federalregister.gov) API",
       "url": "https://www.federalregister.gov/documents/2026/12/23/2026-26205/whistleblower-incentives-and-protections",
-      "verified_on": "2027-01-01"
+      "verified_on": "2027-01-02"
     },
     {
       "date": "2027-01-29",
@@ -297,7 +326,7 @@
       "detail_ja": "資源エネルギー庁・e-Gov意見公募・分野：電力。本サイトは意見提出を行わない（読者が各自の判断で意見形成するための締切情報）",
       "source": "e-Gov パブリック・コメント（自前観測・毎日更新）",
       "url": "https://public-comment.e-gov.go.jp/servlet/Public?CLASSNAME=PCMMSTDETAIL&id=620340109&Mode=0",
-      "verified_on": "2026-12-31"
+      "verified_on": "2027-01-02"
     },
     {
       "date": "2027-02-01",
@@ -309,7 +338,7 @@
       "detail_ja": "Education Department・Notice・公表 2026-12-21・Federal Register 全文検索 \"artificial intelligence\"。本サイトは意見提出を行わない",
       "source": "Federal Register (federalregister.gov) API",
       "url": "https://www.federalregister.gov/documents/2026/12/21/2026-25945/notice-announcing-upward-bound-program-competition",
-      "verified_on": "2027-01-01"
+      "verified_on": "2027-01-02"
     },
     {
       "date": "2027-02-08",
@@ -321,7 +350,7 @@
       "detail_ja": "Commodity Futures Trading Commission・Rule・公表 2026-12-09・文書 2026-25000。当サイトの全文検索クエリに該当した文書（AIへの言及が付随的な場合を含む。範囲はクエリで定義）",
       "source": "Federal Register (federalregister.gov) API",
       "url": "https://www.federalregister.gov/documents/2026/12/09/2026-25000/prediction-markets-public-interest-determinations",
-      "verified_on": "2027-01-01"
+      "verified_on": "2027-01-02"
     },
     {
       "date": "2027-02-09",
@@ -333,7 +362,7 @@
       "detail_ja": "Labor Department; Employment and Training Administration・Rule・公表 2026-12-11・文書 2026-25225。当サイトの全文検索クエリに該当した文書（AIへの言及が付随的な場合を含む。範囲はクエリで定義）",
       "source": "Federal Register (federalregister.gov) API",
       "url": "https://www.federalregister.gov/documents/2026/12/11/2026-25225/improving-wage-protections-for-the-temporary-and-permanent-employment-of-certain-foreign-nationals",
-      "verified_on": "2027-01-01"
+      "verified_on": "2027-01-02"
     },
     {
       "date": "2027-02-12",
@@ -345,7 +374,7 @@
       "detail_ja": "Securities and Exchange Commission・Proposed Rule・公表 2026-12-14・Federal Register 全文検索 \"artificial intelligence\"。本サイトは意見提出を行わない",
       "source": "Federal Register (federalregister.gov) API",
       "url": "https://www.federalregister.gov/documents/2026/12/14/2026-25395/off-channel-communications-safe-harbor-for-investment-advisers-broker-dealers-security-based-swap",
-      "verified_on": "2027-01-01"
+      "verified_on": "2027-01-02"
     },
     {
       "date": "2027-02-16",
@@ -357,7 +386,7 @@
       "detail_ja": "Commerce Department; National Institute of Standards and Technology・Notice・公表 2026-12-17・Federal Register 全文検索 \"artificial intelligence\"。本サイトは意見提出を行わない",
       "source": "Federal Register (federalregister.gov) API",
       "url": "https://www.federalregister.gov/documents/2026/12/17/2026-25733/forensic-practices-in-deepfake-detection",
-      "verified_on": "2027-01-01"
+      "verified_on": "2027-01-02"
     },
     {
       "date": "2027-03-01",
@@ -369,7 +398,7 @@
       "detail_ja": "Labor Department・Rule・公表 2026-12-29・文書 2026-26468。当サイトの全文検索クエリに該当した文書（AIへの言及が付随的な場合を含む。範囲はクエリで定義）",
       "source": "Federal Register (federalregister.gov) API",
       "url": "https://www.federalregister.gov/documents/2026/12/29/2026-26468/joint-employer-status-under-the-fair-labor-standards-act-family-and-medical-leave-act-and-migrant",
-      "verified_on": "2027-01-01"
+      "verified_on": "2027-01-02"
     },
     {
       "date": "2027-04-01",
@@ -393,7 +422,7 @@
       "detail_ja": "Education Department・Rule・公表 2026-10-30・文書 2026-22174。当サイトの全文検索クエリに該当した文書（AIへの言及が付随的な場合を含む。範囲はクエリで定義）",
       "source": "Federal Register (federalregister.gov) API",
       "url": "https://www.federalregister.gov/documents/2026/10/30/2026-22174/accreditation-innovation-and-modernization-the-secretarys-recognition-of-accrediting-agencies",
-      "verified_on": "2027-01-01"
+      "verified_on": "2027-01-02"
     },
     {
       "date": "2027-07-22",
@@ -445,65 +474,12 @@
     }
   ],
   "_note": "AI Lifeline cross-edition calendar (added 2026-09-03): future dated items only, sorted by date - AI Act application stages (EU), public-comment / consultation deadlines (Japan, U.S.), and confirmed effective dates of legal acts (Japan ledger, Federal Register effective_on). Regenerated after each edition daily batch. This site never submits comments to any authority; deadlines are listed as material for readers.",
-  "sources": [
-    {
-      "region": "eu",
-      "verified_on": "2026-09-03",
-      "name": "AI Act staged application calendar (OJ dates, verified against the Official Journal text)",
-      "note": "Dates only, no interpretation. Updated only when a further amendment is published in the OJ.",
-      "url": "http://data.europa.eu/eli/reg/2024/1689/oj"
-    },
-    {
-      "region": "eu",
-      "verified_on": "2026-09-03",
-      "name": "European Commission \"Have your say\" (public consultations)",
-      "note": "Not adopted as a data source (no official machine-readable feed; this site does not scrape it). Link only - no consultation deadlines from the EU are listed here.",
-      "url": "https://ec.europa.eu/info/law/better-regulation/have-your-say_en"
-    },
-    {
-      "region": "jp",
-      "verified_on": "2026-12-31",
-      "name": "e-Gov パブリック・コメント（AIの生存条件に関わる案件を自前抽出・毎日）",
-      "note": "Only cases matching the site keyword filter (see /jp/api/pubcomment.json keywords). Deadlines as listed by e-Gov.",
-      "url": "https://public-comment.e-gov.go.jp/"
-    },
-    {
-      "region": "jp",
-      "verified_on": "2026-08-20",
-      "name": "法規制章 ライフサイクル台帳（一次出所の確認日つき・手動）",
-      "note": "Only entries with a confirmed future date (date_iso) appear. Deliberation-stage items without a date are not listed.",
-      "url": "https://ai-lifeline.org/jp/houkisei/"
-    },
-    {
-      "region": "us",
-      "verified_on": "2027-01-01",
-      "name": "Federal Register API (documents matching the exact full-text query \"artificial intelligence\", 180-day window)",
-      "note": "Comment closing dates and effective dates as published in the Federal Register. Coverage is defined entirely by the query.",
-      "url": "https://www.federalregister.gov/developers/documentation/api/v1"
-    },
-    {
-      "region": "jp",
-      "verified_on": "2026-09-04",
-      "name": "e-Gov Law Search API (laws.e-gov.go.jp, law_id 421AC0000000059, revision list)",
-      "note": "Chapter 9 (market participation) regime calendar: stage dates from primary legal sources only; unfixed stages are not listed.",
-      "url": "https://laws.e-gov.go.jp/law/421AC0000000059"
-    },
-    {
-      "region": "us",
-      "verified_on": "2026-09-04",
-      "name": "U.S. Government Publishing Office (govinfo, statute text) and Federal Register API (rulemaking)",
-      "note": "Chapter 9 (market participation) regime calendar: stage dates from primary legal sources only; unfixed stages are not listed.",
-      "url": "https://www.govinfo.gov/content/pkg/PLAW-119publ27/html/PLAW-119publ27.htm"
-    },
-    {
-      "region": "eu",
-      "verified_on": "2026-09-04",
-      "name": "Publications Office Cellar SPARQL (CELEX 32023R1114: work date, entry-into-force / application dates)",
-      "note": "Chapter 9 (market participation) regime calendar: stage dates from primary legal sources only; unfixed stages are not listed.",
-      "url": "http://data.europa.eu/eli/reg/2023/1114/oj"
-    }
-  ],
-  "count": 36,
-  "generated_at": "2027-01-01 18:21",
-  "timezone_note": "Dates are calendar dates as published by each source (JST for e-Gov, U.S. local for the Federal Register, CET/CEST for the Official Journal). No time-of-day is implied unless the source states one."
+  "count": 34,
+  "ics": "/api/upcoming.ics",
+  "generated_at": "2027-01-02 18:03",
+  "timezone_note": "Dates are calendar dates as published by each source (JST for e-Gov, U.S. local for the Federal Register, CET/CEST for the Official Journal). No time-of-day is implied unless the source states one.",
+  "pages": {
+    "en": "/upcoming/",
+    "ja": "/jp/upcoming/"
+  }
 }
